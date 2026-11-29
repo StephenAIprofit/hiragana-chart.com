@@ -58,7 +58,7 @@ function renderResults(rows, query) {
   rows.forEach((row) => {
     const card = document.createElement("article");
     card.className = "card";
-    card.innerHTML = '<div class="kj">' + row.k + '</div><div class="reading">' + row.r + '</div><div class="meta">' + row.e + '</div>';
+    card.innerHTML = '<div class="kj">' + row.k + '</div><div class="reading">' + row.r + '</div>' + (window.wanakana ? '<div class="romaji">' + wanakana.toRomaji(row.r) + '</div>' : '') + '<div class="meta">' + row.e + '</div>';
     /* result cards do not open a stroke panel */
     results.appendChild(card);
   });
