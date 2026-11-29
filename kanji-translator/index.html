@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hiragana to Kanji Translator: Type or Draw | Hiragana Chart</title>
-  <meta name="description" content="Free hiragana to kanji translator: type kana, romaji, or English, or draw a kanji. See the reading, meaning, and stroke order.">
+  <meta name="description" content="Free hiragana to kanji and English to kanji translator: type kana, romaji, or English, or draw a kanji. See the reading, romaji, and meaning.">
   <link rel="canonical" href="https://hiragana-chart.com/kanji-translator">
   <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
   <meta property="og:title" content="Hiragana to Kanji Translator: Type or Draw">
@@ -18,13 +18,15 @@
   <link rel="stylesheet" href="/nav.css">
   <link rel="stylesheet" href="/kanji-translator/translator.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"Kanji Translator","url":"https://hiragana-chart.com/kanji-translator","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"description":"Look up kanji from English, romaji, or kana, with reading, English meaning, and animCJK stroke order."}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Hiragana to Kanji Translator","url":"https://hiragana-chart.com/kanji-translator","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"description":"Look up kanji from English, romaji, or kana, with reading, English meaning, and animCJK stroke order."}
   </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"How do I look up a Kanji by drawing it?","acceptedAnswer":{"@type":"Answer","text":"Write one Kanji at a time in the draw box. Draw in stroke order if you can."}},
   {"@type":"Question","name":"How do I look up a Kanji by typing?","acceptedAnswer":{"@type":"Answer","text":"Type English, Romaji, or kana. English matches meaning. Romaji uses Hepburn. Kana matches the reading."}},
-  {"@type":"Question","name":"What does a result show?","acceptedAnswer":{"@type":"Answer","text":"The Kanji, its reading, and its English meaning."}},
+  {"@type":"Question","name":"What does a result show?","acceptedAnswer":{"@type":"Answer","text":"The Kanji, its reading in kana and romaji, and its English meaning."}},
+  {"@type":"Question","name":"Can I convert hiragana or katakana to kanji?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the word in hiragana or katakana, one word at a time, and pick the kanji whose English meaning fits."}},
+  {"@type":"Question","name":"How do I find the reading of a kanji?","acceptedAnswer":{"@type":"Answer","text":"Paste the kanji into the Type box, or draw it one character at a time. The result shows the reading in kana and romaji."}},
   {"@type":"Question","name":"Why do I get more than one result?","acceptedAnswer":{"@type":"Answer","text":"One reading or English word can match many Kanji. Exact English matches appear first."}},
   {"@type":"Question","name":"What should I do if I get no result?","acceptedAnswer":{"@type":"Answer","text":"Check the input. Try a single word, or switch between English and kana."}},
   {"@type":"Question","name":"How does the Translator connect to the Chart and Quiz?","acceptedAnswer":{"@type":"Answer","text":"Use the chart to review kana you cannot read, then the Quiz to practice. Use the Translator to look up Kanji."}}
@@ -77,7 +79,7 @@
     <p class="kicker">English · romaji · kana</p>
     <p class="crumb"><a href="/">Hiragana chart</a> / Kanji translator</p>
     <h1>Hiragana to Kanji Translator</h1>
-    <p class="lede">Type hiragana, romaji, or an English word, or draw a Kanji to look it up. Results show the Kanji, reading, and English meaning.</p>
+    <p class="lede">Hiragana to kanji, English to kanji, or kanji to romaji: type a word or draw a Kanji to look it up. Results show the Kanji, its reading in kana and romaji, and the English meaning.</p>
     <div class="tabs" role="tablist" aria-label="Input method">
       <button class="tab" type="button" data-mode="draw" aria-selected="true">Draw</button>
       <button class="tab" type="button" data-mode="type" aria-selected="false">Type</button>
@@ -108,12 +110,14 @@
     <section class="section guide" id="how-to-translate">
       <h2>How to translate Japanese characters</h2>
       <p>Written Japanese mixes three scripts. Hiragana (あ い う) is rounded and writes grammar and native words. Katakana (ア イ ウ) is angular and writes loanwords and names. Kanji (日 本 語) are the complex characters that carry meaning. If the text you want to understand is all kana, you do not need this translator: read it on the <a href="/">hiragana chart</a> or the <a href="/katakana-chart">katakana chart</a>. If it contains kanji, use one of the two methods below.</p>
-      <h3>Hiragana to kanji</h3>
+      <h3>Convert hiragana to kanji (kana to kanji)</h3>
       <p>To turn hiragana into kanji, choose <strong>Type</strong> and enter the word in hiragana. Type たべる and you get 食べる (to eat). Type にほんご and you get 日本語 (Japanese). Many readings belong to more than one word: type はし and you get 橋 (bridge), 箸 (chopsticks), and 端 (end, edge). Check the English meaning on each result to pick the right one. Type one word at a time, not a whole sentence.</p>
-      <h3>Draw a kanji you cannot type</h3>
+      <h3>Draw a kanji to translate it</h3>
       <p>Seeing a kanji on a sign, a menu, or a screenshot does not help if you cannot type it. Choose <strong>Draw</strong>, copy one character into the box, and press Recognize. Draw one kanji at a time, not a whole word. Following the usual stroke order (top to bottom, left to right) makes recognition more reliable. Pick the match that looks right, then check its reading and meaning.</p>
       <h3>Translate English to kanji</h3>
       <p>Choose <strong>Type</strong> and enter one English word. Expect more than one result, because English and Japanese do not map one to one. Type "love" and you get 愛 (ai, love), 愛情 (aijou, affection), and the loanword ラブ (rabu), among others. Read the English meaning on each result before you choose one, especially if you plan to use the kanji in a design or a tattoo.</p>
+      <h3>Kanji to hiragana and romaji</h3>
+      <p>To find how a kanji word is read, choose <strong>Type</strong> and paste the kanji. Paste 日本語 and you get にほんご (nihongo, Japanese). Paste 食べる and you get たべる (taberu, to eat). Each result shows the reading in hiragana or katakana, the same reading in romaji, and the English meaning. If the kanji is in a photo or on paper, use <strong>Draw</strong> instead.</p>
       <h3>Romaji and kana work too</h3>
       <p>If you know how a word sounds, type its reading in romaji or kana: ai or あい. Use Hepburn spelling (shi, chi, tsu). One reading can belong to several words: type "miru" and you get 見る (to see), 看る (to look after someone), and 診る (to examine, as a doctor does). All three are read みる, so the kanji is what tells them apart. To learn the readings themselves, start with the <a href="/quiz">hiragana quiz</a>.</p>
     </section>
@@ -127,7 +131,9 @@
       <h2>Translator questions</h2>
       <details><summary>How do I look up a Kanji by drawing it?</summary><p>Write one Kanji at a time in the draw box. Draw in the usual stroke order if you can; it helps recognition. If the result is wrong, try clearer, separated strokes, or switch to typing instead. The draw box is for one character, not for a whole word or sentence.</p></details>
       <details><summary>How do I look up a Kanji by typing?</summary><p>You can type English, Romaji, or kana. English matches the meaning. Romaji is converted to Hiragana first, so use Hepburn spelling: shi, not si, and chi, not ti. Kana matches the reading. If you type a reading, you will get Kanji that share that reading, not just one result.</p></details>
-      <details><summary>What does a result show?</summary><p>Each result card shows three lines: the Kanji in large type on the first line, its reading on the second line, and its English meaning on the third line, up to two lines. The card also shows stroke order where available. Use the reading to check pronunciation, and the meaning to check whether it is the Kanji you meant.</p></details>
+      <details><summary>What does a result show?</summary><p>Each result card shows the Kanji in large type, its reading in kana, the same reading in romaji, and its English meaning, up to two lines. The card also shows stroke order where available. Use the reading to check pronunciation, and the meaning to check whether it is the Kanji you meant.</p></details>
+      <details><summary>Can I convert hiragana or katakana to kanji?</summary><p>Yes. Choose Type and enter the word in hiragana or katakana. Type はし and you get 橋 (bridge), 箸 (chopsticks), and 端 (end, edge). Katakana works the same way: it is matched against the same readings. Enter one word at a time, not a whole sentence.</p></details>
+      <details><summary>How do I find the reading of a kanji?</summary><p>Paste the kanji into the Type box. Paste 日本語 and the result shows にほんご and nihongo. If you cannot copy the kanji, draw it one character at a time in the Draw box, pick the match, and check its reading.</p></details>
       <details><summary>Why do I get more than one result?</summary><p>Because one reading can belong to many Kanji, and one English word can match many meanings. Exact English matches appear first. If the first result is not the one you want, check the reading and meaning on each card before you pick one, rather than picking the first large character.</p></details>
       <details><summary>What should I do if I get no result?</summary><p>First check the input: in draw mode, make sure it is one character; in type mode, check Hepburn spelling and try the kana reading instead of English, or English instead of Romaji. If you typed a whole phrase, try a single word first. If you still get no result, the word may not be in the lookup data; try a simpler synonym.</p></details>
       <details><summary>How does the Translator connect to the Chart and Quiz?</summary><p>The Translator is for looking up Kanji, not for learning the 46 kana. If you cannot read the kana in a result, go back to the chart to review that row, then use the Quiz to practice reading it. If you already know the kana, use the Translator to move from a word you know to the Kanji you need.</p></details>
