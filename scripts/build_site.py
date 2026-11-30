@@ -737,12 +737,21 @@ def index_page(script):
     title = "%s Stroke Order Chart: All 107 Characters with Diagrams" % name
     desc = ("Stroke order diagrams for every %s character: the basic 46, dakuten, handakuten, and yoon. "
             "Numbered strokes, audio, and example words for each." % name.lower())
-    sections = []
-    for label, groups in [("Basic 46", ("basic",)), ("Dakuten and handakuten", ("dakuten", "handakuten")),
-                          ("Yoon", ("yoon",))]:
-        links = "".join('<a href="%s"><span class="kana">%s</span><span class="romaji">%s · %d</span></a>' % (
+    def link(e):
+        return '<a href="%s"><span class="kana">%s</span><span class="romaji">%s · %d</span></a>' % (
             char_url(e, script), kana(e, script), e["romaji"], stroke_count(e, script))
-            for e in ENTRIES if e["group"] in groups)
+
+    row_names = {"a": "Vowels", "n": "The last kana"}
+    rows = []
+    for row, _, cells in ROWS:
+        es = [next(x for x in ENTRIES if x["group"] == "basic" and x["romaji"] == r) for r in cells if r]
+        title = "%s: %s" % (row_names.get(row, "%s row" % row[0].upper()), " ".join(kana(e, script) for e in es))
+        rows.append('<h3>%s</h3><div class="link-grid">%s</div>' % (title, "".join(link(e) for e in es)))
+    sections = ['<section class="section"><h2>Basic 46, row by row</h2>'
+                '<p>Learn one row a day in this order, starting with the vowels. The number after each reading is the stroke count.</p>'
+                '%s</section>' % "".join(rows)]
+    for label, groups in [("Dakuten and handakuten", ("dakuten", "handakuten")), ("Yoon", ("yoon",))]:
+        links = "".join(link(e) for e in ENTRIES if e["group"] in groups)
         sections.append('<section class="section"><h2>%s</h2><div class="link-grid">%s</div></section>' % (label, links))
     jsonld = [breadcrumb([("Hiragana Chart", "/"), ("%s stroke order" % name, path)])]
     body = """
