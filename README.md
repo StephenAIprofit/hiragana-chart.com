@@ -11,7 +11,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Hiragana chart | https://hiragana-chart.com/ | Basic 46, dakuten, yoon, sokuon, stroke order, audio, printable table (generated) |
 | Katakana chart | https://hiragana-chart.com/katakana-chart | The same chart in katakana (generated) |
 | Yoon chart | https://hiragana-chart.com/yoon-chart | All 36 combinations (きゃ…ぴょ), hiragana and katakana side by side, printable (generated) |
-| Stroke order pages | https://hiragana-chart.com/hiragana, /katakana | Index plus one page per character, e.g. /hiragana/ka, /katakana/shi (generated) |
+| Stroke order pages | https://hiragana-chart.com/hiragana, /katakana | Index (basic 46 grouped by gojuon row, then dakuten and yoon) plus one page per character, e.g. /hiragana/ka, /katakana/shi (generated) |
 | Hiragana quiz | https://hiragana-chart.com/quiz | Characters and Words modes, L1–L4. "Get the Workbook · $9.90" button links to https://stephenzy2.gumroad.com/l/kanabook |
 | Katakana quiz | https://hiragana-chart.com/katakana-quiz | The quiz opened in katakana (generated from quiz/index.html) |
 | Japanese keyboard | https://hiragana-chart.com/japanese-keyboard | Romaji to kana as you type, on-screen kana keys, paste-and-convert (generated) |
