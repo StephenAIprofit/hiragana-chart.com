@@ -950,7 +950,7 @@ def keyboard_page():
     <h1>Japanese Keyboard: Type Hiragana and Katakana Online</h1>
     <p class="lede">Type romaji and it turns into kana as you type: <code>arigatou</code> becomes ありがとう. Copy the result into any app. Nothing to install.</p>
 
-    <section class="kb-box" aria-label="Japanese keyboard">
+    <section class="kb-box" aria-label="Japanese keyboard" data-clarity-mask="True">
       <div class="kb-bar">
         <div class="script-switch" role="group" aria-label="Output">
           <button class="script-btn" type="button" data-kb-script="hiragana" aria-pressed="true">Hiragana</button>
@@ -977,7 +977,7 @@ def keyboard_page():
       <p>Not sure how a kana is read? Check it on the <a href="/">hiragana chart</a> or the <a href="/katakana-chart">katakana chart</a>, and see combinations like きゃ on the <a href="/yoon-chart">yoon chart</a>.</p>
     </section>
 
-    <section class="section" id="converter">
+    <section class="section" id="converter" data-clarity-mask="True">
       <h2>Romaji, hiragana, and katakana converter</h2>
       <p>Paste a block of text and convert it in one go. Romaji here can be typed naturally: <code>konnichiha</code> gives こんにちは.</p>
       <textarea id="conv-in" class="kb-input kb-small" rows="3" lang="ja" placeholder="Paste romaji, hiragana, or katakana" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Text to convert"></textarea>
@@ -1120,7 +1120,18 @@ ADS = {
     "smartlink": None,
 }
 NO_NATIVE = {"about", "privacy"}
-AD_MARK = re.compile(r"\n?[ \t]*<!-- ad:(\w+) -->.*?<!-- /ad:\1 -->", re.S)
+
+# Analytics: Microsoft Clarity (time on page, scroll depth, session recordings).
+# Set to None and rebuild to remove it from every page.
+CLARITY_ID = "zm2odeuif2"
+CLARITY_TAG = """<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "%s");
+</script>"""
+AD_MARK = re.compile(r"\n?[ \t]*<!-- (?:ad|analytics):(\w+) -->.*?<!-- /(?:ad|analytics):\1 -->", re.S)
 
 
 def apply_ads():
@@ -1149,6 +1160,9 @@ def apply_ads():
             link = ('<!-- ad:smartlink --><p class="sponsored no-print"><a href="%s" target="_blank" '
                     'rel="sponsored nofollow noopener">Sponsored</a></p><!-- /ad:smartlink -->' % ADS["smartlink"])
             t, n = re.subn(r"(</p>)(\s*(?:</div>\s*)?</footer>)", r"\1" + link.replace("\\", "\\\\") + r"\2", t, count=1)
+        if CLARITY_ID:
+            t = t.replace("</head>", "  <!-- analytics:clarity -->\n  %s\n  <!-- /analytics:clarity -->\n</head>"
+                          % (CLARITY_TAG % CLARITY_ID).replace("\n", "\n  "), 1)
         if ADS["social"]:
             t = t.replace("</body>", "  <!-- ad:social -->%s<!-- /ad:social -->\n</body>" % ADS["social"], 1)
         with open(path, "w", encoding="utf-8") as f:

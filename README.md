@@ -86,6 +86,14 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 - All ad code is set in the `ADS` dict in `scripts/build_site.py` and inserted by `apply_ads()` between `<!-- ad:* -->` markers. Set a unit to `None` and rebuild to remove it.
 - `ads.txt` holds the Google AdSense publisher line.
 
+## Analytics
+
+- Microsoft Clarity (project `zm2odeuif2`) on every page: time on page, scroll depth, heatmaps, session recordings. Dashboard: https://clarity.microsoft.com
+- Inserted before `</head>` by `apply_ads()` between `<!-- analytics:clarity -->` markers; set `CLARITY_ID` to `None` and rebuild to remove it.
+- Typing areas are masked with `data-clarity-mask="True"` (Japanese keyboard and converter, kanji translator search, contact form), so typed text is not recorded.
+- The Privacy page describes Clarity.
+- Search Console has no time-on-page data; use Clarity for that.
+
 ## Contact form
 
 The About page form posts to Formspree (form ID mqppqrwq).
