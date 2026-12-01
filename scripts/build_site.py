@@ -1121,6 +1121,17 @@ ADS = {
 }
 NO_NATIVE = {"about", "privacy"}
 
+# Google tag for GA4, exactly as generated in Google's setup ("Manual install",
+# container GTM-W5CMHQBH). Google asks for it right after <head>, once per page.
+# Set GOOGLE_TAG_ID to None and rebuild to remove it.
+GOOGLE_TAG_ID = "GTM-W5CMHQBH"
+GOOGLE_TAG = """<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>"""
+
 # Analytics: Microsoft Clarity (time on page, scroll depth, session recordings).
 # Set to None and rebuild to remove it from every page.
 CLARITY_ID = "zm2odeuif2"
@@ -1160,6 +1171,9 @@ def apply_ads():
             link = ('<!-- ad:smartlink --><p class="sponsored no-print"><a href="%s" target="_blank" '
                     'rel="sponsored nofollow noopener">Sponsored</a></p><!-- /ad:smartlink -->' % ADS["smartlink"])
             t, n = re.subn(r"(</p>)(\s*(?:</div>\s*)?</footer>)", r"\1" + link.replace("\\", "\\\\") + r"\2", t, count=1)
+        if GOOGLE_TAG_ID:
+            t = t.replace("<head>", "<head>\n  <!-- analytics:googletag -->\n  %s\n  <!-- /analytics:googletag -->"
+                          % (GOOGLE_TAG % GOOGLE_TAG_ID).replace("\n", "\n  "), 1)
         if CLARITY_ID:
             t = t.replace("</head>", "  <!-- analytics:clarity -->\n  %s\n  <!-- /analytics:clarity -->\n</head>"
                           % (CLARITY_TAG % CLARITY_ID).replace("\n", "\n  "), 1)
