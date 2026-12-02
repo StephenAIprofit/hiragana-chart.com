@@ -26,7 +26,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 
 Desktop: Home | Chart ▾ | Quiz ▾ | Tools ▾ | Guides ▾. On phones the same links sit behind the ☰ menu, which starts closed.
 
-- Chart: Hiragana chart, Dakuten & Handakuten, Yoon chart, Katakana chart, Sokuon & Long Vowels, Hiragana stroke order, Katakana stroke order.
+- Chart: two labelled groups. Charts: Hiragana chart (home), Katakana chart, Yoon chart, Dakuten & Handakuten, Sokuon & Long Vowels. Stroke order, every kana: All hiragana, row by row (/hiragana), All katakana, row by row (/katakana).
 - Quiz: Hiragana quiz, Katakana quiz.
 - Tools: Japanese keyboard, Kanji translator.
 - Guides: Hiragana Quiz guide, Confusable kana, Dakuten and Yoon.

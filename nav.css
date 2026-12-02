@@ -24,3 +24,11 @@
   .nav-split { display: none; }
   .dropdown-menu { position: static; box-shadow: none; border: 0; padding: 0 0 0 12px; }
 }
+.dropdown-label { display: block; padding: 8px 12px 2px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.dropdown-label + a { margin-top: 2px; }
+.dropdown-menu a + .dropdown-label { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.dropdown-menu a, .dropdown-label { white-space: nowrap; }
+/* Menus near the right edge open leftwards so they stay on screen */
+@media (min-width: 768px) {
+  .nav-links > .dropdown:nth-last-child(-n+2) .dropdown-menu { left: auto; right: 0; }
+}
