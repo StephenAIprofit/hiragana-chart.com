@@ -98,10 +98,10 @@
     <h1>Hiragana to Kanji Translator</h1>
     <p class="lede">Hiragana to kanji, English to kanji, or kanji to romaji: type a word or draw a Kanji to look it up. Results show the Kanji, its reading in kana and romaji, and the English meaning.</p>
     <div class="tabs" role="tablist" aria-label="Input method">
-      <button class="tab" type="button" data-mode="draw" aria-selected="true">Draw</button>
-      <button class="tab" type="button" data-mode="type" aria-selected="false">Type</button>
+      <button class="tab" type="button" data-mode="type" aria-selected="true">Type</button>
+      <button class="tab" type="button" data-mode="draw" aria-selected="false">Draw</button>
     </div>
-    <section class="hand" id="draw-panel">
+    <section class="hand" id="draw-panel" hidden>
       <canvas class="pad" id="pad" width="256" height="256"></canvas>
       <p>
         <button class="cmd" id="undo" type="button">Undo</button>

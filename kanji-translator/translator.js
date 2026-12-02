@@ -12,9 +12,33 @@ const stageMeta = document.getElementById("stage-meta");
 const strokeBox = document.getElementById("stroke");
 const strokeCount = document.getElementById("stroke-count");
 
+// The dictionary is large (about 1.7 MB). Searches made before it arrives are
+// queued and run as soon as it loads, with a visible "loading" message.
+let pending = null;
 fetch("/kanji-translator/dict.json")
-  .then((res) => res.json())
-  .then((data) => { dict = data; ready = true; });
+  .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+  .then((data) => {
+    dict = data;
+    ready = true;
+    if (pending) { const p = pending; pending = null; runSearch(p.query, p.onNone); }
+  })
+  .catch(() => {
+    pending = null;
+    results.innerHTML = '<p class="empty">The dictionary could not be loaded. Please check your connection and reload the page.</p>';
+  });
+
+function runSearch(query, onNone) {
+  if (!query) return;
+  if (!ready) {
+    pending = { query: query, onNone: onNone };
+    clearStage();
+    results.innerHTML = '<p class="empty loading">Loading the dictionary… your search will appear in a moment.</p>';
+    return;
+  }
+  const found = search(query);
+  renderResults(found, query);
+  if (!found.length && onNone) onNone();
+}
 
 function hasKanji(text) {
   return /[\u4e00-\u9fff]/.test(text);
@@ -133,9 +157,7 @@ if (replayBtn) replayBtn.addEventListener("click", () => {
 });
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!ready) return;
-  const query = input.value.trim();
-  renderResults(search(query), query);
+  runSearch(input.value.trim());
 });
 
 const canvas = document.getElementById("pad");
@@ -207,9 +229,7 @@ document.getElementById("recognize").addEventListener("click", () => {
       btn.textContent = item.character;
       btn.addEventListener("click", () => {
         input.value = item.character;
-        const found = search(item.character);
-        renderResults(found, item.character);
-        if (!found.length) showStroke(item.character, item.character, "", "");
+        runSearch(item.character, () => showStroke(item.character, item.character, "", ""));
       });
       box.appendChild(btn);
     });

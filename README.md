@@ -69,7 +69,8 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 
 ## Kanji translator
 
-- Draw or Type. Results show kanji, reading, and English meaning (JMdict-based `dict.json`).
+- Type (default) or Draw. Results show kanji, reading, romaji, and English meaning (JMdict-based `dict.json`, about 1.7 MB).
+- Searches made before the dictionary has loaded show a "Loading the dictionary…" message and run automatically when it arrives; a failed load shows a reload message.
 - "How to translate Japanese characters" section under the tool.
 - The page is hand-written; only its nav and ad block are rewritten by the build.
 
