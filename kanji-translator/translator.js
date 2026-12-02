@@ -43,25 +43,39 @@ function runSearch(query, onNone) {
 function hasKanji(text) {
   return /[\u4e00-\u9fff]/.test(text);
 }
+// Ranked search. Best matches first:
+// exact kanji > exact reading > exact English sense > reading prefix >
+// kanji contains > English prefix (4+ letters only, so "ma" does not match "mark").
+// English senses without notes: "cat (esp. the domestic cat, Felis catus), feline"
+// -> ["cat", "feline"]; "to see" -> "see". Notes can contain commas and nested brackets.
+function englishHeads(e) {
+  let t = e.toLowerCase(), prev;
+  do { prev = t; t = t.replace(/\([^()]*\)/g, ""); } while (t !== prev);
+  return t.split(/,\s*/).map((p) => p.replace(/\s+/g, " ").trim().replace(/^to /, "")).filter(Boolean);
+}
+
 function search(raw) {
-  const q = raw.trim().toLowerCase();
+  const text = raw.trim();
+  const q = text.toLowerCase();
   if (!q) return [];
   const kana = window.wanakana ? wanakana.toHiragana(q) : q;
   const katakana = window.wanakana ? wanakana.toKatakana(q) : q;
-  const rows = dict.filter((row) => {
-    if (row.k.includes(raw.trim())) return true;
-    if (row.r === kana || row.r.startsWith(kana) || row.r === katakana || row.r.startsWith(katakana)) return true;
-    const en = row.e.toLowerCase();
-    if (en === q || en.startsWith(q) || en.split(/,\s*/).some((part) => part === q || part.startsWith(q))) return true;
-    return false;
+  const englishPrefix = q.length >= 4;
+  const scored = [];
+  dict.forEach((row, i) => {
+    const parts = row.e.toLowerCase().split(/,\s*/);
+    const heads = englishHeads(row.e);
+    let score = 0;
+    if (row.k === text) score = 100;
+    else if (row.r === kana || row.r === katakana) score = 90;
+    else if (heads.indexOf(q) !== -1 || parts.indexOf(q) !== -1) score = 80;
+    else if (row.r.startsWith(kana) || row.r.startsWith(katakana)) score = 50;
+    else if (row.k.includes(text)) score = 40;
+    else if (englishPrefix && heads.some((h) => h.startsWith(q))) score = 20;
+    if (score) scored.push({ row: row, score: score, i: i });
   });
-  rows.sort((a, b) => {
-    const aExact = a.e.toLowerCase().split(/,\s*/).some((part) => part === q);
-    const bExact = b.e.toLowerCase().split(/,\s*/).some((part) => part === q);
-    if (aExact !== bExact) return aExact ? -1 : 1;
-    return a.k.length - b.k.length;
-  });
-  return rows.slice(0, 20);
+  scored.sort((a, b) => b.score - a.score || a.row.r.length - b.row.r.length || a.row.k.length - b.row.k.length || a.i - b.i);
+  return scored.slice(0, 20).map((x) => x.row);
 }
 function clearStage() {
   if (!stage) return;
@@ -72,11 +86,24 @@ function clearStage() {
   if (strokeCount) strokeCount.textContent = "";
   currentChar = "";
 }
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
 function renderResults(rows, query) {
   clearStage();
   results.innerHTML = "";
   if (!rows.length) {
-    results.innerHTML = '<p class="empty">No results for "' + query.replace(/"/g, "") + '".</p>';
+    const safe = escapeHtml(query);
+    let help = "Check the spelling, or try a single English word instead.";
+    const kataRaw = window.wanakana ? wanakana.toKatakana(query) : "";
+    if (window.wanakana && wanakana.isKana(kataRaw)) {
+      const kata = escapeHtml(kataRaw);
+      const roma = escapeHtml(wanakana.toRomaji(query));
+      help = "In katakana it is written <strong>" + kata + "</strong> (" + roma + "). Foreign names and loanwords are usually written in katakana, not kanji. " +
+        "Check the spelling, try the English word instead, or type it on the <a href=\"/japanese-keyboard\">Japanese keyboard</a>.";
+    }
+    results.innerHTML = '<p class="empty">No dictionary entry for "' + safe + '". ' + help + '</p>';
     return;
   }
   rows.forEach((row) => {
