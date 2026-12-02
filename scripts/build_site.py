@@ -176,13 +176,15 @@ NAV = """<nav class="nav-links" aria-label="Site">
       <div class="dropdown">
         <button class="nav-btn" type="button">Chart ▾</button>
         <div class="dropdown-menu">
-          <a href="/#chart">Hiragana chart</a>
-          <a href="/#dakuten">Dakuten & Handakuten</a>
-          <a href="/yoon-chart">Yoon chart</a>
+          <span class="dropdown-label">Charts</span>
+          <a href="/#chart">Hiragana chart (home)</a>
           <a href="/katakana-chart">Katakana chart</a>
-          <a href="/#special">Sokuon & Long Vowels</a>
-          <a href="/hiragana">Hiragana stroke order</a>
-          <a href="/katakana">Katakana stroke order</a>
+          <a href="/yoon-chart">Yoon chart</a>
+          <a href="/#dakuten">Dakuten &amp; Handakuten</a>
+          <a href="/#special">Sokuon &amp; Long Vowels</a>
+          <span class="dropdown-label">Stroke order, every kana</span>
+          <a href="/hiragana">All hiragana, row by row</a>
+          <a href="/katakana">All katakana, row by row</a>
         </div>
       </div>
       <div class="dropdown">
@@ -770,7 +772,8 @@ def index_page(script):
     <p class="crumb"><a href="/">Hiragana chart</a> / {name} stroke order</p>
     <p class="kicker">Free · no login</p>
     <h1>{name} stroke order chart</h1>
-    <p class="lede">Pick a character to see its numbered strokes one by one, hear it, and learn an example word. The number after each reading is the stroke count.</p>
+    <p class="lede">Every {name_l} character, for stroke order practice. Pick one to see its numbered strokes one by one, hear it, and learn an example word. The number after each reading is the stroke count.</p>
+    <p class="chart-note no-print">Looking for the full chart with audio? <a href="{chart}">Open the {name} chart</a>.</p>
     <p class="no-print actions"><a class="quiz-cta" href="{chart}">Open the {name} chart</a> <a class="quiz-cta ghost" href="{quiz}">Take the {name} Quiz</a></p>
     {sections}
     <section class="section">
@@ -782,7 +785,7 @@ def index_page(script):
   <script src="/nav.js"></script>
 </body>
 </html>
-""".format(script=script, header=HEADER, name=name, chart=s["chart"], quiz=s["quiz"],
+""".format(script=script, header=HEADER, name=name, name_l=name.lower(), chart=s["chart"], quiz=s["quiz"],
            sections="\n    ".join(sections), small="ゃ, ゅ, or ょ" if script == "hiragana" else "ャ, ュ, or ョ",
            footer=FOOTER)
     write(script + "/index.html", head(title, desc, path, jsonld) + body)
@@ -1193,8 +1196,9 @@ def main():
             char_page(e, script, ENTRIES[i - 1] if i else None, ENTRIES[i + 1] if i + 1 < len(ENTRIES) else None)
     yoon_page()
     keyboard_page()
-    katakana_quiz()
+    # update_hand_written() first: katakana_quiz() copies quiz/index.html, nav included
     update_hand_written()
+    katakana_quiz()
     urls = sitemap()
     pages = apply_ads()
     print("Built %d URLs in sitemap.xml; ads applied to %d pages" % (len(urls), pages))

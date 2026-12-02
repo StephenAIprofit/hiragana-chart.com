@@ -230,3 +230,4 @@ table.kb-rules td:first-child { white-space: nowrap; }
   table.kb-rules td { overflow-wrap: anywhere; }
   table.kb-rules th, table.kb-rules td { padding: 6px 4px; }
 }
+.chart-note { margin: -4px 0 12px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
