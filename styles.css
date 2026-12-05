@@ -231,3 +231,38 @@ table.kb-rules td:first-child { white-space: nowrap; }
   table.kb-rules th, table.kb-rules td { padding: 6px 4px; }
 }
 .chart-note { margin: -4px 0 12px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+/* Workbook promo card and product page */
+.workbook-promo { display: flex; gap: 16px; align-items: center; margin: 20px 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.workbook-promo img { display: block; width: 96px; height: auto; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.workbook-promo p { margin: 0 0 8px; }
+.workbook-promo-title { font-weight: 600; font-size: 1.05rem; }
+.wb-hero { display: grid; grid-template-columns: minmax(180px, 320px) 1fr; gap: 32px; align-items: start; margin: 12px 0 8px; }
+.wb-cover { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+.wb-hero h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.wb-points { padding-left: 20px; }
+.wb-points li { margin: 6px 0; }
+.wb-small { color: var(--muted); font-size: 0.88rem; }
+.wb-figure { margin: 20px 0; }
+.wb-figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.wb-figure figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+.wb-narrow { max-width: 720px; }
+.wb-steps li { margin: 6px 0; }
+.wb-cta { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 16px; margin: 28px 0; }
+.wb-cta .actions { justify-content: center; }
+@media (max-width: 700px) {
+  .wb-hero { grid-template-columns: 1fr; gap: 16px; }
+  .wb-cover { max-width: 220px; }
+  .workbook-promo { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 700px) {
+  .wb-hero .wb-cover { max-width: 150px; }
+}
+@media (max-width: 420px) {
+  .workbook-btn { white-space: normal; text-align: left; }
+}
+@media (max-width: 700px) {
+  .wb-hero { display: block; }
+  .wb-hero .wb-cover { float: right; width: 108px; max-width: 108px; margin: 0 0 8px 14px; }
+  .wb-hero h1 { font-size: 1.85rem; line-height: 1.1; }
+  .wb-points { clear: both; }
+}

@@ -11,6 +11,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Hiragana chart | https://hiragana-chart.com/ | Basic 46, dakuten, yoon, sokuon, stroke order, audio, printable table (generated) |
 | Katakana chart | https://hiragana-chart.com/katakana-chart | The same chart in katakana (generated) |
 | Yoon chart | https://hiragana-chart.com/yoon-chart | All 36 combinations (きゃ…ぴょ), hiragana and katakana side by side, printable (generated) |
+| Kana workbook | https://hiragana-chart.com/kana-workbook | Product page for the 122-page A4 PDF workbook (214 characters, $9.90): preview pages, coverage, FAQ, Product markup; buy buttons go to Gumroad with UTM tags and send a `workbook_buy_click` event to GA4 and Clarity (generated) |
 | Stroke order pages | https://hiragana-chart.com/hiragana, /katakana | Index (basic 46 grouped by gojuon row, then dakuten and yoon) plus one page per character, e.g. /hiragana/ka, /katakana/shi (generated) |
 | Hiragana quiz | https://hiragana-chart.com/quiz | Characters and Words modes, L1–L4. "Get the Workbook · $9.90" button links to https://stephenzy2.gumroad.com/l/kanabook |
 | Katakana quiz | https://hiragana-chart.com/katakana-quiz | The quiz opened in katakana (generated from quiz/index.html) |
@@ -51,6 +52,11 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 - Each page: animated and step-by-step numbered stroke diagrams, audio, pronunciation note, example word, look-alikes, same-row links, a "Get the Workbook · $9.90" box, and breadcrumbs.
 - Pages with no example word (28 rare kana such as ヂ, ヲ, and some yoon) are `noindex, follow` and left out of the sitemap.
 - Example words and pronunciation notes live in `scripts/kana_data.py`.
+
+## Workbook entry points
+
+- Every link to the workbook goes to `/kana-workbook` first, never straight to Gumroad: Tools menu, footer, the quiz button, the box on every character page, and a promo card (`workbook_promo()`) after the printable table on both charts, after the yoon table, on both stroke order indexes, and at the end of the three guides (inserted by `apply_ads()` between `<!-- promo:workbook -->` markers).
+- Only `/kana-workbook` links to Gumroad.
 
 ## Quiz pages
 

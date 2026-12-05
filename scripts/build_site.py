@@ -87,6 +87,22 @@ def to_script(h_char, script):
 
 
 WORKBOOK_URL = "https://stephenzy2.gumroad.com/l/kanabook"
+WORKBOOK_PAGE = "/kana-workbook"
+WORKBOOK_BUY = WORKBOOK_URL + "?utm_source=hiragana-chart&utm_medium=website&utm_campaign=kana-workbook"
+
+
+def workbook_promo(lead, placement):
+    """Card that sends readers to the workbook page (not straight to checkout)."""
+    return (
+        '<aside class="workbook-promo no-print" data-placement="%s">'
+        '<a class="workbook-promo-cover" href="%s"><img src="/kana-workbook/cover.webp" width="96" height="135" loading="lazy" '
+        'alt="Complete Japanese Kana Practice Workbook cover"></a>'
+        '<div><p class="workbook-promo-title">%s</p>'
+        '<p>The Kana Workbook has 122 printable A4 pages: all 214 hiragana and katakana with colour-coded stroke order, '
+        'tracing boxes, and writing boxes.</p>'
+        '<a class="workbook-btn" href="%s">%sSee the Kana Workbook</a></div></aside>'
+        % (placement, WORKBOOK_PAGE, lead, WORKBOOK_PAGE, BOOK_ICON))
+
 BOOK_ICON = ('<svg class="book-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
              '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" '
              'fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
@@ -199,6 +215,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
         <div class="dropdown-menu">
           <a href="/japanese-keyboard">Japanese keyboard</a>
           <a href="/kanji-translator">Kanji translator</a>
+          <a href="/kana-workbook">Kana workbook (PDF)</a>
         </div>
       </div>
       <div class="dropdown">
@@ -220,7 +237,7 @@ HEADER = """<header class="wrap nav">
 FOOTER = """<footer>
     <div class="wrap">
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Kanji Translator</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a></p>
-      <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a></p>
+      <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
     </div>
@@ -462,6 +479,7 @@ def chart_page(script):
           {rows}
         </tbody>
       </table>
+      {promo}
     </section>
     <section class="section no-print" id="stroke-order">
       <h2>{name} stroke order</h2>
@@ -501,7 +519,8 @@ def chart_page(script):
            dak_note=dak_note, yoon_note=yoon_note, rows=table_rows(script),
            links=stroke_links(script), faq=faq_body, footer=FOOTER,
            kya=to_script("き", script) + to_script("ゃ", script), sho=to_script("し", script) + to_script("ょ", script),
-           pair="ね, れ, and わ" if script == "hiragana" else "シ and ツ", name_l=name.lower())
+           pair="ね, れ, and わ" if script == "hiragana" else "シ and ツ", name_l=name.lower(),
+           promo=workbook_promo("Want more than one printed chart?", "chart-" + script))
     # Search engine verification tags belong only on the homepage.
     extra = '<meta name="yandex-verification" content="%s">' % YANDEX_VERIFICATION if script == "hiragana" else ""
     page = head(title, desc, path, jsonld, og_title, og_desc,
@@ -709,7 +728,7 @@ def char_page(e, script, prev_e, next_e):
       <p>{write_tip}</p>
       <aside class="workbook-cta no-print">
         <p>Practise writing {k} by hand, then keep going with the rest of the kana in the workbook.</p>
-        <a class="workbook-btn" href="{wb}" target="_blank" rel="noopener">{icon}Get the Workbook · $9.90</a>
+        <a class="workbook-btn" href="{wb}">{icon}See the Kana Workbook · $9.90</a>
       </aside>
     </section>
     <section class="section">
@@ -736,7 +755,7 @@ def char_page(e, script, prev_e, next_e):
            glyph=glyph, n=n, plural="" if n == 1 else "s", audio=e["audio"], steps=steps, write_tip=write_tip,
            note=note(e, script), word=word_html, facts=facts_html, conf=conf_html, rel_title=rel_title,
            rel=rel_html, chart=chart, anchor=anchor, quiz=s["quiz"], quiz_hash=quiz_hash,
-           pager=" ".join(pager), footer=FOOTER, wb=WORKBOOK_URL, icon=BOOK_ICON)
+           pager=" ".join(pager), footer=FOOTER, wb=WORKBOOK_PAGE, icon=BOOK_ICON)
     robots = "noindex, follow" if is_thin(e, script) else None
     write(path.lstrip("/") + "/index.html", head(title, desc, path, jsonld, robots=robots) + body)
 
@@ -780,6 +799,7 @@ def index_page(script):
       <h2>General stroke order rules</h2>
       <p>Kana follow the same basic rules as kanji: write top to bottom, then left to right, and finish horizontal strokes before the vertical strokes that cross them. For dakuten, write the base character first and add the two dots last. For yoon, write the full-size character first and then the small {small} in the lower right.</p>
     </section>
+    {promo}
   </main>
   {footer}
   <script src="/nav.js"></script>
@@ -787,6 +807,7 @@ def index_page(script):
 </html>
 """.format(script=script, header=HEADER, name=name, name_l=name.lower(), chart=s["chart"], quiz=s["quiz"],
            sections="\n    ".join(sections), small="ゃ, ゅ, or ょ" if script == "hiragana" else "ャ, ュ, or ョ",
+           promo=workbook_promo("Practise the stroke order on paper", "index-" + script),
            footer=FOOTER)
     write(script + "/index.html", head(title, desc, path, jsonld) + body)
 
@@ -854,6 +875,7 @@ def yoon_page():
           {rows}
         </tbody>
       </table>
+      {promo}
     </section>
     <section class="section">
       <h2>How yoon works</h2>
@@ -884,7 +906,8 @@ def yoon_page():
   </script>
 </body>
 </html>
-""".format(header=HEADER, rows="\n          ".join(rows), hw=word_rows(hw), kw=word_rows(kw), faq=faq, footer=FOOTER)
+""".format(header=HEADER, rows="\n          ".join(rows), hw=word_rows(hw), kw=word_rows(kw), faq=faq, footer=FOOTER,
+           promo=workbook_promo("Write all 36 yoon by hand", "yoon-chart"))
     write("yoon-chart/index.html", head(title, desc, path, jsonld,
                                         og_alt="Yoon chart: all 36 hiragana and katakana combinations") + body)
 
@@ -1021,6 +1044,125 @@ def keyboard_page():
     write("japanese-keyboard/index.html", head(title, desc, path, jsonld,
                                                og_alt="Japanese keyboard: type romaji, get hiragana and katakana") + body)
 
+
+# --------------------------------------------------------------------------
+# Kana workbook ( /kana-workbook ): product page for the Gumroad PDF
+# Facts here come from the workbook itself; do not add claims (reviews,
+# sales, refund terms) that the product does not state.
+# --------------------------------------------------------------------------
+WB_FAQ = [
+    ("What do I get?", "A 122-page PDF, sized for A4 paper, that you download from Gumroad after paying. It covers all 214 characters: hiragana and katakana, each with the basic 46, dakuten and handakuten, and yoon."),
+    ("Can I print it on US Letter paper?", "Yes. In your print settings choose Fit to page (sometimes called Scale to fit), and the A4 pages shrink slightly to fit Letter paper."),
+    ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
+    ("Does the workbook have audio?", "A printed book cannot play sound, so every character has its romaji and an English sound guide instead, for example ka as in car. To hear each kana, click it on the <a href=\"/\">hiragana chart</a> or the <a href=\"/katakana-chart\">katakana chart</a>."),
+    ("How is it different from the free chart on this site?", "The website is for seeing, hearing, and testing yourself: the chart, the stroke order animations, and the quiz. The workbook is for writing by hand on paper, with traceable characters and empty boxes for every kana."),
+    ("I am a complete beginner. Is it for me?", "Yes. It starts with あ and follows the order of the chart, one character at a time, so you do not need to know any Japanese first."),
+]
+
+
+def workbook_page():
+    path = WORKBOOK_PAGE
+    title = "Kana Workbook PDF: Hiragana and Katakana Practice Sheets"
+    desc = ("Printable kana workbook: 122 A4 pages covering all 214 hiragana and katakana, with colour-coded stroke order, "
+            "tracing and writing boxes, and a sound guide for every character. PDF, $9.90.")
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in WB_FAQ)
+    product = {"@context": "https://schema.org", "@type": "Product",
+               "name": "Complete Japanese Kana Practice Workbook",
+               "description": desc,
+               "image": SITE + "/kana-workbook/cover.jpg",
+               "brand": {"@type": "Brand", "name": "Hiragana Chart"},
+               "offers": {"@type": "Offer", "price": "9.90", "priceCurrency": "USD",
+                          "availability": "https://schema.org/InStock", "url": WORKBOOK_URL}}
+    jsonld = [product, faq_ld(WB_FAQ), breadcrumb([("Hiragana Chart", "/"), ("Kana workbook", path)])]
+    buy = ('<a class="workbook-btn wb-buy" href="%s" data-placement="%%s" rel="noopener">%sGet the workbook · $9.90</a>'
+           % (WORKBOOK_BUY, BOOK_ICON))
+    body = """
+<body data-script="hiragana">
+  {header}
+  <main class="wrap wb-page">
+    <p class="crumb"><a href="/">Hiragana chart</a> / Kana workbook</p>
+    <section class="wb-hero">
+      <img class="wb-cover" src="/kana-workbook/cover.webp" width="400" height="564" alt="Cover of the Complete Japanese Kana Practice Workbook: hiragana, katakana, stroke order">
+      <div>
+        <p class="kicker">Printable PDF · 122 A4 pages · 214 characters</p>
+        <h1>Kana Workbook: Printable Hiragana and Katakana Practice Sheets</h1>
+        <p class="lede">Stop guessing stroke order. Every hiragana and katakana has its strokes drawn in colour, step by step, with boxes to trace and boxes to write it yourself.</p>
+        <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
+        <p class="wb-small">PDF download from Gumroad, sized for A4 (prints on US Letter with Fit to page).</p>
+        <ul class="wb-points">
+          <li>All <strong>214 characters</strong>: hiragana and katakana, basic 46, dakuten and handakuten, and yoon</li>
+          <li><strong>Colour-coded strokes</strong>: each stroke in its own colour, with a dot where it starts</li>
+          <li><strong>Trace, then write</strong>: 3 tracing boxes and 3 empty boxes for every character</li>
+          <li><strong>Say it like…</strong>: romaji and an English sound guide on every character</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="inside">
+      <h2>What's inside</h2>
+      <p>Every character gets the same four-step layout, so after the first page you know exactly what to do.</p>
+      <figure class="wb-figure"><img src="/kana-workbook/inside-hiragana.webp" width="1400" height="976" loading="lazy" alt="Workbook pages for あ, い, う and え: colour-coded stroke diagram, numbered step strip, three tracing boxes, and three writing boxes for each"><figcaption>Hiragana, basic 46: あ い う え</figcaption></figure>
+      <ol class="wb-steps">
+        <li><strong>Look at the coloured picture.</strong> Stroke 1 is red, stroke 2 blue, stroke 3 green, and so on. A dot marks where each stroke starts.</li>
+        <li><strong>Follow the step strip.</strong> Small pictures show the character growing one stroke at a time, numbered in order.</li>
+        <li><strong>Trace.</strong> Go over the pale characters slowly, in the same order.</li>
+        <li><strong>Write it yourself.</strong> Fill the empty boxes, using the light cross lines to keep the character centred.</li>
+      </ol>
+      <figure class="wb-figure"><img src="/kana-workbook/inside-dakuten.webp" width="1400" height="977" loading="lazy" alt="Workbook pages for ぜ, ぞ, だ and ぢ in the dakuten and handakuten part, with every stroke including the two dots shown in order"><figcaption>Hiragana dakuten and handakuten: the two dots are part of the stroke order</figcaption></figure>
+      <figure class="wb-figure"><img src="/kana-workbook/inside-katakana.webp" width="1400" height="969" loading="lazy" alt="Workbook pages for ダ, ヅ, ヂ and デ in the katakana dakuten part"><figcaption>Katakana dakuten: ダ ヅ ヂ デ</figcaption></figure>
+    </section>
+
+    <section class="section">
+      <h2>What it covers</h2>
+      <table class="facts wb-table"><thead><tr><th></th><th>Hiragana</th><th>Katakana</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Basic 46</th><td>あ to ん</td><td>ア to ン</td></tr>
+          <tr><th scope="row">Dakuten and handakuten</th><td>が to ぽ (25)</td><td>ガ to ポ (25)</td></tr>
+          <tr><th scope="row">Yoon</th><td>きゃ to ぴょ (36)</td><td>キャ to ピョ (36)</td></tr>
+          <tr><th scope="row">Total</th><td>107</td><td>107</td></tr>
+        </tbody></table>
+      <p>214 characters on 122 printable A4 pages.</p>
+    </section>
+
+    <section class="section">
+      <h2>How to use it with this site</h2>
+      <figure class="wb-figure wb-narrow"><img src="/kana-workbook/how-to-use.webp" width="1200" height="1111" loading="lazy" alt="The workbook's How to use this book page: look at the coloured picture, follow the step strip, trace, write it yourself, say it"><figcaption>The workbook's own "How to use this book" page</figcaption></figure>
+      <ul class="next-steps">
+        <li><strong>Hear it first.</strong> Click the character on the <a href="/">hiragana chart</a> or <a href="/katakana-chart">katakana chart</a> to hear it, then say it out loud each time you write it.</li>
+        <li><strong>Watch it move.</strong> Every kana has a <a href="/hiragana">stroke order page</a> with the strokes drawn one by one.</li>
+        <li><strong>Test yourself.</strong> After each row, check you can read it in the <a href="/quiz">hiragana quiz</a> or <a href="/katakana-quiz">katakana quiz</a>.</li>
+      </ul>
+    </section>
+
+    <section class="section wb-cta">
+      <h2>Get the Kana Workbook</h2>
+      <p>122 printable A4 pages · 214 characters · PDF · $9.90</p>
+      <p class="actions">{buy_bottom}</p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Workbook questions</h2>
+{faq}
+    </section>
+  </main>
+  {footer}
+  <script src="/nav.js"></script>
+  <script>
+    // Count clicks on the buy buttons in GA4 and Clarity, by placement.
+    document.querySelectorAll(".wb-buy").forEach(function (a) {{
+      a.addEventListener("click", function () {{
+        try {{ if (window.gtag) gtag("event", "workbook_buy_click", {{ placement: a.dataset.placement }}); }} catch (e) {{}}
+        try {{ if (window.clarity) clarity("event", "workbook_buy_click"); }} catch (e) {{}}
+      }});
+    }});
+  </script>
+</body>
+</html>
+""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", faq=faq, footer=FOOTER)
+    write("kana-workbook/index.html", head(title, desc, path, jsonld,
+                                           og_title="Kana Workbook: Hiragana and Katakana Practice Sheets (PDF)",
+                                           og_alt="Complete Japanese Kana Practice Workbook cover") + body)
+
 # --------------------------------------------------------------------------
 # Katakana quiz (derived from quiz/index.html)
 # --------------------------------------------------------------------------
@@ -1086,7 +1228,7 @@ def sitemap():
     urls = [("/", "weekly", "1.0"), ("/katakana-chart", "weekly", "0.9"), ("/quiz", "weekly", "0.9"),
             ("/katakana-quiz", "weekly", "0.9"), ("/kanji-translator", "weekly", "0.9"),
             ("/hiragana", "monthly", "0.8"), ("/katakana", "monthly", "0.8"),
-            ("/yoon-chart", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
+            ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3")]
@@ -1123,6 +1265,11 @@ ADS = {
     "smartlink": None,
 }
 NO_NATIVE = {"about", "privacy"}
+PROMO_PAGES = {
+    "hiragana-quiz-guide": "Ready to write what you can read?",
+    "dakuten-yoon-guide": "Practise dakuten and yoon on paper",
+    "confusable-kana": "Write the look-alikes until they stop looking alike",
+}
 
 # Google tag for GA4, exactly as generated in Google's setup ("Manual install",
 # container GTM-W5CMHQBH). Google asks for it right after <head>, once per page.
@@ -1145,7 +1292,7 @@ CLARITY_TAG = """<script type="text/javascript">
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "%s");
 </script>"""
-AD_MARK = re.compile(r"\n?[ \t]*<!-- (?:ad|analytics):(\w+) -->.*?<!-- /(?:ad|analytics):\1 -->", re.S)
+AD_MARK = re.compile(r"\n?[ \t]*<!-- (?:ad|analytics|promo):(\w+) -->.*?<!-- /(?:ad|analytics|promo):\1 -->", re.S)
 
 
 def apply_ads():
@@ -1159,7 +1306,11 @@ def apply_ads():
         with open(path, encoding="utf-8") as f:
             t = f.read()
         t = AD_MARK.sub("", t)
-        if ADS["native"] and rel.split(os.sep)[0] not in NO_NATIVE:
+        top = rel.split(os.sep)[0]
+        if rel in PROMO_PAGES:
+            t = t.replace("</main>", "  <!-- promo:workbook -->\n    %s\n    <!-- /promo:workbook -->\n  </main>"
+                          % workbook_promo(PROMO_PAGES[rel], "guide-" + rel), 1)
+        if ADS["native"] and top not in NO_NATIVE:
             box = ('\n    <!-- ad:native -->\n    <aside class="ad-slot no-print" aria-label="Advertisement">'
                    '<p class="ad-label">Advertisement</p>\n%s\n    </aside>\n    <!-- /ad:native -->' % ADS["native"])
             for anchor in ('<nav class="pager"', '<section class="section" id="faq">',
@@ -1196,6 +1347,7 @@ def main():
             char_page(e, script, ENTRIES[i - 1] if i else None, ENTRIES[i + 1] if i + 1 < len(ENTRIES) else None)
     yoon_page()
     keyboard_page()
+    workbook_page()
     # update_hand_written() first: katakana_quiz() copies quiz/index.html, nav included
     update_hand_written()
     katakana_quiz()
