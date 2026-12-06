@@ -1050,12 +1050,15 @@ def keyboard_page():
 # Facts here come from the workbook itself; do not add claims (reviews,
 # sales, refund terms) that the product does not state.
 # --------------------------------------------------------------------------
+WB_COUNTRIES = ["US", "GB", "CA", "AU", "NZ", "IE", "DE", "FR", "ES", "IT", "NL", "SE", "PL", "BR", "MX",
+                "JP", "KR", "TW", "HK", "SG", "MY", "ID", "PH", "TH", "VN", "IN", "AE", "ZA"]
 WB_FAQ = [
     ("What do I get?", "A 122-page PDF, sized for A4 paper, that you download from Gumroad after paying. It covers all 214 characters: hiragana and katakana, each with the basic 46, dakuten and handakuten, and yoon."),
     ("Can I print it on US Letter paper?", "Yes. In your print settings choose Fit to page (sometimes called Scale to fit), and the A4 pages shrink slightly to fit Letter paper."),
     ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
     ("Does the workbook have audio?", "A printed book cannot play sound, so every character has its romaji and an English sound guide instead, for example ka as in car. To hear each kana, click it on the <a href=\"/\">hiragana chart</a> or the <a href=\"/katakana-chart\">katakana chart</a>."),
     ("How is it different from the free chart on this site?", "The website is for seeing, hearing, and testing yourself: the chart, the stroke order animations, and the quiz. The workbook is for writing by hand on paper, with traceable characters and empty boxes for every kana."),
+    ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy."),
     ("I am a complete beginner. Is it for me?", "Yes. It starts with あ and follows the order of the chart, one character at a time, so you do not need to know any Japanese first."),
 ]
 
@@ -1072,7 +1075,12 @@ def workbook_page():
                "image": SITE + "/kana-workbook/cover.jpg",
                "brand": {"@type": "Brand", "name": "Hiragana Chart"},
                "offers": {"@type": "Offer", "price": "9.90", "priceCurrency": "USD",
-                          "availability": "https://schema.org/InStock", "url": WORKBOOK_URL}}
+                          "availability": "https://schema.org/InStock", "url": WORKBOOK_URL,
+                          # Digital download: nothing is shipped, and refunds are not offered.
+                          "shippingDetails": {"@type": "OfferShippingDetails", "doesNotShip": True},
+                          "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
+                                                      "applicableCountry": WB_COUNTRIES,
+                                                      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}
     jsonld = [product, faq_ld(WB_FAQ), breadcrumb([("Hiragana Chart", "/"), ("Kana workbook", path)])]
     buy = ('<a class="workbook-btn wb-buy" href="%s" data-placement="%%s" rel="noopener">%sGet the workbook · $9.90</a>'
            % (WORKBOOK_BUY, BOOK_ICON))
@@ -1088,7 +1096,7 @@ def workbook_page():
         <h1>Kana Workbook: Printable Hiragana and Katakana Practice Sheets</h1>
         <p class="lede">Stop guessing stroke order. Every hiragana and katakana has its strokes drawn in colour, step by step, with boxes to trace and boxes to write it yourself.</p>
         <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
-        <p class="wb-small">PDF download from Gumroad, sized for A4 (prints on US Letter with Fit to page).</p>
+        <p class="wb-small">PDF download from Gumroad, sized for A4 (prints on US Letter with Fit to page). Digital product: no refunds.</p>
         <ul class="wb-points">
           <li>All <strong>214 characters</strong>: hiragana and katakana, basic 46, dakuten and handakuten, and yoon</li>
           <li><strong>Colour-coded strokes</strong>: each stroke in its own colour, with a dot where it starts</li>
@@ -1136,7 +1144,7 @@ def workbook_page():
 
     <section class="section wb-cta">
       <h2>Get the Kana Workbook</h2>
-      <p>122 printable A4 pages · 214 characters · PDF · $9.90</p>
+      <p>122 printable A4 pages · 214 characters · PDF · $9.90 · Digital download, no refunds</p>
       <p class="actions">{buy_bottom}</p>
     </section>
 
