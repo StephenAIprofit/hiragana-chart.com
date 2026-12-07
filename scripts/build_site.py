@@ -224,6 +224,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/hiragana-quiz-guide">Hiragana Quiz guide</a>
           <a href="/confusable-kana">Confusable kana</a>
           <a href="/dakuten-yoon-guide">Dakuten and Yoon</a>
+          <a href="/christmas-in-japanese">Christmas in Japanese</a>
         </div>
       </div>
     </nav>"""
@@ -238,7 +239,7 @@ FOOTER = """<footer>
     <div class="wrap">
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Kanji Translator</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a></p>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a></p>
-      <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a></p>
+      <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
     </div>
   </footer>"""
@@ -1059,6 +1060,7 @@ WB_FAQ = [
     ("Does the workbook have audio?", "A printed book cannot play sound, so every character has its romaji and an English sound guide instead, for example ka as in car. To hear each kana, click it on the <a href=\"/\">hiragana chart</a> or the <a href=\"/katakana-chart\">katakana chart</a>."),
     ("How is it different from the free chart on this site?", "The website is for seeing, hearing, and testing yourself: the chart, the stroke order animations, and the quiz. The workbook is for writing by hand on paper, with traceable characters and empty boxes for every kana."),
     ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy."),
+    ("Can I give it as a gift?", "Yes. After you pay, Gumroad sends the download link to your email within minutes. Download the PDF and send it to the person, or print it for them, and use the free printable gift card in the Give it as a gift section of this page. Because nothing is shipped, it works as a last-minute present."),
     ("I am a complete beginner. Is it for me?", "Yes. It starts with あ and follows the order of the chart, one character at a time, so you do not need to know any Japanese first."),
 ]
 
@@ -1132,6 +1134,25 @@ def workbook_page():
       <p>214 characters on 122 printable A4 pages.</p>
     </section>
 
+    <section class="section" id="gift">
+      <h2>Give it as a gift</h2>
+      <p>Nothing is shipped, so the workbook is a gift you can still buy on Christmas Eve or the morning of a birthday.</p>
+      <ol class="wb-steps">
+        <li><strong>Buy it.</strong> Gumroad emails you the download link within minutes.</li>
+        <li><strong>Send or print it.</strong> Email the PDF to them, or print the pages and put them in a folder.</li>
+        <li><strong>Add the card.</strong> Print the gift card below, write their name, and put it in a Christmas card or on top of the printed pages.</li>
+      </ol>
+      <div class="gift-card" id="gift-card">
+        <p class="gift-jp">メリークリスマス</p>
+        <p class="gift-en">Merry Christmas · merī kurisumasu</p>
+        <p class="gift-to">For: ______________________</p>
+        <p class="gift-what">Your gift: the <strong>Kana Workbook</strong>, 122 pages for learning to write all 214 hiragana and katakana, stroke by stroke.</p>
+        <p class="gift-from">From: ______________________</p>
+        <p class="gift-site">Hear every character at hiragana-chart.com</p>
+      </div>
+      <p class="actions no-print">{buy_gift} <button class="print" type="button" id="print-gift">Print the gift card</button></p>
+    </section>
+
     <section class="section">
       <h2>How to use it with this site</h2>
       <figure class="wb-figure wb-narrow"><img src="/kana-workbook/how-to-use.webp" width="1200" height="1111" loading="lazy" alt="The workbook's How to use this book page: look at the coloured picture, follow the step strip, trace, write it yourself, say it"><figcaption>The workbook's own "How to use this book" page</figcaption></figure>
@@ -1163,13 +1184,237 @@ def workbook_page():
         try {{ if (window.clarity) clarity("event", "workbook_buy_click"); }} catch (e) {{}}
       }});
     }});
+    // Print only the gift card.
+    document.getElementById("print-gift").addEventListener("click", function () {{
+      document.body.classList.add("print-gift");
+      try {{ if (window.gtag) gtag("event", "gift_card_print"); }} catch (e) {{}}
+      window.print();
+    }});
+    window.addEventListener("afterprint", function () {{ document.body.classList.remove("print-gift"); }});
   </script>
 </body>
 </html>
-""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", faq=faq, footer=FOOTER)
+""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", buy_gift=buy % "gift", faq=faq, footer=FOOTER)
     write("kana-workbook/index.html", head(title, desc, path, jsonld,
                                            og_title="Kana Workbook: Hiragana and Katakana Practice Sheets (PDF)",
                                            og_alt="Complete Japanese Kana Practice Workbook cover") + body)
+
+# --------------------------------------------------------------------------
+# Christmas and New Year in Japanese ( /christmas-in-japanese )
+# Seasonal, but kept all year: it earns its search ranking for next December.
+# --------------------------------------------------------------------------
+XMAS_PAGE = "/christmas-in-japanese"
+# (japanese, romaji, english, note)
+XMAS_WORDS = [
+    ("メリークリスマス", "merī kurisumasu", "Merry Christmas", "Borrowed from English, so it is written in katakana."),
+    ("クリスマス", "kurisumasu", "Christmas", ""),
+    ("クリスマスイブ", "kurisumasu ibu", "Christmas Eve", "The big night in Japan, more than the 25th."),
+    ("サンタクロース", "santa kurōsu", "Santa Claus", "Children usually say サンタさん (santa-san)."),
+    ("トナカイ", "tonakai", "reindeer", "A word from Ainu, written in katakana."),
+    ("プレゼント", "purezento", "present, gift", ""),
+    ("クリスマスツリー", "kurisumasu tsurī", "Christmas tree", ""),
+    ("クリスマスケーキ", "kurisumasu kēki", "Christmas cake", "Sponge cake with whipped cream and strawberries."),
+    ("フライドチキン", "furaido chikin", "fried chicken", "The usual Christmas Eve dinner (see below)."),
+    ("イルミネーション", "iruminēshon", "light display", "The winter light-ups in city streets and parks."),
+    ("ゆき", "yuki", "snow", "Kanji: 雪"),
+    ("ふゆ", "fuyu", "winter", "Kanji: 冬"),
+    ("ほし", "hoshi", "star", "Kanji: 星"),
+    ("くつした", "kutsushita", "sock, stocking", "Kanji: 靴下"),
+    ("ふゆやすみ", "fuyuyasumi", "winter holidays", "Kanji: 冬休み"),
+]
+NEWYEAR_WORDS = [
+    ("よいおとしを", "yoi otoshi o", "Have a good New Year", "Said before January 1, when you part for the year. Kanji: 良いお年を"),
+    ("あけましておめでとうございます", "akemashite omedetō gozaimasu", "Happy New Year",
+     "Said from January 1 only. With friends: あけおめ (akeome)."),
+    ("ことしもよろしくおねがいします", "kotoshi mo yoroshiku onegai shimasu", "I look forward to this year with you",
+     "Follows Happy New Year, in person and on cards."),
+    ("おおみそか", "ōmisoka", "New Year's Eve", "Kanji: 大晦日"),
+    ("おしょうがつ", "oshōgatsu", "the New Year holidays", "Kanji: お正月"),
+    ("ねんがじょう", "nengajō", "New Year's card", "Kanji: 年賀状"),
+    ("おおそうじ", "ōsōji", "big year-end clean", "Kanji: 大掃除"),
+    ("としこしそば", "toshikoshi soba", "year-crossing soba", "Noodles eaten on New Year's Eve. Kanji: 年越しそば"),
+    ("はつもうで", "hatsumōde", "first shrine visit of the year", "Kanji: 初詣"),
+    ("おとしだま", "otoshidama", "New Year money for children", "Kanji: お年玉"),
+    ("ふくぶくろ", "fukubukuro", "lucky bag", "Sealed bags of goods that shops sell at a discount at New Year. Kanji: 福袋"),
+]
+# Tracing sheets: one A4 page each, up to 10 characters per word.
+XMAS_SHEETS = [
+    ("sheet-christmas", "Christmas words in katakana", "katakana",
+     ["メリークリスマス", "サンタクロース", "プレゼント", "トナカイ", "ケーキ"]),
+    ("sheet-newyear", "Winter and New Year words in hiragana", "hiragana",
+     ["あけましておめでとう", "よいおとしを", "おしょうがつ", "ゆき", "ふゆ"]),
+]
+XMAS_FAQ = [
+    ("How do you say Merry Christmas in Japanese?",
+     "メリークリスマス (merī kurisumasu). It comes from English, so it is written in katakana, and the ー after メ makes the e sound long."),
+    ("Can I write Merry Christmas in hiragana?",
+     "You can (めりーくりすます), but nobody does. Words borrowed from other languages are written in katakana, so on cards and in shops you will always see メリークリスマス."),
+    ("Is Christmas a holiday in Japan?",
+     "No. December 25 is an ordinary working day. Christmas is a seasonal celebration rather than a religious one, and the national holidays come at New Year."),
+    ("What do people in Japan eat at Christmas?",
+     "Fried chicken, very often from KFC, and a Christmas cake: a sponge cake with whipped cream and strawberries. Both are usually ordered in advance and eaten on Christmas Eve."),
+    ("How do you say Happy New Year in Japanese?",
+     "あけましておめでとうございます (akemashite omedetō gozaimasu), from January 1. Before the new year starts, say よいおとしを (yoi otoshi o), \"have a good year-end\"."),
+    ("Are the tracing sheets free?",
+     "Yes. Press the print button above a sheet: only that sheet prints, on one A4 page. On US Letter paper, choose Fit to page."),
+]
+
+
+def kana_links(word):
+    """Each kana of a word linked to its stroke order page, where there is one."""
+    out = []
+    for ch in word:
+        e = BY_K.get(ch) or BY_H.get(ch)
+        if e and ch not in "ャュョゃゅょ":
+            script = "katakana" if ch in BY_K else "hiragana"
+            out.append('<a href="%s">%s</a>' % (char_url(e, script), ch))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def word_rows(words):
+    return "\n".join('          <tr><td class="jp">%s</td><td>%s</td><td>%s</td><td class="left">%s</td></tr>'
+                     % (j, E(r), E(en), E(n)) for j, r, en, n in words)
+
+
+def tracing_sheet(sid, label, script, words):
+    rows = []
+    for w in words:
+        cells = len(w)
+        trace = "".join('<span class="tb trace">%s</span>' % ch for ch in w)
+        empty = '<span class="tb"></span>' * cells
+        rows.append('<div class="ts-word"><p class="ts-label"><span class="jp">%s</span> %s</p>'
+                    '<div class="ts-row">%s</div><div class="ts-row">%s</div><div class="ts-row">%s</div></div>'
+                    % (w, E(WORD_ROMAJI.get(w, "")), trace, trace, empty))
+    return """      <div class="sheet" id="{sid}">
+        <p class="ts-head">{label} · <span class="ts-site">hiragana-chart.com</span></p>
+        <p class="ts-name">Name: ________________________</p>
+        <div class="sheet-words">
+{rows}
+        </div>
+      </div>
+      <p class="no-print actions"><button class="print" type="button" data-sheet="{sid}">Print this sheet ({script})</button></p>""".format(
+        sid=sid, label=E(label), script=script, rows="\n".join("        " + r for r in rows))
+
+
+WORD_ROMAJI = {j: r for j, r, _, _ in XMAS_WORDS + NEWYEAR_WORDS}
+WORD_ROMAJI.update({"あけましておめでとう": "akemashite omedetō", "ケーキ": "kēki"})
+
+
+def christmas_page():
+    path = XMAS_PAGE
+    title = "Christmas in Japanese: Merry Christmas, Words, Customs, Tracing Sheets"
+    desc = ("How to say Merry Christmas in Japanese (メリークリスマス), 26 Christmas and New Year words with romaji, "
+            "how Japan celebrates, and free printable kana tracing sheets.")
+    sheet_chars = "".join(sorted(set("".join(w for _, _, _, ws in XMAS_SHEETS for w in ws))))
+    from urllib.parse import quote
+    klee = ('<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap&text=%s" rel="stylesheet">'
+            % quote(sheet_chars))
+    jsonld = [{"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+               "inLanguage": "en", "url": SITE + path, "dateModified": TODAY,
+               "author": {"@type": "Organization", "name": "Hiragana Chart", "url": SITE + "/"}},
+              faq_ld(XMAS_FAQ), breadcrumb([("Hiragana Chart", "/"), ("Christmas in Japanese", path)])]
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in XMAS_FAQ)
+    sheets = "\n".join(tracing_sheet(*s) for s in XMAS_SHEETS)
+    body = """
+<body data-script="katakana" class="xmas-page">
+  {header}
+  <main class="wrap">
+    <p class="crumb no-print"><a href="/">Hiragana chart</a> / Christmas in Japanese</p>
+    <p class="kicker">Seasonal guide · free printables</p>
+    <h1>Christmas in Japanese: Words, Customs, and Free Tracing Sheets</h1>
+    <p class="lede">Merry Christmas in Japanese is <span class="jp">メリークリスマス</span> (merī kurisumasu). Below are the Christmas and New Year words you will see in Japan, how the season is actually celebrated there, and two printable sheets for practising the kana by hand.</p>
+    <p class="no-print actions"><a class="quiz-cta" href="#sheets">Free tracing sheets</a> <a class="quiz-cta ghost" href="#gift">Last-minute gift idea</a></p>
+
+    <section class="section">
+      <h2>Merry Christmas, letter by letter</h2>
+      <p class="xmas-big jp">{merry}</p>
+      <table class="facts"><thead><tr><th>Kana</th><th>Romaji</th><th>What it does</th></tr></thead><tbody>
+          <tr><td class="jp">メ</td><td>me</td><td class="left">The first sound of merry.</td></tr>
+          <tr><td class="jp">ー</td><td>(long)</td><td class="left">The long vowel mark: it stretches the e, so メー is mē.</td></tr>
+          <tr><td class="jp">リ</td><td>ri</td><td class="left">Japanese has no separate l sound, so l and r both use the r row.</td></tr>
+          <tr><td class="jp">ク</td><td>ku</td><td class="left">The k of Christmas, with a soft u that is almost silent.</td></tr>
+          <tr><td class="jp">リ</td><td>ri</td><td class="left">The r of Christmas.</td></tr>
+          <tr><td class="jp">ス</td><td>su</td><td class="left">The s, again with a very light u.</td></tr>
+          <tr><td class="jp">マ</td><td>ma</td><td class="left">The ma.</td></tr>
+          <tr><td class="jp">ス</td><td>su</td><td class="left">The final s.</td></tr>
+        </tbody></table>
+      <p>Click a character above to see its stroke order. Every kana in the word is katakana, because Christmas is a word borrowed from English; the <a href="/katakana-chart">katakana chart</a> has all 46 with audio.</p>
+    </section>
+
+    <section class="section" id="words">
+      <h2>Christmas words in Japanese</h2>
+      <table class="facts xmas-words"><thead><tr><th>Japanese</th><th>Romaji</th><th>English</th><th>Note</th></tr></thead><tbody>
+{xmas_rows}
+        </tbody></table>
+    </section>
+
+    <section class="section" id="japan">
+      <h2>How Japan celebrates Christmas</h2>
+      <ul class="next-steps">
+        <li><strong>Christmas Eve is the main event.</strong> <span class="jp">クリスマスイブ</span> is a night out for couples, much like Valentine's Day in the US. Restaurants are booked weeks ahead.</li>
+        <li><strong>Fried chicken for dinner.</strong> Since a KFC campaign in 1974, a bucket of fried chicken has become the standard Christmas Eve meal. Many families pre-order it.</li>
+        <li><strong>Strawberry Christmas cake.</strong> The <span class="jp">クリスマスケーキ</span> is a white sponge cake with whipped cream and strawberries, ordered from a bakery, department store, or convenience store.</li>
+        <li><strong>Santa still comes.</strong> Children get a present from <span class="jp">サンタさん</span>, usually found by the pillow on the morning of the 25th.</li>
+        <li><strong>Lights everywhere.</strong> Cities put up <span class="jp">イルミネーション</span>, big winter light displays that run from November to the new year.</li>
+        <li><strong>December 25 is a normal day.</strong> It is not a public holiday. On the 26th the Christmas decorations come down and the New Year ones go up.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="new-year">
+      <h2>New Year words: the bigger holiday</h2>
+      <p>In Japan, New Year (<span class="jp">おしょうがつ</span>) is the family holiday, the way Christmas is in the US. People clean the whole house, send New Year's cards timed to arrive on January 1, and visit a shrine in the first days of the year.</p>
+      <table class="facts xmas-words"><thead><tr><th>Japanese</th><th>Romaji</th><th>English</th><th>Note</th></tr></thead><tbody>
+{ny_rows}
+        </tbody></table>
+      <p>To type any of these, use the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>meri-kurisumasu</code> with capitals for katakana, or <code>akemashiteomedetou</code> for hiragana.</p>
+    </section>
+
+    <section class="section" id="sheets">
+      <h2>Free printable tracing sheets</h2>
+      <p>Each sheet is one A4 page: trace the grey characters twice, then write the word in the empty row. Say the word out loud each time.</p>
+{sheets}
+    </section>
+
+    <section class="section wb-cta" id="gift">
+      <h2>A last-minute gift for someone learning Japanese</h2>
+      <p>The <a href="/kana-workbook">Kana Workbook</a> is a PDF, so nothing has to be shipped: buy it on Christmas Eve and it is ready to give the same day. It has 122 printable A4 pages covering all 214 hiragana and katakana, with colour-coded stroke order and boxes to trace and write.</p>
+      <p class="actions"><a class="workbook-btn" href="/kana-workbook#gift">{book}Give the Kana Workbook · $9.90</a></p>
+      <p class="wb-small">There is a free printable gift card on the workbook page.</p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Christmas in Japanese: questions</h2>
+{faq}
+    </section>
+  </main>
+  {footer}
+  <script src="/nav.js"></script>
+  <script>
+    // Print one tracing sheet on its own.
+    document.querySelectorAll("button[data-sheet]").forEach(function (b) {{
+      b.addEventListener("click", function () {{
+        var id = b.dataset.sheet;
+        document.body.classList.add("print-sheet");
+        document.getElementById(id).classList.add("printing");
+        try {{ if (window.gtag) gtag("event", "sheet_print", {{ sheet: id }}); }} catch (e) {{}}
+        window.print();
+      }});
+    }});
+    window.addEventListener("afterprint", function () {{
+      document.body.classList.remove("print-sheet");
+      document.querySelectorAll(".sheet.printing").forEach(function (s) {{ s.classList.remove("printing"); }});
+    }});
+  </script>
+</body>
+</html>
+""".format(header=HEADER, merry=kana_links("メリークリスマス"), xmas_rows=word_rows(XMAS_WORDS),
+           ny_rows=word_rows(NEWYEAR_WORDS), sheets=sheets, book=BOOK_ICON, faq=faq, footer=FOOTER)
+    write("christmas-in-japanese/index.html",
+          head(title, desc, path, jsonld, og_title="Christmas in Japanese: Merry Christmas, Words and Free Tracing Sheets",
+               og_alt="Merry Christmas in Japanese: メリークリスマス", extra_meta=klee) + body)
+
 
 # --------------------------------------------------------------------------
 # Katakana quiz (derived from quiz/index.html)
@@ -1238,7 +1483,8 @@ def sitemap():
             ("/hiragana", "monthly", "0.8"), ("/katakana", "monthly", "0.8"),
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
-            ("/dakuten-yoon-guide", "monthly", "0.8"), ("/about", "monthly", "0.5"),
+            ("/dakuten-yoon-guide", "monthly", "0.8"),
+            ("/christmas-in-japanese", "weekly", "0.8"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3")]
     for script in ("hiragana", "katakana"):
         for e in ENTRIES:
@@ -1273,6 +1519,16 @@ ADS = {
     "smartlink": None,
 }
 NO_NATIVE = {"about", "privacy"}
+# Seasonal banner at the top of the busiest pages. The script hides it after
+# SEASON_UNTIL even if nobody rebuilds; set SEASON to None and rebuild to remove it.
+SEASON_UNTIL = "2027-01-08"
+SEASON = ('<p class="season-banner no-print" id="season-banner"><span class="jp">メリークリスマス</span> '
+          '<a href="/christmas-in-japanese">Christmas and New Year in Japanese: words, customs, free tracing sheets</a>'
+          '<span class="season-gift"> · <a href="/kana-workbook#gift">Last-minute gift: the Kana Workbook PDF</a></span></p>'
+          '<script>if (new Date() >= new Date("%sT00:00:00")) document.getElementById("season-banner").remove();</script>'
+          % SEASON_UNTIL)
+SEASON_PAGES = {".", "katakana-chart", "quiz", "katakana-quiz", "hiragana", "katakana", "yoon-chart",
+                "japanese-keyboard", "kanji-translator"}
 PROMO_PAGES = {
     "hiragana-quiz-guide": "Ready to write what you can read?",
     "dakuten-yoon-guide": "Practise dakuten and yoon on paper",
@@ -1315,6 +1571,11 @@ def apply_ads():
             t = f.read()
         t = AD_MARK.sub("", t)
         top = rel.split(os.sep)[0]
+        if SEASON and rel in SEASON_PAGES:
+            t, n = re.subn(r'(<main class="wrap[^"]*">)', r"\1\n    <!-- promo:season -->\n    "
+                           + SEASON.replace("\\", "\\\\") + "\n    <!-- /promo:season -->", t, count=1)
+            if n != 1:
+                raise SystemExit("no <main> for the season banner in %s" % path)
         if rel in PROMO_PAGES:
             t = t.replace("</main>", "  <!-- promo:workbook -->\n    %s\n    <!-- /promo:workbook -->\n  </main>"
                           % workbook_promo(PROMO_PAGES[rel], "guide-" + rel), 1)
@@ -1356,6 +1617,7 @@ def main():
     yoon_page()
     keyboard_page()
     workbook_page()
+    christmas_page()
     # update_hand_written() first: katakana_quiz() copies quiz/index.html, nav included
     update_hand_written()
     katakana_quiz()

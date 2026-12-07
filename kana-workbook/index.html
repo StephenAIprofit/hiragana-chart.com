@@ -147,6 +147,14 @@
   },
   {
    "@type": "Question",
+   "name": "Can I give it as a gift?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. After you pay, Gumroad sends the download link to your email within minutes. Download the PDF and send it to the person, or print it for them, and use the free printable gift card in the Give it as a gift section of this page. Because nothing is shipped, it works as a last-minute present."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "I am a complete beginner. Is it for me?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -227,6 +235,7 @@
           <a href="/hiragana-quiz-guide">Hiragana Quiz guide</a>
           <a href="/confusable-kana">Confusable kana</a>
           <a href="/dakuten-yoon-guide">Dakuten and Yoon</a>
+          <a href="/christmas-in-japanese">Christmas in Japanese</a>
         </div>
       </div>
     </nav>
@@ -276,6 +285,25 @@
       <p>214 characters on 122 printable A4 pages.</p>
     </section>
 
+    <section class="section" id="gift">
+      <h2>Give it as a gift</h2>
+      <p>Nothing is shipped, so the workbook is a gift you can still buy on Christmas Eve or the morning of a birthday.</p>
+      <ol class="wb-steps">
+        <li><strong>Buy it.</strong> Gumroad emails you the download link within minutes.</li>
+        <li><strong>Send or print it.</strong> Email the PDF to them, or print the pages and put them in a folder.</li>
+        <li><strong>Add the card.</strong> Print the gift card below, write their name, and put it in a Christmas card or on top of the printed pages.</li>
+      </ol>
+      <div class="gift-card" id="gift-card">
+        <p class="gift-jp">メリークリスマス</p>
+        <p class="gift-en">Merry Christmas · merī kurisumasu</p>
+        <p class="gift-to">For: ______________________</p>
+        <p class="gift-what">Your gift: the <strong>Kana Workbook</strong>, 122 pages for learning to write all 214 hiragana and katakana, stroke by stroke.</p>
+        <p class="gift-from">From: ______________________</p>
+        <p class="gift-site">Hear every character at hiragana-chart.com</p>
+      </div>
+      <p class="actions no-print"><a class="workbook-btn wb-buy" href="https://stephenzy2.gumroad.com/l/kanabook?utm_source=hiragana-chart&utm_medium=website&utm_campaign=kana-workbook" data-placement="gift" rel="noopener"><svg class="book-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Get the workbook · $9.90</a> <button class="print" type="button" id="print-gift">Print the gift card</button></p>
+    </section>
+
     <section class="section">
       <h2>How to use it with this site</h2>
       <figure class="wb-figure wb-narrow"><img src="/kana-workbook/how-to-use.webp" width="1200" height="1111" loading="lazy" alt="The workbook's How to use this book page: look at the coloured picture, follow the step strip, trace, write it yourself, say it"><figcaption>The workbook's own "How to use this book" page</figcaption></figure>
@@ -306,6 +334,7 @@
       <details><summary>Does the workbook have audio?</summary><p>A printed book cannot play sound, so every character has its romaji and an English sound guide instead, for example ka as in car. To hear each kana, click it on the <a href="/">hiragana chart</a> or the <a href="/katakana-chart">katakana chart</a>.</p></details>
       <details><summary>How is it different from the free chart on this site?</summary><p>The website is for seeing, hearing, and testing yourself: the chart, the stroke order animations, and the quiz. The workbook is for writing by hand on paper, with traceable characters and empty boxes for every kana.</p></details>
       <details><summary>Can I get a refund?</summary><p>No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy.</p></details>
+      <details><summary>Can I give it as a gift?</summary><p>Yes. After you pay, Gumroad sends the download link to your email within minutes. Download the PDF and send it to the person, or print it for them, and use the free printable gift card in the Give it as a gift section of this page. Because nothing is shipped, it works as a last-minute present.</p></details>
       <details><summary>I am a complete beginner. Is it for me?</summary><p>Yes. It starts with あ and follows the order of the chart, one character at a time, so you do not need to know any Japanese first.</p></details>
     </section>
   </main>
@@ -313,7 +342,7 @@
     <div class="wrap">
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Kanji Translator</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a></p>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a></p>
-      <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a></p>
+      <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
     </div>
   </footer>
@@ -326,6 +355,13 @@
         try { if (window.clarity) clarity("event", "workbook_buy_click"); } catch (e) {}
       });
     });
+    // Print only the gift card.
+    document.getElementById("print-gift").addEventListener("click", function () {
+      document.body.classList.add("print-gift");
+      try { if (window.gtag) gtag("event", "gift_card_print"); } catch (e) {}
+      window.print();
+    });
+    window.addEventListener("afterprint", function () { document.body.classList.remove("print-gift"); });
   </script>
 </body>
 </html>
