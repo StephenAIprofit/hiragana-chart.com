@@ -266,3 +266,46 @@ table.kb-rules td:first-child { white-space: nowrap; }
   .wb-hero h1 { font-size: 1.85rem; line-height: 1.1; }
   .wb-points { clear: both; }
 }
+/* Seasonal banner (Christmas and New Year) */
+.season-banner { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap;
+  margin: 6px 0 16px; padding: 12px 16px 12px 58px; border-radius: 14px; color: #fff; font-size: 0.95rem;
+  background: 
+    radial-gradient(#ffffff55 1px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(120deg, #123d2b, #1b5a3d);
+  box-shadow: 0 6px 18px rgba(18,61,43,.25), inset 0 0 0 1px rgba(243,201,105,.45); }
+.season-banner::before { content: "🎄"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1.7rem; }
+.season-banner .jp { font-family: "Noto Sans JP", sans-serif; color: #f3c969; font-weight: 500; letter-spacing: .04em; }
+.season-banner a { color: #fff; font-weight: 600; text-decoration-color: #f3c969; text-underline-offset: 3px; }
+.season-gift a { display: inline-block; background: #c8102e; color: #fff; border-radius: 999px; padding: 4px 12px; text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.season-gift a:hover { background: #a50d26; }
+@media (max-width: 600px) { .season-banner { padding-left: 54px; } .sg-more { display: none; } }
+/* Gift card (workbook page) */
+.gift-card { position: relative; max-width: 540px; margin: 18px 0; padding: 30px 30px 22px; color: #fff; text-align: center; border-radius: 16px;
+  background: radial-gradient(#ffffff40 1px, transparent 1.6px) 0 0 / 20px 20px, linear-gradient(150deg, #123d2b, #1f6b45);
+  box-shadow: inset 0 0 0 3px #f3c969, inset 0 0 0 9px #123d2b, inset 0 0 0 10px #f3c969, 0 10px 28px rgba(0,0,0,.18);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gift-card::after { content: "🎀"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; }
+.gift-card > * { position: relative; z-index: 1; }
+.gift-card p { margin: 6px 0; }
+.gift-jp { font-family: "Noto Sans JP", sans-serif; font-size: 2.1rem; color: #f3c969; font-weight: 500; letter-spacing: .05em; text-shadow: 0 2px 0 #0c2a1d; }
+.gift-en { color: #e8efe9; }
+.gift-to, .gift-from { text-align: left; margin: 14px 0 !important; background: rgba(255,255,255,.92); color: var(--ink); border-radius: 8px; padding: 8px 12px; }
+.gift-what { background: rgba(12,42,29,.75); border-radius: 10px; padding: 10px 12px; }
+.gift-site { color: #cfe0d4; font-size: 0.85rem; }
+@media print {
+  body.print-gift header, body.print-gift footer, body.print-gift main > *:not(#gift),
+  body.print-gift #gift > *:not(.gift-card) { display: none !important; }
+  body.print-gift { background: #fff; }
+}
+/* New Year versions of the banner and gift card (switched by date in the page script) */
+.season-banner.ny { color: var(--ink);
+  background: radial-gradient(#c8102e22 1px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(120deg, #fffaf0, #fdf0dc);
+  box-shadow: 0 6px 18px rgba(200,16,46,.15), inset 0 0 0 2px #c8102e, inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #c9a14a; }
+.season-banner.ny::before { content: "🎍"; }
+.season-banner.ny .jp { color: #c8102e; }
+.season-banner.ny a { color: var(--ink); text-decoration-color: #c9a14a; }
+.season-banner.ny .season-gift a { color: #fff; }
+.gift-card.ny { background: radial-gradient(#ffffff40 1px, transparent 1.6px) 0 0 / 20px 20px, linear-gradient(150deg, #a50d26, #c8102e);
+  box-shadow: inset 0 0 0 3px #f3c969, inset 0 0 0 9px #a50d26, inset 0 0 0 10px #f3c969, 0 10px 28px rgba(0,0,0,.18); }
+.gift-card.ny::after { content: "🎍"; }
+.gift-card.ny .gift-what { background: rgba(90,6,18,.6); }

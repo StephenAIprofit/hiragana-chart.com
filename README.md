@@ -20,6 +20,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Hiragana Quiz guide | https://hiragana-chart.com/hiragana-quiz-guide | How the quiz works: levels, modes, wrong-answer review |
 | Confusable kana | https://hiragana-chart.com/confusable-kana | Pairs that look alike, plus the two confusable tables |
 | Dakuten and Yoon | https://hiragana-chart.com/dakuten-yoon-guide | Rules for dakuten, handakuten, and yoon |
+| Christmas in Japanese | https://hiragana-chart.com/christmas-in-japanese | Merry Christmas letter by letter, 26 Christmas and New Year words, how Japan celebrates, two printable A4 tracing sheets (one prints at a time), and a gift pitch for the workbook (generated) |
 | About | https://hiragana-chart.com/about | Why the site exists, contact form |
 | Privacy | https://hiragana-chart.com/privacy | No login, quiz data stays in the browser, ads and cookies (Adsterra, AdSense) |
 
@@ -30,7 +31,7 @@ Desktop: Home | Chart ▾ | Quiz ▾ | Tools ▾ | Guides ▾. On phones the sam
 - Chart: two labelled groups. Charts: Hiragana chart (home), Katakana chart, Yoon chart, Dakuten & Handakuten, Sokuon & Long Vowels. Stroke order, every kana: All hiragana, row by row (/hiragana), All katakana, row by row (/katakana).
 - Quiz: Hiragana quiz, Katakana quiz.
 - Tools: Japanese keyboard, Kanji translator.
-- Guides: Hiragana Quiz guide, Confusable kana, Dakuten and Yoon.
+- Guides: Hiragana Quiz guide, Confusable kana, Dakuten and Yoon, Christmas in Japanese.
 
 The nav is defined once in `scripts/build_site.py` (`NAV`) and copied into the hand-written pages on every build.
 
@@ -57,6 +58,15 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 
 - Every link to the workbook goes to `/kana-workbook` first, never straight to Gumroad: Tools menu, footer, the quiz button, the box on every character page, and a promo card (`workbook_promo()`) after the printable table on both charts, after the yoon table, on both stroke order indexes, and at the end of the three guides (inserted by `apply_ads()` between `<!-- promo:workbook -->` markers).
 - Only `/kana-workbook` links to Gumroad.
+
+## Seasonal banner and gift
+
+- `SEASON` in `scripts/build_site.py` is a banner at the top of the charts, quizzes, stroke order indexes, yoon chart, keyboard, and kanji translator, linking to `/christmas-in-japanese` and `/kana-workbook#gift`. It is inserted by `apply_ads()` between `<!-- promo:season -->` markers.
+- A short script picks the version by the visitor's date, every year with no rebuild: Christmas (Dec 1–25), よいおとしを (Dec 26–31), あけましておめでとう (Jan 1–7, linking to the New Year section and the workbook). On any other day it removes the banner. To take it out of the HTML, set `SEASON = None` and rebuild.
+- The workbook gift card switches to New Year wording: よいおとしを (Dec 26–31), then あけましておめでとう (Jan 1–31).
+- `/kana-workbook#gift` explains how to give the PDF and has a printable gift card ("Print the gift card" prints only the card). The gift buy button sends `workbook_buy_click` with placement `gift`; printing sends `gift_card_print`, and printing a tracing sheet sends `sheet_print`.
+- The Christmas page stays up all year so it keeps its search ranking for next December.
+- The Christmas page has its own stylesheet, `christmas.css` (pine green, red, and gold for Christmas; red, white, and gold with a wave pattern for New Year), loaded only on that page. Snow and twinkling lights stop when the visitor's system asks for reduced motion. The banner and gift card styles are in `styles.css`.
 
 ## Quiz pages
 
