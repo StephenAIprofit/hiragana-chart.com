@@ -12,14 +12,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hiragana Game: Listen &amp; Pop Kana Bubbles | Hiragana Chart</title>
-  <meta name="description" content="Free hiragana game: hear a sound, pop the matching kana bubble before the ceiling drops. Hiragana, katakana, dakuten and yoon mixed in one 20-second round. No login.">
+  <meta name="description" content="Free hiragana game: hear a sound, pop the matching kana bubble before the ceiling drops. Hiragana, katakana, dakuten and yoon in 3 short levels. No login.">
   <meta name="theme-color" content="#e4e2de">
   <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://hiragana-chart.com/games/hiragana-game">
   <meta property="og:title" content="Hiragana Game: Listen &amp; Pop Kana Bubbles">
-  <meta property="og:description" content="Hear a sound, pop the matching kana before the ceiling drops. Hiragana, katakana, dakuten and yoon in one 20-second round.">
+  <meta property="og:description" content="Hear a sound, pop the matching kana before the ceiling drops. Hiragana, katakana, dakuten and yoon in 3 short levels.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hiragana-chart.com/games/hiragana-game">
   <meta property="og:image" content="https://hiragana-chart.com/og-image.png">
@@ -43,9 +43,9 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"How do I play the Hiragana Game?","acceptedAnswer":{"@type":"Answer","text":"Press Start and turn your sound on. You hear one kana sound. Tap the bubble that matches it. A round lasts 20 seconds."}},
-  {"@type":"Question","name":"Why does the ceiling drop?","acceptedAnswer":{"@type":"Answer","text":"The ceiling drops one level every 5 seconds, and one more level each time you tap the wrong bubble. After 10 levels it reaches the danger line and the round ends early."}},
-  {"@type":"Question","name":"Which kana are in the game?","acceptedAnswer":{"@type":"Answer","text":"All of them in one round: the basic 46 hiragana and katakana, dakuten and handakuten (が, パ) and yoon (きゃ, シュ). That is 107 sounds in each script, 214 kana in all."}},
+  {"@type":"Question","name":"How do I play the Hiragana Game?","acceptedAnswer":{"@type":"Answer","text":"Press Start and turn your sound on. You hear one kana sound. Tap the bubble that matches it. Level 1 has 5 bubbles and lasts 30 seconds; level 2 has 4 bubbles and 25 seconds; level 3 has 4 bubbles and 20 seconds."}},
+  {"@type":"Question","name":"Why does the ceiling drop, and how do I reach the next level?","acceptedAnswer":{"@type":"Answer","text":"The ceiling drops one step every 5 seconds, and one more step each time you tap the wrong bubble. After 10 steps it reaches the danger line and you retry the level. Keep it off the line until the timer runs out and the next level opens."}},
+  {"@type":"Question","name":"Which kana are in the game?","acceptedAnswer":{"@type":"Answer","text":"All of them in one round: the basic 46 hiragana and katakana, dakuten and handakuten (が, パ) and yoon (きゃ, シュ). That is 107 sounds in each script, 214 kana in all, mixed in every level."}},
   {"@type":"Question","name":"Hiragana and katakana sound the same. How do I know which bubble to pop?","acceptedAnswer":{"@type":"Answer","text":"The board never shows two bubbles with the same sound. If か is on the board, カ is not, so every sound has exactly one right answer. The same rule covers じ and ぢ, ず and づ, and お and を."}},
   {"@type":"Question","name":"Is my score saved?","acceptedAnswer":{"@type":"Answer","text":"Your best score is kept in this browser only. There is no login and nothing is sent to a server."}}
 ]}
@@ -117,13 +117,14 @@
     <div class="wrap">
       <p class="crumb"><a href="/">Hiragana chart</a> / <a href="/games">Games</a> / Hiragana game</p>
       <h1 class="hand-title">Hiragana Game: <span class="hl" style="--hl:var(--mint)">listen</span> &amp; pop the kana</h1>
-      <p class="hand-lede">Hear a sound, pop the matching bubble. Hiragana, katakana, dakuten and yoon, all in one 20-second round.</p>
+      <p class="hand-lede">Hear a sound, pop the matching bubble. Hiragana, katakana, dakuten and yoon, mixed in 3 short levels.</p>
       <div class="game">
         <section class="sheet play" aria-label="Game board">
           <div class="hud">
+            <span>level <span class="hl" style="--hl:var(--mint)" id="g-level">1</span>/3</span>
             <span>popped <span class="hl" style="--hl:var(--lil)" id="g-score">0</span></span>
-            <span>streak <span class="hl" style="--hl:var(--peach)" id="g-streak">×0</span></span>
-            <span class="time"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#2b2b2b33" stroke-width="3"/><circle id="g-ring" cx="20" cy="20" r="15" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 20 20)"/></svg><span id="g-time">0:20</span></span>
+            <span class="hud-streak">streak <span class="hl" style="--hl:var(--peach)" id="g-streak">×0</span></span>
+            <span class="time"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#2b2b2b33" stroke-width="3"/><circle id="g-ring" cx="20" cy="20" r="15" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 20 20)"/></svg><span id="g-time">0:30</span></span>
           </div>
           <div class="board" id="g-board">
             <div class="ceil" id="g-ceil" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 C 30 3, 60 7, 100 4" fill="none" stroke="#2b2b2b" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg><i class="tape" style="left:12%;--r:-6deg"></i><i class="tape" style="right:12%;--r:5deg"></i></div>
@@ -133,8 +134,8 @@
             <div class="start" id="g-start">
               <div class="start-card">
                 <p class="start-big">Sound on, then pop what you hear.</p>
-                <p class="start-small">Miss a bubble and the ceiling drops a level. It drops every 5 seconds anyway. 10 levels and you are out.</p>
-                <button class="hbtn" type="button" id="g-go">start · 20 seconds</button>
+                <p class="start-small">Level 1 of 3: 5 bubbles, 30 seconds. The ceiling drops every 5 seconds and on every wrong tap. Keep it off the danger line to reach the next level.</p>
+                <button class="hbtn" type="button" id="g-go">start level 1</button>
               </div>
             </div>
           </div>
@@ -148,7 +149,8 @@
           <ol class="steps">
             <li><span class="hl" style="--hl:var(--sky)">listen</span> to the sound</li>
             <li><span class="hl" style="--hl:var(--pink)">pop</span> the bubble that matches</li>
-            <li>keep the ceiling <span class="hl" style="--hl:var(--butter)">off the line</span> for 20 seconds</li>
+            <li>keep the ceiling <span class="hl" style="--hl:var(--butter)">off the line</span> until time runs out</li>
+            <li>clear <span class="hl" style="--hl:var(--mint)">3 levels</span>: 5 bubbles for 30 s, then 4 for 25 s, then 4 for 20 s</li>
           </ol>
           <p class="side-note">Every sound has one right bubble: the board never shows か and カ at the same time.</p>
           <p class="side-best" id="g-best-line" hidden>your best: <span class="hl" style="--hl:var(--butter)" id="g-best">0</span></p>
@@ -159,8 +161,8 @@
   <div class="wrap">
     <section class="section" id="about-game">
       <h2>How the Hiragana Game works</h2>
-      <p>Each round mixes every kana on the <a href="/">hiragana chart</a> and the <a href="/katakana-chart">katakana chart</a>: the basic 46, dakuten and handakuten, and the yoon combinations from the <a href="/yoon-chart">yoon chart</a>. You only hear the sound, with no romaji on screen, so you practise reading kana the way you meet them: by ear and by shape at once.</p>
-      <p>The ceiling is the pressure. It comes down one level every 5 seconds and one more for every wrong tap. A clean round is about speed and accuracy together. When the round ends, the kana you missed are listed with links to their stroke order pages, so you can write them once and play again.</p>
+      <p>Every level mixes every kana on the <a href="/">hiragana chart</a> and the <a href="/katakana-chart">katakana chart</a>: the basic 46, dakuten and handakuten, and the yoon combinations from the <a href="/yoon-chart">yoon chart</a>. You only hear the sound, with no romaji on screen, so you practise reading kana the way you meet them: by ear and by shape at once.</p>
+      <p>The ceiling is the pressure. It comes down one step every 5 seconds and one more for every wrong tap; ten steps and it touches the danger line. Level 1 gives you 5 bubbles and 30 seconds. Levels 2 and 3 have 4 bubbles each but only 25 and 20 seconds, so you have to hear and find the kana faster. When the game ends, the kana you missed are listed with links to their stroke order pages, so you can write them once and play again.</p>
       <p>Want a slower drill? The <a href="/quiz">Hiragana quiz</a> and <a href="/katakana-quiz">Katakana quiz</a> let you pick a level and take your time. Look-alikes such as ぬ and め, or シ and ツ, are compared on <a href="/confusable-kana">Confusable kana</a>.</p>
     </section>
     <!-- ad:native -->
@@ -171,9 +173,9 @@
     <!-- /ad:native -->
     <section class="section" id="faq">
       <h2>Hiragana Game questions</h2>
-      <details><summary>How do I play the Hiragana Game?</summary><p>Press Start and turn your sound on. You hear one kana sound. Tap the bubble that matches it. A round lasts 20 seconds. Press "hear it again" (or R on a keyboard) to replay the sound.</p></details>
-      <details><summary>Why does the ceiling drop?</summary><p>The ceiling drops one level every 5 seconds, and one more level each time you tap the wrong bubble. After 10 levels it reaches the danger line and the round ends early.</p></details>
-      <details><summary>Which kana are in the game?</summary><p>All of them in one round: the basic 46 hiragana and katakana, dakuten and handakuten (が, パ) and yoon (きゃ, シュ). That is 107 sounds in each script, 214 kana in all.</p></details>
+      <details><summary>How do I play the Hiragana Game?</summary><p>Press Start and turn your sound on. You hear one kana sound. Tap the bubble that matches it. Level 1 has 5 bubbles and lasts 30 seconds; level 2 has 4 bubbles and 25 seconds; level 3 has 4 bubbles and 20 seconds. Press "hear it again" (or R on a keyboard) to replay the sound.</p></details>
+      <details><summary>Why does the ceiling drop, and how do I reach the next level?</summary><p>The ceiling drops one step every 5 seconds, and one more step each time you tap the wrong bubble. After 10 steps it reaches the danger line and you retry the level. Keep it off the line until the timer runs out and the next level opens.</p></details>
+      <details><summary>Which kana are in the game?</summary><p>All of them in one round: the basic 46 hiragana and katakana, dakuten and handakuten (が, パ) and yoon (きゃ, シュ). That is 107 sounds in each script, 214 kana in all, mixed in every level.</p></details>
       <details><summary>Hiragana and katakana sound the same. How do I know which bubble to pop?</summary><p>The board never shows two bubbles with the same sound. If か is on the board, カ is not, so every sound has exactly one right answer. The same rule covers じ and ぢ, ず and づ, and お and を.</p></details>
       <details><summary>Is my score saved?</summary><p>Your best score is kept in this browser only. There is no login and nothing is sent to a server.</p></details>
     </section>
