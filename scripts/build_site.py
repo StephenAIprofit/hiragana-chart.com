@@ -14,7 +14,7 @@ Generates (do not edit these by hand, edit this script instead):
   sitemap.xml
 
 It also rewrites the shared <nav> block in the hand-written pages
-(quiz, kanji-translator, guides, about, privacy) so navigation stays the same
+(quiz, kanji-translator, guides, about, privacy, games) so navigation stays the same
 everywhere.
 """
 import html
@@ -37,7 +37,8 @@ TODAY = date.today().isoformat()
 E = html.escape
 
 HAND_WRITTEN = ["quiz", "kanji-translator", "hiragana-quiz-guide",
-                "confusable-kana", "dakuten-yoon-guide", "about", "privacy"]
+                "confusable-kana", "dakuten-yoon-guide", "about", "privacy",
+                "games", "games/hiragana-game"]
 
 # --------------------------------------------------------------------------
 # Data model
@@ -211,6 +212,13 @@ NAV = """<nav class="nav-links" aria-label="Site">
         </div>
       </div>
       <div class="dropdown">
+        <button class="nav-btn" type="button">Game ▾</button>
+        <div class="dropdown-menu">
+          <a href="/games">All games</a>
+          <a href="/games/hiragana-game">Hiragana game: listen &amp; pop</a>
+        </div>
+      </div>
+      <div class="dropdown">
         <button class="nav-btn" type="button">Tools ▾</button>
         <div class="dropdown-menu">
           <a href="/japanese-keyboard">Japanese keyboard</a>
@@ -237,7 +245,7 @@ HEADER = """<header class="wrap nav">
 
 FOOTER = """<footer>
     <div class="wrap">
-      <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Kanji Translator</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a></p>
+      <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Kanji Translator</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
@@ -1599,7 +1607,8 @@ def sitemap():
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
-            ("/christmas-in-japanese", "weekly", "0.8"), ("/about", "monthly", "0.5"),
+            ("/christmas-in-japanese", "weekly", "0.8"),
+            ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3")]
     for script in ("hiragana", "katakana"):
         for e in ENTRIES:

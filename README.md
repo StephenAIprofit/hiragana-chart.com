@@ -15,6 +15,8 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Stroke order pages | https://hiragana-chart.com/hiragana, /katakana | Index (basic 46 grouped by gojuon row, then dakuten and yoon) plus one page per character, e.g. /hiragana/ka, /katakana/shi (generated) |
 | Hiragana quiz | https://hiragana-chart.com/quiz | Characters and Words modes, L1–L4. "Get the Workbook · $9.90" button links to https://stephenzy2.gumroad.com/l/kanabook |
 | Katakana quiz | https://hiragana-chart.com/katakana-quiz | The quiz opened in katakana (generated from quiz/index.html) |
+| Hiragana Game | https://hiragana-chart.com/games/hiragana-game | Listen and pop: hear a kana sound, tap the matching bubble. Hiragana, katakana, dakuten and yoon in one 20-second round; the ceiling drops a level every 5 seconds and on every wrong tap, 10 levels ends the round. The board never shows two bubbles with the same sound. Best score in localStorage (`hg-best`). Hand-written: `games/hiragana-game/` (index.html, game.css, game.js) |
+| Games | https://hiragana-chart.com/games | List of games. Each new game gets its own folder under `/games/<name>/` |
 | Japanese keyboard | https://hiragana-chart.com/japanese-keyboard | Romaji to kana as you type, on-screen kana keys, paste-and-convert (generated) |
 | Kanji translator | https://hiragana-chart.com/kanji-translator | Draw a kanji, or type English, romaji, or kana, to get kanji, reading, and meaning |
 | Hiragana Quiz guide | https://hiragana-chart.com/hiragana-quiz-guide | How the quiz works: levels, modes, wrong-answer review |
@@ -26,10 +28,11 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 
 ## Navigation
 
-Desktop: Home | Chart ▾ | Quiz ▾ | Tools ▾ | Guides ▾. On phones the same links sit behind the ☰ menu, which starts closed.
+Desktop: Home | Chart ▾ | Quiz ▾ | Game ▾ | Tools ▾ | Guides ▾. On phones the same links sit behind the ☰ menu, which starts closed.
 
 - Chart: two labelled groups. Charts: Hiragana chart (home), Katakana chart, Yoon chart, Dakuten & Handakuten, Sokuon & Long Vowels. Stroke order, every kana: All hiragana, row by row (/hiragana), All katakana, row by row (/katakana).
 - Quiz: Hiragana quiz, Katakana quiz.
+- Game: All games (/games), Hiragana game: listen & pop (/games/hiragana-game).
 - Tools: Japanese keyboard, Kanji translator.
 - Guides: Hiragana Quiz guide, Confusable kana, Dakuten and Yoon, Christmas in Japanese.
 
