@@ -355,6 +355,16 @@
         try { if (window.clarity) clarity("event", "workbook_buy_click"); } catch (e) {}
       });
     });
+    // From Dec 26 to Jan 31 the gift card has New Year wording instead.
+    (function () {
+      var d = new Date(), m = d.getMonth(), day = d.getDate();
+      if (!((m === 11 && day >= 26) || m === 0)) return;
+      var c = document.getElementById("gift-card");
+      c.classList.add("ny");
+      // Before January 1, say よいおとしを; あけましておめでとう is said from January 1.
+      c.querySelector(".gift-jp").textContent = m === 0 ? "あけましておめでとう" : "よいおとしを";
+      c.querySelector(".gift-en").textContent = m === 0 ? "Happy New Year · akemashite omedetō" : "Have a good New Year · yoi otoshi o";
+    })();
     // Print only the gift card.
     document.getElementById("print-gift").addEventListener("click", function () {
       document.body.classList.add("print-gift");

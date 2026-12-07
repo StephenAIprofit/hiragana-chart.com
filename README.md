@@ -62,7 +62,8 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 ## Seasonal banner and gift
 
 - `SEASON` in `scripts/build_site.py` is a banner at the top of the charts, quizzes, stroke order indexes, yoon chart, keyboard, and kanji translator, linking to `/christmas-in-japanese` and `/kana-workbook#gift`. It is inserted by `apply_ads()` between `<!-- promo:season -->` markers.
-- A one-line script removes it from the page on and after `SEASON_UNTIL` (2027-01-08), even without a rebuild. To take it out of the HTML, set `SEASON = None` and rebuild.
+- A short script picks the version by the visitor's date, every year with no rebuild: Christmas (Dec 1–25), よいおとしを (Dec 26–31), あけましておめでとう (Jan 1–7, linking to the New Year section and the workbook). On any other day it removes the banner. To take it out of the HTML, set `SEASON = None` and rebuild.
+- The workbook gift card switches to New Year wording: よいおとしを (Dec 26–31), then あけましておめでとう (Jan 1–31).
 - `/kana-workbook#gift` explains how to give the PDF and has a printable gift card ("Print the gift card" prints only the card). The gift buy button sends `workbook_buy_click` with placement `gift`; printing sends `gift_card_print`, and printing a tracing sheet sends `sheet_print`.
 - The Christmas page stays up all year so it keeps its search ranking for next December.
 - The Christmas page has its own stylesheet, `christmas.css` (pine green, red, and gold for Christmas; red, white, and gold with a wave pattern for New Year), loaded only on that page. Snow and twinkling lights stop when the visitor's system asks for reduced motion. The banner and gift card styles are in `styles.css`.

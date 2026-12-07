@@ -1184,6 +1184,16 @@ def workbook_page():
         try {{ if (window.clarity) clarity("event", "workbook_buy_click"); }} catch (e) {{}}
       }});
     }});
+    // From Dec 26 to Jan 31 the gift card has New Year wording instead.
+    (function () {{
+      var d = new Date(), m = d.getMonth(), day = d.getDate();
+      if (!((m === 11 && day >= 26) || m === 0)) return;
+      var c = document.getElementById("gift-card");
+      c.classList.add("ny");
+      // Before January 1, say よいおとしを; あけましておめでとう is said from January 1.
+      c.querySelector(".gift-jp").textContent = m === 0 ? "あけましておめでとう" : "よいおとしを";
+      c.querySelector(".gift-en").textContent = m === 0 ? "Happy New Year · akemashite omedetō" : "Have a good New Year · yoi otoshi o";
+    }})();
     // Print only the gift card.
     document.getElementById("print-gift").addEventListener("click", function () {{
       document.body.classList.add("print-gift");
@@ -1624,14 +1634,27 @@ ADS = {
     "smartlink": None,
 }
 NO_NATIVE = {"about", "privacy"}
-# Seasonal banner at the top of the busiest pages. The script hides it after
-# SEASON_UNTIL even if nobody rebuilds; set SEASON to None and rebuild to remove it.
-SEASON_UNTIL = "2027-01-08"
+# Seasonal banner at the top of the busiest pages. The HTML is the Christmas
+# version; a script picks the version by the visitor's date, every year:
+#   Dec 1-25 Christmas · Dec 26-31 よいおとしを · Jan 1-7 あけましておめでとう
+#   any other day: the banner is removed.
+# Set SEASON to None and rebuild to take it out of the HTML.
 SEASON = ('<p class="season-banner no-print" id="season-banner"><span class="jp">メリークリスマス</span> '
-          '<a href="/christmas-in-japanese">Christmas and New Year in Japanese: words, customs, free tracing sheets</a>'
+          '<a class="sb-main" href="/christmas-in-japanese">Christmas and New Year in Japanese: words, customs, free tracing sheets</a>'
           '<span class="season-gift"><a href="/kana-workbook#gift">🎁 Last-minute gift<span class="sg-more">: Kana Workbook PDF</span></a></span></p>'
-          '<script>if (new Date() >= new Date("%sT00:00:00")) document.getElementById("season-banner").remove();</script>'
-          % SEASON_UNTIL)
+          '<script>(function () {'
+          'var b = document.getElementById("season-banner"), d = new Date(), m = d.getMonth(), day = d.getDate();'
+          'if (!((m === 11) || (m === 0 && day <= 7))) { b.remove(); return; }'
+          'if (m === 11 && day <= 25) return;'
+          'var jan = m === 0, year = jan ? d.getFullYear() : d.getFullYear() + 1, main = b.querySelector(".sb-main");'
+          'b.classList.add("ny");'
+          'b.querySelector(".jp").textContent = jan ? "あけましておめでとう" : "よいおとしを";'
+          'main.textContent = (jan ? "Happy New Year! " : "") + "New Year in Japanese: words, customs, free tracing sheets";'
+          'main.href = "/christmas-in-japanese#new-year";'
+          'var g = b.querySelector(".season-gift a");'
+          'g.innerHTML = "🎍 Start " + year + " right<span class=\\"sg-more\\">: the Kana Workbook</span>";'
+          'g.href = "/kana-workbook";'
+          '})();</script>')
 SEASON_PAGES = {".", "katakana-chart", "quiz", "katakana-quiz", "hiragana", "katakana", "yoon-chart",
                 "japanese-keyboard", "kanji-translator"}
 PROMO_PAGES = {

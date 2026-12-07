@@ -297,3 +297,15 @@ table.kb-rules td:first-child { white-space: nowrap; }
   body.print-gift #gift > *:not(.gift-card) { display: none !important; }
   body.print-gift { background: #fff; }
 }
+/* New Year versions of the banner and gift card (switched by date in the page script) */
+.season-banner.ny { color: var(--ink);
+  background: radial-gradient(#c8102e22 1px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(120deg, #fffaf0, #fdf0dc);
+  box-shadow: 0 6px 18px rgba(200,16,46,.15), inset 0 0 0 2px #c8102e, inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #c9a14a; }
+.season-banner.ny::before { content: "🎍"; }
+.season-banner.ny .jp { color: #c8102e; }
+.season-banner.ny a { color: var(--ink); text-decoration-color: #c9a14a; }
+.season-banner.ny .season-gift a { color: #fff; }
+.gift-card.ny { background: radial-gradient(#ffffff40 1px, transparent 1.6px) 0 0 / 20px 20px, linear-gradient(150deg, #a50d26, #c8102e);
+  box-shadow: inset 0 0 0 3px #f3c969, inset 0 0 0 9px #a50d26, inset 0 0 0 10px #f3c969, 0 10px 28px rgba(0,0,0,.18); }
+.gift-card.ny::after { content: "🎍"; }
+.gift-card.ny .gift-what { background: rgba(90,6,18,.6); }
