@@ -19,7 +19,7 @@
 .hamburger { display: none; border: 0; background: transparent; font-size: 1.4rem; cursor: pointer; padding: 6px; }
 @media (max-width: 767px) {
   .hamburger { display: block; }
-  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 12px; flex-direction: column; align-items: flex-start; }
+  .nav-links { display: none; position: absolute; z-index: 50; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 12px; flex-direction: column; align-items: flex-start; }
   .nav-links.open { display: flex; }
   .nav-split { display: none; }
   .dropdown-menu { position: static; box-shadow: none; border: 0; padding: 0 0 0 12px; }
