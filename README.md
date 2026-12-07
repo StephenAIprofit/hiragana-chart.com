@@ -65,6 +65,7 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 - A one-line script removes it from the page on and after `SEASON_UNTIL` (2027-01-08), even without a rebuild. To take it out of the HTML, set `SEASON = None` and rebuild.
 - `/kana-workbook#gift` explains how to give the PDF and has a printable gift card ("Print the gift card" prints only the card). The gift buy button sends `workbook_buy_click` with placement `gift`; printing sends `gift_card_print`, and printing a tracing sheet sends `sheet_print`.
 - The Christmas page stays up all year so it keeps its search ranking for next December.
+- The Christmas page has its own stylesheet, `christmas.css` (pine green, red, and gold for Christmas; red, white, and gold with a wave pattern for New Year), loaded only on that page. Snow and twinkling lights stop when the visitor's system asks for reduced motion. The banner and gift card styles are in `styles.css`.
 
 ## Quiz pages
 
