@@ -49,7 +49,7 @@ n: ン(2)
 - Katakana stroke order (one page per character): https://hiragana-chart.com/katakana
 - Hiragana quiz: https://hiragana-chart.com/quiz
 - Katakana quiz: https://hiragana-chart.com/katakana-quiz
-- Hiragana Game (listen and pop kana bubbles; hiragana, katakana, dakuten and yoon in 20-second rounds): https://hiragana-chart.com/games/hiragana-game
+- Hiragana Game (listen and pop kana bubbles; hiragana, katakana, dakuten and yoon in 3 short levels): https://hiragana-chart.com/games/hiragana-game
 - Games: https://hiragana-chart.com/games
 - Japanese keyboard (romaji to kana as you type): https://hiragana-chart.com/japanese-keyboard
 - Kanji translator (draw or type English, romaji, or kana): https://hiragana-chart.com/kanji-translator
