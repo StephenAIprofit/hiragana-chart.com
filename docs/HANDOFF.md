@@ -32,10 +32,7 @@ Read this first when starting a new Claude session on this repository.
 
 - Kana workbook: https://stephenzy2.gumroad.com/l/kanabook, $9.90, 122 pages. Its page on this site is /kana-workbook.
 - N5 Kanji Practice Workbook: 83 pages, 80 kanji. The generator is in `products/n5-kanji-workbook/` (see its README). Listing text is in `docs/gumroad-n5-kanji-listing.md`.
-  - Its page on this site is still to do; it needs the Gumroad URL first. Planned:
-    - a `/n5-kanji-workbook` product page like /kana-workbook, with previews
-    - a call to action on /kanji-translator
-    - a "next step" link on /kana-workbook
-    - Tools menu and footer links
-    - a line in llms.txt
+  - Gumroad: https://stephenzy2.gumroad.com/l/n5kanji. Price is `N5_PRICE` in `build_site.py` ($9.90).
+  - Site page: /n5-kanji-workbook, made by `n5_workbook_page()`. Its images come from `products/n5-kanji-workbook/site_images.js` and `site_images.py`.
+  - Cards linking to it: on /kanji-translator (`KANJI_PROMO_PAGES`, CSS in translator.css) and in a "Next step: kanji" section on /kana-workbook. Also linked from the Tools menu, the footer and llms.txt.
 - The repo is public: never commit a paid PDF.

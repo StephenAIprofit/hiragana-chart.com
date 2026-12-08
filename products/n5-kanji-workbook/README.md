@@ -13,6 +13,7 @@ npm install             # fonts: Noto Sans JP and Klee One (@fontsource, SIL OFL
 python3 build.py        # writes book.html (83 pages)
 node render.js          # writes N5-Kanji-Practice-Workbook.pdf and preview-*.png, and checks layout
 python3 thumbnail.py && node render_thumbnail.js   # square Gumroad thumbnail (thumbnail.png)
+node site_images.js && python3 site_images.py      # website images in /n5-kanji-workbook/
 ```
 
 `render.js` needs Playwright with Chromium. It prints a layout check; good output is

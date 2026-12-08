@@ -81,7 +81,7 @@ RAW = """
 食|eat; food|ショク shoku|た(べる) ta(beru) = to eat|食べる たべる taberu = to eat; 食事 しょくじ shokuji = meal; 食べ物 たべもの tabemono = food|
 読|read|ドク doku|よ(む) yo(mu) = to read|読む よむ yomu = to read; 読書 どくしょ dokusho = reading (books); 読み方 よみかた yomikata = way of reading|The left side, 言, means “say”: reading out loud.
 書|write|ショ sho|か(く) ka(ku) = to write|書く かく kaku = to write; 辞書 じしょ jisho = dictionary; 図書館 としょかん toshokan = library|
-話|talk; story|ワ wa|はな(す) hana(su) = to speak; はなし hanashi = story, talk|話す はなす hanasu = to speak; 電話 でんわ denwa = telephone; 話 はなし hanashi = story, talk|“Say” 言 next to a tongue 舌.
+話|talk; story|ワ wa|はな(す) hana(su) = to speak; はなし hanashi = story|話す はなす hanasu = to speak; 電話 でんわ denwa = telephone; 話 はなし hanashi = story, talk|“Say” 言 next to a tongue 舌.
 出|exit; go out|シュツ shutsu|で(る) de(ru) = to go out; だ(す) da(su) = to take out|出る でる deru = to go out; 出口 でぐち deguchi = exit; 出す だす dasu = to take out, to send|
 入|enter|ニュウ nyuu|はい(る) hai(ru) = to enter; い(れる) i(reru) = to put in|入る はいる hairu = to enter; 入口 いりぐち iriguchi = entrance; 入れる いれる ireru = to put in|Do not mix it up with 人: in 入 the right stroke starts higher.
 休|rest|キュウ kyuu|やす(む) yasu(mu) = to rest|休む やすむ yasumu = to rest, to take a day off; 休み やすみ yasumi = holiday, break; 休日 きゅうじつ kyuujitsu = day off|A person 亻 resting against a tree 木.

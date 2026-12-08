@@ -113,6 +113,7 @@ svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .facts .kana { font-size: 12pt; margin-right: 2mm; }
 .facts .rom { font-weight: 700; }
 .facts .gloss { color: #6b6257; }
+.facts .rd { display: inline-block; white-space: nowrap; margin-right: 4mm; }
 .words { margin-top: 3mm; border-top: .3mm solid #e2d8c8; padding-top: 2.5mm; font-size: 9.5pt; }
 .words div { display: grid; grid-template-columns: 22mm 28mm 1fr; gap: 2mm; padding: .6mm 0; }
 .words .w { font-size: 12pt; }
@@ -171,8 +172,8 @@ def cover():
 def kanji_page(ch, index, total, part_no, part_title):
     k = dict(DATA[ch], part="Part %d" % part_no, part_title=part_title)
     n = len(strokes(ch))
-    on = "".join('<span class="kana jp">%s</span><span class="rom">%s</span>' % (E(a), E(b)) for a, b in k["on"])
-    kun = "".join('<span class="kana jp">%s</span><span class="rom">%s</span> <span class="gloss">%s</span>' % (E(a), E(b), E(c))
+    on = "".join('<span class="rd"><span class="kana jp">%s</span><span class="rom">%s</span></span>' % (E(a), E(b)) for a, b in k["on"])
+    kun = "".join('<span class="rd"><span class="kana jp">%s</span><span class="rom">%s</span> <span class="gloss">%s</span></span>' % (E(a), E(b), E(c))
                   for a, b, c in k["kun"])
     words = "".join('<div><span class="w jp">%s</span><span class="jp">%s<br><b>%s</b></span><span>%s</span></div>' % tuple(map(E, w))
                     for w in k["words"])
