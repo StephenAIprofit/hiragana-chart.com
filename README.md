@@ -24,7 +24,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Dakuten and Yoon | https://hiragana-chart.com/dakuten-yoon-guide | Rules for dakuten, handakuten, and yoon |
 | Christmas in Japanese | https://hiragana-chart.com/christmas-in-japanese | Merry Christmas letter by letter, 26 Christmas and New Year words, how Japan celebrates, two printable A4 tracing sheets (one prints at a time), and a gift pitch for the workbook (generated) |
 | About | https://hiragana-chart.com/about | Why the site exists, contact form |
-| Privacy | https://hiragana-chart.com/privacy | No login, quiz data stays in the browser, ads and cookies (Adsterra, AdSense) |
+| Privacy | https://hiragana-chart.com/privacy | No login, quiz data stays in the browser, ads and cookies (AdSense) |
 
 ## Navigation
 
@@ -100,10 +100,9 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 
 ## Ads
 
-- Adsterra Native Banner only: one slot per page, labelled "Advertisement", after the main content. About and Privacy have none.
-- The slot stays hidden until an ad loads, so visitors never see an empty box.
-- Social Bar and Smartlink are switched off; their code is kept as comments.
-- All ad code is set in the `ADS` dict in `scripts/build_site.py` and inserted by `apply_ads()` between `<!-- ad:* -->` markers. Set a unit to `None` and rebuild to remove it.
+- The site has no ad code. Adsterra was removed in December 2026.
+- `ads.txt` lists the Google AdSense publisher ID.
+- `apply_ads()` in `scripts/build_site.py` now inserts only the seasonal banner, workbook cards and analytics. It still deletes any leftover `<!-- ad:* -->` block when the site is rebuilt.
 - `ads.txt` holds the Google AdSense publisher line.
 
 ## Analytics
