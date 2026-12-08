@@ -76,7 +76,8 @@ japanese, kanji, jlpt n5, japanese workbook, printable worksheets
 I want this!
 
 ## Cover and preview images
-- Cover / thumbnail: preview-1.png (page 1 of the PDF)
+- Thumbnail (square, 1280x1280): thumbnail.png, made by `python3 thumbnail.py && node render_thumbnail.js`
+- Cover: preview-1.png (page 1 of the PDF)
 - Extra previews: preview-31.png (a kanji page), preview-3.png (first kanji page), preview-2.png (how to use and contents)
 
 ## Notes

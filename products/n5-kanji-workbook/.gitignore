@@ -5,3 +5,5 @@ sample.html
 *.pdf
 preview-*.png
 __pycache__/
+thumbnail.html
+thumbnail.png
