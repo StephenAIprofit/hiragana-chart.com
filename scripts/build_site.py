@@ -38,7 +38,7 @@ E = html.escape
 
 HAND_WRITTEN = ["quiz", "kanji-translator", "hiragana-quiz-guide",
                 "confusable-kana", "dakuten-yoon-guide", "about", "privacy",
-                "games", "games/hiragana-game"]
+                "games", "games/hiragana-game", "games/kana-vacuum"]
 
 # --------------------------------------------------------------------------
 # Data model
@@ -216,6 +216,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
         <div class="dropdown-menu">
           <a href="/games">All games</a>
           <a href="/games/hiragana-game">Hiragana game: listen &amp; pop</a>
+          <a href="/games/kana-vacuum">Kana Vacuum: clean up the kana</a>
         </div>
       </div>
       <div class="dropdown">
@@ -1768,7 +1769,7 @@ def sitemap():
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
             ("/christmas-in-japanese", "weekly", "0.8"),
-            ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/about", "monthly", "0.5"),
+            ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3")]
     for script in ("hiragana", "katakana"):
         for e in ENTRIES:
