@@ -1146,7 +1146,7 @@ def workbook_page():
 
     <section class="section" id="gift">
       <h2>Give it as a gift</h2>
-      <p>Nothing is shipped, so the workbook is a gift you can still buy on Christmas Eve or the morning of a birthday.</p>
+      <p>Nothing is shipped, so the workbook is a gift you can still buy on Christmas Eve or the morning of a birthday. Do they already read kana? Give the <a href="/n5-kanji-workbook#gift">N5 Kanji Workbook</a> instead.</p>
       <ol class="wb-steps">
         <li><strong>Buy it.</strong> Gumroad emails you the download link within minutes.</li>
         <li><strong>Send or print it.</strong> Email the PDF to them, or print the pages and put them in a folder.</li>
@@ -1252,6 +1252,7 @@ N5_FAQ = [
     ("Is there a US Letter version?", "Yes. You get two PDFs: one sized for A4 and one sized for US Letter, with the same content and the same size practice boxes. Print the one that matches your paper."),
     ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
     ("Where does the stroke order come from?", "The stroke diagrams are drawn from KanjiVG, an open stroke order database for Japanese kanji, and are coloured stroke by stroke for this book."),
+    ("Can I give it as a gift?", "Yes. After you pay, Gumroad sends the download link to your email within minutes. Send the PDF to the person or print it for them, and add the free printable gift card from the Give it as a gift section of this page. Nothing is shipped, so it works as a last-minute present."),
     ("Is it an official JLPT book?", "No. It is not affiliated with or endorsed by the JLPT organisers. It covers the beginner kanji that N5 courses usually teach."),
     ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy."),
 ]
@@ -1339,6 +1340,25 @@ def n5_workbook_page():
       <figure class="wb-figure wb-narrow"><img src="/n5-kanji-workbook/contents.webp" width="900" height="1274" loading="lazy" alt="The workbook's How to use this book page, with an explanation of ON and KUN readings and the contents"><figcaption>The workbook's own "How to use this book" and contents page</figcaption></figure>
     </section>
 
+    <section class="section" id="gift">
+      <h2>Give it as a gift</h2>
+      <p>For someone who already reads hiragana and katakana, this is the next step. Nothing is shipped, so you can still buy it on Christmas Eve or the morning of a birthday.</p>
+      <ol class="wb-steps">
+        <li><strong>Buy it.</strong> Gumroad emails you the download link within minutes.</li>
+        <li><strong>Send or print it.</strong> Email the PDF to them, or print the pages and put them in a folder.</li>
+        <li><strong>Add the card.</strong> Print the gift card below, write their name, and put it in a card or on top of the printed pages.</li>
+      </ol>
+      <div class="gift-card" id="gift-card">
+        <p class="gift-jp">メリークリスマス</p>
+        <p class="gift-en">Merry Christmas · merī kurisumasu</p>
+        <p class="gift-to">For: ______________________</p>
+        <p class="gift-what">Your gift: the <strong>N5 Kanji Workbook</strong>, 83 pages for learning to write the 80 beginner kanji, stroke by stroke.</p>
+        <p class="gift-from">From: ______________________</p>
+        <p class="gift-site">Look up any kanji at hiragana-chart.com</p>
+      </div>
+      <p class="actions no-print">{buy_gift} <button class="print" type="button" id="print-gift">Print the gift card</button></p>
+    </section>
+
     <section class="section">
       <h2>How to use it with this site</h2>
       <ul class="next-steps">
@@ -1369,10 +1389,26 @@ def n5_workbook_page():
         try {{ if (window.clarity) clarity("event", "n5_workbook_buy_click"); }} catch (e) {{}}
       }});
     }});
+    // From Dec 26 to Jan 31 the gift card has New Year wording instead.
+    (function () {{
+      var d = new Date(), m = d.getMonth(), day = d.getDate();
+      if (!((m === 11 && day >= 26) || m === 0)) return;
+      var c = document.getElementById("gift-card");
+      c.classList.add("ny");
+      c.querySelector(".gift-jp").textContent = m === 0 ? "あけましておめでとう" : "よいおとしを";
+      c.querySelector(".gift-en").textContent = m === 0 ? "Happy New Year · akemashite omedetō" : "Have a good New Year · yoi otoshi o";
+    }})();
+    // Print only the gift card.
+    document.getElementById("print-gift").addEventListener("click", function () {{
+      document.body.classList.add("print-gift");
+      try {{ if (window.gtag) gtag("event", "gift_card_print", {{ book: "n5" }}); }} catch (e) {{}}
+      window.print();
+    }});
+    window.addEventListener("afterprint", function () {{ document.body.classList.remove("print-gift"); }});
   </script>
 </body>
 </html>
-""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", rows="\n          ".join(rows),
+""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", buy_gift=buy % "gift", rows="\n          ".join(rows),
            price=N5_PRICE, faq=faq, footer=FOOTER)
     write("n5-kanji-workbook/index.html", head(title, desc, path, jsonld,
                                                 og_title="N5 Kanji Workbook: 80 Kanji Stroke Order Practice Sheets (PDF)",
@@ -1653,14 +1689,29 @@ def christmas_page():
     </section>
 
     <section class="xm-band xm-gift" id="gift">
-      <div class="wrap gift-inner">
-        <a class="gift-cover" href="/kana-workbook#gift"><img src="/kana-workbook/cover.webp" width="400" height="564" loading="lazy" alt="Kana Workbook cover"></a>
-        <div>
+      <div class="wrap gift-inner gift-two">
+        <div class="gift-intro">
           <p class="xm-eyebrow">🎁 Still need a present?</p>
           <h2>A last-minute gift for someone learning Japanese</h2>
-          <p>The <a href="/kana-workbook">Kana Workbook</a> is a PDF, so nothing has to be shipped: buy it on Christmas Eve and it is ready to give the same day. 122 printable A4 pages, all 214 hiragana and katakana, colour-coded stroke order, and boxes to trace and write.</p>
-          <p class="actions"><a class="xm-btn gold" href="/kana-workbook#gift">{book}Give the Kana Workbook · $9.90</a></p>
-          <p class="xm-small">Comes with a free printable Christmas gift card.</p>
+          <p>Both workbooks are PDFs, so nothing has to be shipped: buy one on Christmas Eve and it is ready to give the same day. Each comes with a free printable gift card.</p>
+        </div>
+        <div class="gift-pick">
+          <a class="gift-cover" href="/kana-workbook#gift"><img src="/kana-workbook/cover.webp" width="400" height="564" loading="lazy" alt="Kana Workbook cover"></a>
+          <div>
+            <p class="gift-for">Just starting Japanese</p>
+            <h3><a href="/kana-workbook">Kana Workbook</a></h3>
+            <p>122 printable A4 pages: all 214 hiragana and katakana, colour-coded stroke order, and boxes to trace and write.</p>
+            <p class="actions"><a class="xm-btn gold" href="/kana-workbook#gift">{book}Give the Kana Workbook · $9.90</a></p>
+          </div>
+        </div>
+        <div class="gift-pick">
+          <a class="gift-cover" href="/n5-kanji-workbook#gift"><img src="/n5-kanji-workbook/cover.webp" width="400" height="566" loading="lazy" alt="N5 Kanji Workbook cover"></a>
+          <div>
+            <p class="gift-for">Already reads kana</p>
+            <h3><a href="/n5-kanji-workbook">N5 Kanji Workbook</a></h3>
+            <p>83 printable pages in A4 and US Letter: the 80 beginner kanji with stroke order, readings, example words, and practice boxes.</p>
+            <p class="actions"><a class="xm-btn gold" href="/n5-kanji-workbook#gift">{book}Give the N5 Kanji Workbook · $9.90</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -1797,7 +1848,7 @@ def sitemap():
 # Set SEASON to None and rebuild to take it out of the HTML.
 SEASON = ('<p class="season-banner no-print" id="season-banner"><span class="jp">メリークリスマス</span> '
           '<a class="sb-main" href="/christmas-in-japanese">Christmas and New Year in Japanese: words, customs, free tracing sheets</a>'
-          '<span class="season-gift"><a href="/kana-workbook#gift">🎁 Last-minute gift<span class="sg-more">: Kana Workbook PDF</span></a></span></p>'
+          '<span class="season-gift"><a href="/christmas-in-japanese#gift">🎁 Last-minute gifts<span class="sg-more">: kana &amp; kanji workbooks</span></a></span></p>'
           '<script>(function () {'
           'var b = document.getElementById("season-banner"), d = new Date(), m = d.getMonth(), day = d.getDate();'
           'if (!((m === 11) || (m === 0 && day <= 7))) { b.remove(); return; }'
@@ -1808,8 +1859,8 @@ SEASON = ('<p class="season-banner no-print" id="season-banner"><span class="jp"
           'main.textContent = (jan ? "Happy New Year! " : "") + "New Year in Japanese: words, customs, free tracing sheets";'
           'main.href = "/christmas-in-japanese#new-year";'
           'var g = b.querySelector(".season-gift a");'
-          'g.innerHTML = "🎍 Start " + year + " right<span class=\\"sg-more\\">: the Kana Workbook</span>";'
-          'g.href = "/kana-workbook";'
+          'g.innerHTML = "🎍 Start " + year + " right<span class=\\"sg-more\\">: kana &amp; kanji workbooks</span>";'
+          'g.href = "/christmas-in-japanese#gift";'
           '})();</script>')
 SEASON_PAGES = {".", "katakana-chart", "quiz", "katakana-quiz", "hiragana", "katakana", "yoon-chart",
                 "japanese-keyboard", "kanji-translator"}

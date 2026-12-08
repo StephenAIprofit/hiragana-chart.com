@@ -139,6 +139,15 @@ a.bauble-ball:hover { animation-play-state: paused; box-shadow: 0 0 0 4px #fff, 
 .gift-inner .xm-eyebrow { color: var(--gold); }
 .gift-inner a:not(.xm-btn) { color: #fff; text-decoration-color: var(--gold); }
 .gift-inner .xm-small { color: #f6d7da; }
+.gift-two { grid-template-columns: 1fr 1fr; align-items: start; }
+.gift-intro { grid-column: 1 / -1; }
+.gift-intro p:last-child { margin-bottom: 0; }
+.gift-pick { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: start; background: rgba(0,0,0,.18); border-radius: 16px; padding: 18px; }
+.gift-pick h3 { margin: 2px 0 6px; font-size: 1.3rem; }
+.gift-pick p { margin: 0 0 10px; }
+.gift-pick .actions { margin: 4px 0 0; }
+.gift-pick .xm-btn { white-space: normal; text-align: left; }
+.gift-for { color: var(--gold); font-weight: 600; font-size: .9rem; letter-spacing: .04em; text-transform: uppercase; }
 .gift-cover img { display: block; width: 100%; height: auto; border-radius: 8px; transform: rotate(-4deg); box-shadow: 0 16px 30px rgba(0,0,0,.4), 0 0 0 6px #fff; }
 
 .xmas-page #faq h2 { margin-top: 10px; }
@@ -151,6 +160,8 @@ a.bauble-ball:hover { animation-play-state: paused; box-shadow: 0 0 0 4px #fff, 
   .sheet-grid { grid-template-columns: 1fr; }
   .gift-inner { grid-template-columns: 1fr; text-align: left; }
   .gift-cover { width: 150px; }
+  .gift-two { grid-template-columns: minmax(0, 1fr); }
+  .gift-pick .gift-cover { width: auto; }
   .ny-sun { max-width: 260px; order: -1; }
 }
 @media (max-width: 560px) {
@@ -167,6 +178,8 @@ a.bauble-ball:hover { animation-play-state: paused; box-shadow: 0 0 0 4px #fff, 
   .bauble::before { height: 14px; }
   .bauble:nth-child(even)::before { height: 30px; }
   .xm-btn { padding: 11px 16px; }
+  .gift-pick { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .gift-pick .gift-cover { width: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .snow, .hero-tree .lights circle, .hero-tree .star, .bauble-ball { animation: none !important; }
