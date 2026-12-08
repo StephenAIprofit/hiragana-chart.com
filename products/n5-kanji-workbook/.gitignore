@@ -1,0 +1,10 @@
+node_modules/
+kvg/
+book.html
+sample.html
+*.pdf
+preview-*.png
+__pycache__/
+thumbnail.html
+thumbnail.png
+site-shots/

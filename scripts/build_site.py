@@ -224,6 +224,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/japanese-keyboard">Japanese keyboard</a>
           <a href="/kanji-translator">Kanji translator</a>
           <a href="/kana-workbook">Kana workbook (PDF)</a>
+          <a href="/n5-kanji-workbook">N5 kanji workbook (PDF)</a>
         </div>
       </div>
       <div class="dropdown">
@@ -246,7 +247,7 @@ HEADER = """<header class="wrap nav">
 FOOTER = """<footer>
     <div class="wrap">
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Kanji Translator</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
-      <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a></p>
+      <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
     </div>
@@ -1177,6 +1178,12 @@ def workbook_page():
       <p class="actions">{buy_bottom}</p>
     </section>
 
+    <section class="section" id="next-kanji">
+      <h2>Next step: kanji</h2>
+      <p>Once you can read and write kana, the readings of your first kanji are written in it.</p>
+      {kanji_next}
+    </section>
+
     <section class="section" id="faq">
       <h2>Workbook questions</h2>
 {faq}
@@ -1212,10 +1219,163 @@ def workbook_page():
   </script>
 </body>
 </html>
-""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", buy_gift=buy % "gift", faq=faq, footer=FOOTER)
+""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", buy_gift=buy % "gift", faq=faq, footer=FOOTER,
+           kanji_next=kanji_promo("After kana: the N5 Kanji Workbook", "kana-workbook"))
     write("kana-workbook/index.html", head(title, desc, path, jsonld,
                                            og_title="Kana Workbook: Hiragana and Katakana Practice Sheets (PDF)",
                                            og_alt="Complete Japanese Kana Practice Workbook cover") + body)
+
+# --------------------------------------------------------------------------
+# N5 kanji workbook ( /n5-kanji-workbook ): product page for the Gumroad PDF
+# Facts come from the book (products/n5-kanji-workbook). No reviews or sales
+# claims. Change N5_PRICE here if the Gumroad price changes.
+# --------------------------------------------------------------------------
+N5_URL = "https://stephenzy2.gumroad.com/l/n5kanji"
+N5_PAGE = "/n5-kanji-workbook"
+N5_PRICE = "9.90"
+N5_BUY = N5_URL + "?utm_source=hiragana-chart&utm_medium=website&utm_campaign=n5-kanji-workbook"
+N5_PARTS = [
+    ("Numbers and money", "一二三四五六七八九十百千万円"),
+    ("Time and days", "日月火水木金土年時間今午前後半毎"),
+    ("People and family", "人子女男父母友名先生"),
+    ("Nature and weather", "山川天気雨"),
+    ("Places and directions", "上下中外右左東西南北国校"),
+    ("Actions", "行来見聞食読書話出入休"),
+    ("Describing things", "大小高長白少"),
+    ("School, language and everyday", "学語本電車何"),
+]
+N5_FAQ = [
+    ("What do I get?", "An 83-page PDF, sized for A4 paper, that you download from Gumroad after paying. It has a how-to-use page, one full page for each of the 80 kanji, and a last page with free ways to keep practising."),
+    ("Which kanji are in it?", "The 80 kanji most often taught for the JLPT N5 level, in 8 themed parts. The full list is on this page. JLPT has no official kanji list, so lists from different books vary a little."),
+    ("Do I need to know hiragana and katakana first?", "Yes. Every reading is written in kana, with romaji next to it. If you are still learning kana, start with the <a href=\"/\">hiragana chart</a> and the <a href=\"/kana-workbook\">Kana Workbook</a>."),
+    ("Can I print it on US Letter paper?", "Yes. In your print settings choose Fit to page (sometimes called Scale to fit), and the A4 pages shrink slightly to fit Letter paper."),
+    ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
+    ("Where does the stroke order come from?", "The stroke diagrams are drawn from KanjiVG, an open stroke order database for Japanese kanji, and are coloured stroke by stroke for this book."),
+    ("Is it an official JLPT book?", "No. It is not affiliated with or endorsed by the JLPT organisers. It covers the beginner kanji that N5 courses usually teach."),
+    ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy."),
+]
+
+
+def kanji_promo(lead, placement):
+    """Card that sends readers to the N5 kanji workbook page (not straight to checkout)."""
+    return (
+        '<aside class="workbook-promo no-print" data-placement="%s">'
+        '<a class="workbook-promo-cover" href="%s"><img src="/n5-kanji-workbook/cover.webp" width="96" height="136" loading="lazy" '
+        'alt="N5 Kanji Practice Workbook cover"></a>'
+        '<div><p class="workbook-promo-title">%s</p>'
+        '<p>The N5 Kanji Workbook has 83 printable A4 pages: the 80 beginner kanji with colour-coded stroke order, '
+        'readings in kana and romaji, example words, and boxes to trace and write.</p>'
+        '<a class="workbook-btn" href="%s">%sSee the N5 Kanji Workbook</a></div></aside>'
+        % (placement, N5_PAGE, lead, N5_PAGE, BOOK_ICON))
+
+
+def n5_workbook_page():
+    path = N5_PAGE
+    title = "N5 Kanji Workbook PDF: 80 Kanji Stroke Order Practice Sheets"
+    desc = ("Printable N5 kanji workbook: 83 A4 pages for the 80 beginner kanji, with colour-coded stroke order, "
+            "ON and KUN readings in kana and romaji, example words, and tracing and writing boxes. PDF, $%s." % N5_PRICE)
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in N5_FAQ)
+    product = {"@context": "https://schema.org", "@type": "Product",
+               "name": "N5 Kanji Practice Workbook",
+               "description": desc,
+               "image": SITE + "/n5-kanji-workbook/cover.jpg",
+               "brand": {"@type": "Brand", "name": "Hiragana Chart"},
+               "offers": {"@type": "Offer", "price": N5_PRICE, "priceCurrency": "USD",
+                          "availability": "https://schema.org/InStock", "url": N5_URL,
+                          "shippingDetails": {"@type": "OfferShippingDetails", "doesNotShip": True},
+                          "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
+                                                      "applicableCountry": WB_COUNTRIES,
+                                                      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}
+    jsonld = [product, faq_ld(N5_FAQ), breadcrumb([("Hiragana Chart", "/"), ("N5 kanji workbook", path)])]
+    buy = ('<a class="workbook-btn wb-buy" href="%s" data-placement="%%s" rel="noopener">%sGet the workbook · $%s</a>'
+           % (N5_BUY, BOOK_ICON, N5_PRICE))
+    rows = []
+    for i, (name, ks) in enumerate(N5_PARTS):
+        rows.append('<tr><th scope="row">%d. %s</th><td class="jp n5-list">%s</td><td>%d</td></tr>'
+                    % (i + 1, E(name), " ".join(ks), len(ks)))
+    body = """
+<body data-script="hiragana">
+  {header}
+  <main class="wrap wb-page">
+    <p class="crumb"><a href="/">Hiragana chart</a> / N5 kanji workbook</p>
+    <section class="wb-hero">
+      <img class="wb-cover" src="/n5-kanji-workbook/cover.webp" width="400" height="566" alt="Cover of the N5 Kanji Practice Workbook: the kanji 日 with each stroke in its own colour">
+      <div>
+        <p class="kicker">Printable PDF · 83 A4 pages · 80 kanji</p>
+        <h1>N5 Kanji Workbook: Printable Stroke Order Practice for 80 Beginner Kanji</h1>
+        <p class="lede">Stop guessing stroke order. Each of the 80 beginner kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
+        <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
+        <p class="wb-small">PDF download from Gumroad, sized for A4 (prints on US Letter with Fit to page). Digital product: no refunds.</p>
+        <ul class="wb-points">
+          <li><strong>80 kanji</strong> for the JLPT N5 level, in 8 themed parts</li>
+          <li><strong>Colour-coded strokes</strong>: each stroke numbered, in its own colour, with a dot where it starts</li>
+          <li><strong>Readings you can read</strong>: ON and KUN readings in kana with romaji, and 3 example words for each kanji</li>
+          <li><strong>Trace, then write</strong>: 7 tracing boxes and 14 empty boxes on every page</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="inside">
+      <h2>What's inside</h2>
+      <p>Every kanji page has the same layout, so after the first page you know exactly what to do.</p>
+      <figure class="wb-figure"><img src="/n5-kanji-workbook/inside-1.webp" width="1400" height="989" loading="lazy" alt="Workbook pages for 日 and 食: colour-coded stroke diagram, readings, three example words, a stroke-by-stroke strip, tracing boxes and writing boxes"><figcaption>日 (sun, day) and 食 (eat, food)</figcaption></figure>
+      <ol class="wb-steps">
+        <li><strong>Look at the coloured picture.</strong> Each stroke has its own colour and number, and a dot marks where it starts.</li>
+        <li><strong>Learn the readings.</strong> ON and KUN readings in kana and romaji, plus 3 everyday words such as 日本 (nihon, Japan). Some pages add a memory tip.</li>
+        <li><strong>Follow the strip.</strong> The kanji builds up one stroke at a time, with the new stroke in colour.</li>
+        <li><strong>Trace, then write.</strong> Go over 7 pale kanji, then fill 14 empty boxes, saying the reading as you write.</li>
+      </ol>
+      <figure class="wb-figure"><img src="/n5-kanji-workbook/inside-2.webp" width="1400" height="989" loading="lazy" alt="Workbook pages for 電 and 車, the last two kanji in the book"><figcaption>電 (electricity) and 車 (car): 電車 is densha, train</figcaption></figure>
+    </section>
+
+    <section class="section" id="kanji-list">
+      <h2>The 80 kanji</h2>
+      <table class="facts wb-table"><thead><tr><th>Part</th><th>Kanji</th><th>Count</th></tr></thead>
+        <tbody>
+          {rows}
+        </tbody></table>
+      <p>JLPT publishes no official kanji list, so these are the 80 kanji N5 courses usually teach. Not affiliated with the JLPT.</p>
+      <figure class="wb-figure wb-narrow"><img src="/n5-kanji-workbook/contents.webp" width="900" height="1274" loading="lazy" alt="The workbook's How to use this book page, with an explanation of ON and KUN readings and the contents"><figcaption>The workbook's own "How to use this book" and contents page</figcaption></figure>
+    </section>
+
+    <section class="section">
+      <h2>How to use it with this site</h2>
+      <ul class="next-steps">
+        <li><strong>Read the kana first.</strong> Every reading is in hiragana or katakana. Check them on the <a href="/">hiragana chart</a> and <a href="/katakana-chart">katakana chart</a>, or practise with the <a href="/kana-workbook">Kana Workbook</a>.</li>
+        <li><strong>Look up words.</strong> Type English, romaji, or kana into the <a href="/kanji-translator">kanji translator</a> to find more words that use the kanji you are learning.</li>
+        <li><strong>Type what you write.</strong> Use the <a href="/japanese-keyboard">Japanese keyboard</a> to type the readings and check your spelling.</li>
+      </ul>
+    </section>
+
+    <section class="section wb-cta">
+      <h2>Get the N5 Kanji Workbook</h2>
+      <p>83 printable A4 pages · 80 kanji · PDF · ${price} · Digital download, no refunds</p>
+      <p class="actions">{buy_bottom}</p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Workbook questions</h2>
+{faq}
+    </section>
+  </main>
+  {footer}
+  <script src="/nav.js"></script>
+  <script>
+    // Count clicks on the buy buttons in GA4 and Clarity, by placement.
+    document.querySelectorAll(".wb-buy").forEach(function (a) {{
+      a.addEventListener("click", function () {{
+        try {{ if (window.gtag) gtag("event", "n5_workbook_buy_click", {{ placement: a.dataset.placement }}); }} catch (e) {{}}
+        try {{ if (window.clarity) clarity("event", "n5_workbook_buy_click"); }} catch (e) {{}}
+      }});
+    }});
+  </script>
+</body>
+</html>
+""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", rows="\n          ".join(rows),
+           price=N5_PRICE, faq=faq, footer=FOOTER)
+    write("n5-kanji-workbook/index.html", head(title, desc, path, jsonld,
+                                                og_title="N5 Kanji Workbook: 80 Kanji Stroke Order Practice Sheets (PDF)",
+                                                og_alt="N5 Kanji Practice Workbook cover") + body)
 
 # --------------------------------------------------------------------------
 # Christmas and New Year in Japanese ( /christmas-in-japanese )
@@ -1604,7 +1764,7 @@ def sitemap():
     urls = [("/", "weekly", "1.0"), ("/katakana-chart", "weekly", "0.9"), ("/quiz", "weekly", "0.9"),
             ("/katakana-quiz", "weekly", "0.9"), ("/kanji-translator", "weekly", "0.9"),
             ("/hiragana", "monthly", "0.8"), ("/katakana", "monthly", "0.8"),
-            ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
+            ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
             ("/christmas-in-japanese", "weekly", "0.8"),
@@ -1671,6 +1831,10 @@ PROMO_PAGES = {
     "dakuten-yoon-guide": "Practise dakuten and yoon on paper",
     "confusable-kana": "Write the look-alikes until they stop looking alike",
 }
+# Pages that get the N5 kanji workbook card: rel -> (insert before this text, card title)
+KANJI_PROMO_PAGES = {
+    "kanji-translator": ('<section class="section" id="translator-faq">', "Learn to write the kanji you look up"),
+}
 
 # Google tag for GA4, exactly as generated in Google's setup ("Manual install",
 # container GTM-W5CMHQBH). Google asks for it right after <head>, once per page.
@@ -1700,7 +1864,7 @@ def apply_ads():
     """Insert (or refresh) the ad blocks in every page. Safe to run repeatedly."""
     count = 0
     for dirpath, _, filenames in os.walk(ROOT):
-        if "index.html" not in filenames or "/." in dirpath or "/scripts" in dirpath:
+        if "index.html" not in filenames or "/." in dirpath or "/scripts" in dirpath or "/products" in dirpath:
             continue
         rel = os.path.relpath(dirpath, ROOT)
         path = os.path.join(dirpath, "index.html")
@@ -1716,6 +1880,14 @@ def apply_ads():
         if rel in PROMO_PAGES:
             t = t.replace("</main>", "  <!-- promo:workbook -->\n    %s\n    <!-- /promo:workbook -->\n  </main>"
                           % workbook_promo(PROMO_PAGES[rel], "guide-" + rel), 1)
+        if rel in KANJI_PROMO_PAGES:
+            anchor = KANJI_PROMO_PAGES[rel][0]
+            i = t.find(anchor)
+            if i == -1:
+                raise SystemExit("no anchor for the kanji workbook card in %s" % path)
+            line = t.rfind("\n", 0, i)
+            t = (t[:line] + "\n    <!-- promo:kanjibook -->\n    %s\n    <!-- /promo:kanjibook -->"
+                 % kanji_promo(KANJI_PROMO_PAGES[rel][1], "translator") + t[line:])
         if ADS["native"] and top not in NO_NATIVE:
             box = ('\n    <!-- ad:native -->\n    <aside class="ad-slot no-print" aria-label="Advertisement">'
                    '<p class="ad-label">Advertisement</p>\n%s\n    </aside>\n    <!-- /ad:native -->' % ADS["native"])
@@ -1754,6 +1926,7 @@ def main():
     yoon_page()
     keyboard_page()
     workbook_page()
+    n5_workbook_page()
     christmas_page()
     # update_hand_written() first: katakana_quiz() copies quiz/index.html, nav included
     update_hand_written()

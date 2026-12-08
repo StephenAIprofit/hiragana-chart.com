@@ -87,3 +87,15 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 22px 0
 .ad-slot:has([id^="container-"] > *) { display: block; }
 .ad-label { margin: 0 0 6px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .sponsored { font-size: 0.85rem; }
+
+/* N5 kanji workbook card (same look as the workbook cards in /styles.css) */
+.workbook-promo { display: flex; gap: 16px; align-items: center; margin: 20px 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.workbook-promo img { display: block; width: 96px; height: auto; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.workbook-promo p { margin: 0 0 8px; }
+.workbook-promo-title { font-weight: 600; font-size: 1.05rem; }
+.workbook-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; background: #c45c26; color: #fff; border-radius: 999px; padding: 10px 16px; font-weight: 600; text-decoration: none; }
+.workbook-btn:hover { background: #a34b1e; }
+.book-icon { flex: none; }
+@media (max-width: 700px) { .workbook-promo { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 420px) { .workbook-btn { white-space: normal; text-align: left; } }
+@media print { .no-print { display: none !important; } }
