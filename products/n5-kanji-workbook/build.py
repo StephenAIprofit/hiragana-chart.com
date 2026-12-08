@@ -14,6 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import DATA, PARTS, ORDER  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Paper size: PAPER=letter python3 build.py makes the US Letter edition (book-letter.html).
+PAPER = os.environ.get("PAPER", "a4").lower()
+assert PAPER in ("a4", "letter"), PAPER
+PAPER_NAME = "US Letter" if PAPER == "letter" else "A4"
 E = html.escape
 
 # 12 stroke colours, used in order and repeated after stroke 12
@@ -134,6 +138,22 @@ svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 """
 
 
+# US Letter is 215.9 x 279.4 mm: 18 mm shorter than A4. The content keeps the A4
+# width (182 mm), so the practice boxes stay the same size; spacing gets tighter.
+LETTER_CSS = r"""
+@page { size: letter; margin: 0; }
+.page { width: 215.9mm; height: 279.4mm; }
+.kp { padding: 9mm 17mm 0; }
+.kp footer { left: 17mm; right: 17mm; bottom: 6mm; }
+.label { margin: 3.2mm 0 1.4mm; }
+.grid { gap: 2mm; }
+.cover .art { margin-top: 24mm; }
+.cover .kicker { margin-top: 12mm; }
+.strip.long { grid-template-columns: repeat(14, 1fr); gap: 1.2mm; }
+.strip.long .step span { font-size: 7pt; }
+"""
+
+
 EXTRA_CSS = r"""
 .intro h3, .end h3 { font-size: 12pt; margin: 6mm 0 2mm; color: #1f3459; }
 .intro p, .end p { font-size: 9.6pt; line-height: 1.55; margin: 0 0 2.5mm; }
@@ -164,9 +184,9 @@ def cover():
   <div class="jtitle jp">漢字練習帳 N5</div>
   <div class="rule"></div>
   <div class="author">Stephen ZHAO</div>
-  <div class="meta">80 kanji · readings · example words · Printable A4</div>
+  <div class="meta">80 kanji · readings · example words · Printable %s</div>
   <div class="bar bottom"></div>
-</section>""" % diagram("日", width=5.4)
+</section>""" % (diagram("日", width=5.4), PAPER_NAME)
 
 
 def kanji_page(ch, index, total, part_no, part_title):
@@ -194,14 +214,14 @@ def kanji_page(ch, index, total, part_no, part_title):
     </div>
   </div>
   <div class="label">STROKE BY STROKE <span>· follow the numbers, the new stroke is in colour</span></div>
-  <div class="strip">%s</div>
+  <div class="strip%s">%s</div>
   <div class="label">TRACE <span>· go over the pale kanji slowly, in the same order</span></div>
   <div class="grid">%s</div>
   <div class="label">WRITE IT YOURSELF <span>· use the cross lines to keep it centred; say the reading as you write</span></div>
   <div class="grid">%s</div>
   <footer><span>N5 Kanji Practice Workbook · Trace, then write. Say each reading out loud.</span><span>Stroke order: KanjiVG (CC BY-SA 3.0)</span></footer>
 </section>""" % (E(k["part"]), E(k["part_title"]), index, total, n, diagram(ch), ch, E(k["meaning"]), on, kun, n,
-                 words, ('<div class="tip">%s</div>' % E(k["tip"])) if k["tip"] else "", step_strip(ch), boxes(7, ch), boxes(14))
+                 words, ('<div class="tip">%s</div>' % E(k["tip"])) if k["tip"] else "", " long" if n > 10 else "", step_strip(ch), boxes(7, ch), boxes(14))
 
 
 SITE = "hiragana-chart.com"
@@ -275,9 +295,9 @@ document.querySelectorAll("svg.diagram, .step svg").forEach(function (svg) {
     placed.push([x, y]);
   });
 });
-</script></body></html>""" % (fonts, CSS + EXTRA_CSS, cover() + intro_page(), "".join(pages) + end_page())
-    open(os.path.join(HERE, "book.html"), "w", encoding="utf-8").write(doc)
-    print("wrote book.html:", 2 + len(pages) + 1, "pages")
+</script></body></html>""" % (fonts, CSS + EXTRA_CSS + (LETTER_CSS if PAPER == "letter" else ""), cover() + intro_page(), "".join(pages) + end_page())
+    open(os.path.join(HERE, "book-letter.html" if PAPER == "letter" else "book.html"), "w", encoding="utf-8").write(doc)
+    print("wrote", "book-letter.html" if PAPER == "letter" else "book.html", ":", 2 + len(pages) + 1, "pages")
 
 
 if __name__ == "__main__":
