@@ -12,7 +12,7 @@ n5kanji
 $9.90 (same as the Kana workbook). Optional bundle with the Kana workbook: $15.90.
 
 ## Summary ("You'll get…")
-An 83-page printable A4 PDF: 80 essential beginner kanji, each with colour-coded stroke order, readings, example words and practice boxes.
+An 83-page printable PDF in A4 and US Letter: 80 essential beginner kanji, each with colour-coded stroke order, readings, example words and practice boxes.
 
 ## Description
 
@@ -50,7 +50,7 @@ Each kanji gets its own full page:
 
 **Details**
 
-- 83 pages, PDF, sized for A4. It prints on US Letter too: choose "Fit to page".
+- 83 pages, PDF, in **two editions: A4 and US Letter**. Same content, same size practice boxes: print the one that matches your paper.
 - Print the whole book, or only the pages you need. Print a page again for extra practice.
 - Explanations in English
 - Made by Stephen Zhao, creator of hiragana-chart.com, the free hiragana and katakana chart site
@@ -65,7 +65,7 @@ Each kanji gets its own full page:
 
 ## Additional info (key / value)
 - Pages: 83
-- Format: PDF (A4, prints on US Letter)
+- Format: PDF, A4 and US Letter editions
 - Kanji: 80 (JLPT N5 level)
 - Language: English explanations, Japanese with romaji
 

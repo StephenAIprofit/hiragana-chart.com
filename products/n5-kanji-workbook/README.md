@@ -12,6 +12,7 @@ cd products/n5-kanji-workbook
 npm install             # fonts: Noto Sans JP and Klee One (@fontsource, SIL OFL 1.1)
 python3 build.py        # writes book.html (83 pages)
 node render.js          # writes N5-Kanji-Practice-Workbook.pdf and preview-*.png, and checks layout
+PAPER=letter python3 build.py && PAPER=letter node render.js   # US Letter edition: N5-Kanji-Practice-Workbook-US-Letter.pdf
 python3 thumbnail.py && node render_thumbnail.js   # square Gumroad thumbnail (thumbnail.png)
 node site_images.js && python3 site_images.py      # website images in /n5-kanji-workbook/
 ```

@@ -1245,10 +1245,10 @@ N5_PARTS = [
     ("School, language and everyday", "学語本電車何"),
 ]
 N5_FAQ = [
-    ("What do I get?", "An 83-page PDF, sized for A4 paper, that you download from Gumroad after paying. It has a how-to-use page, one full page for each of the 80 kanji, and a last page with free ways to keep practising."),
+    ("What do I get?", "An 83-page PDF in two editions, A4 and US Letter, that you download from Gumroad after paying. It has a how-to-use page, one full page for each of the 80 kanji, and a last page with free ways to keep practising."),
     ("Which kanji are in it?", "The 80 kanji most often taught for the JLPT N5 level, in 8 themed parts. The full list is on this page. JLPT has no official kanji list, so lists from different books vary a little."),
     ("Do I need to know hiragana and katakana first?", "Yes. Every reading is written in kana, with romaji next to it. If you are still learning kana, start with the <a href=\"/\">hiragana chart</a> and the <a href=\"/kana-workbook\">Kana Workbook</a>."),
-    ("Can I print it on US Letter paper?", "Yes. In your print settings choose Fit to page (sometimes called Scale to fit), and the A4 pages shrink slightly to fit Letter paper."),
+    ("Is there a US Letter version?", "Yes. You get two PDFs: one sized for A4 and one sized for US Letter, with the same content and the same size practice boxes. Print the one that matches your paper."),
     ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
     ("Where does the stroke order come from?", "The stroke diagrams are drawn from KanjiVG, an open stroke order database for Japanese kanji, and are coloured stroke by stroke for this book."),
     ("Is it an official JLPT book?", "No. It is not affiliated with or endorsed by the JLPT organisers. It covers the beginner kanji that N5 courses usually teach."),
@@ -1263,7 +1263,7 @@ def kanji_promo(lead, placement):
         '<a class="workbook-promo-cover" href="%s"><img src="/n5-kanji-workbook/cover.webp" width="96" height="136" loading="lazy" '
         'alt="N5 Kanji Practice Workbook cover"></a>'
         '<div><p class="workbook-promo-title">%s</p>'
-        '<p>The N5 Kanji Workbook has 83 printable A4 pages: the 80 beginner kanji with colour-coded stroke order, '
+        '<p>The N5 Kanji Workbook has 83 printable pages (A4 and US Letter): the 80 beginner kanji with colour-coded stroke order, '
         'readings in kana and romaji, example words, and boxes to trace and write.</p>'
         '<a class="workbook-btn" href="%s">%sSee the N5 Kanji Workbook</a></div></aside>'
         % (placement, N5_PAGE, lead, N5_PAGE, BOOK_ICON))
@@ -1272,7 +1272,7 @@ def kanji_promo(lead, placement):
 def n5_workbook_page():
     path = N5_PAGE
     title = "N5 Kanji Workbook PDF: 80 Kanji Stroke Order Practice Sheets"
-    desc = ("Printable N5 kanji workbook: 83 A4 pages for the 80 beginner kanji, with colour-coded stroke order, "
+    desc = ("Printable N5 kanji workbook: 83 pages (A4 and US Letter) for the 80 beginner kanji, with colour-coded stroke order, "
             "ON and KUN readings in kana and romaji, example words, and tracing and writing boxes. PDF, $%s." % N5_PRICE)
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in N5_FAQ)
     product = {"@context": "https://schema.org", "@type": "Product",
@@ -1301,11 +1301,11 @@ def n5_workbook_page():
     <section class="wb-hero">
       <img class="wb-cover" src="/n5-kanji-workbook/cover.webp" width="400" height="566" alt="Cover of the N5 Kanji Practice Workbook: the kanji 日 with each stroke in its own colour">
       <div>
-        <p class="kicker">Printable PDF · 83 A4 pages · 80 kanji</p>
+        <p class="kicker">Printable PDF · 83 pages · A4 and US Letter · 80 kanji</p>
         <h1>N5 Kanji Workbook: Printable Stroke Order Practice for 80 Beginner Kanji</h1>
         <p class="lede">Stop guessing stroke order. Each of the 80 beginner kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
         <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
-        <p class="wb-small">PDF download from Gumroad, sized for A4 (prints on US Letter with Fit to page). Digital product: no refunds.</p>
+        <p class="wb-small">PDF download from Gumroad, in A4 and US Letter editions. Digital product: no refunds.</p>
         <ul class="wb-points">
           <li><strong>80 kanji</strong> for the JLPT N5 level, in 8 themed parts</li>
           <li><strong>Colour-coded strokes</strong>: each stroke numbered, in its own colour, with a dot where it starts</li>
@@ -1349,7 +1349,7 @@ def n5_workbook_page():
 
     <section class="section wb-cta">
       <h2>Get the N5 Kanji Workbook</h2>
-      <p>83 printable A4 pages · 80 kanji · PDF · ${price} · Digital download, no refunds</p>
+      <p>83 printable pages · A4 and US Letter · 80 kanji · PDF · ${price} · Digital download, no refunds</p>
       <p class="actions">{buy_bottom}</p>
     </section>
 
