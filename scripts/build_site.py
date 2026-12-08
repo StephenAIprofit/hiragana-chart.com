@@ -1895,6 +1895,12 @@ CLARITY_TAG = """<script type="text/javascript">
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "%s");
 </script>"""
+# Analytics: pvuv.ai (simple page view / visitor counter).
+# Set to None and rebuild to remove it from every page.
+PVUV_SITE = "sfHmqEJY"
+PVUV_TAG = """<script defer src="https://www.pvuv.ai/f.js"
+        data-site="%s"
+        data-api="https://in.pvuv.ai"></script>"""
 # "ad" stays in the pattern so any old ad block left in a page is removed on rebuild.
 AD_MARK = re.compile(r"\n?[ \t]*<!-- (?:ad|analytics|promo):(\w+) -->.*?<!-- /(?:ad|analytics|promo):\1 -->", re.S)
 
@@ -1932,6 +1938,9 @@ def apply_ads():
         if CLARITY_ID:
             t = t.replace("</head>", "  <!-- analytics:clarity -->\n  %s\n  <!-- /analytics:clarity -->\n</head>"
                           % (CLARITY_TAG % CLARITY_ID).replace("\n", "\n  "), 1)
+        if PVUV_SITE:
+            t = t.replace("</head>", "  <!-- analytics:pvuv -->\n  %s\n  <!-- /analytics:pvuv -->\n</head>"
+                          % (PVUV_TAG % PVUV_SITE).replace("\n", "\n  "), 1)
         with open(path, "w", encoding="utf-8") as f:
             f.write(t)
         count += 1

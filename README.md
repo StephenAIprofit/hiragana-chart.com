@@ -110,6 +110,7 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 - Google Analytics 4 via the Google tag (container `GTM-W5CMHQBH`), pasted exactly as Google's setup page generates it ("Manual install"), right after `<head>` on every page. Set `GOOGLE_TAG_ID` to `None` and rebuild to remove it. After deploy, use the test button on that Google setup page to confirm it is detected.
 - Microsoft Clarity (project `zm2odeuif2`) on every page: time on page, scroll depth, heatmaps, session recordings. Dashboard: https://clarity.microsoft.com
 - Inserted before `</head>` by `apply_ads()` between `<!-- analytics:clarity -->` markers; set `CLARITY_ID` to `None` and rebuild to remove it.
+- pvuv.ai (site `sfHmqEJY`) on every page: page views and visitors. Set `PVUV_SITE = None` in `scripts/build_site.py` and rebuild to remove it.
 - Typing areas are masked with `data-clarity-mask="True"` (Japanese keyboard and converter, kanji translator search, contact form), so typed text is not recorded.
 - The Privacy page describes Clarity.
 - Search Console has no time-on-page data; use Clarity for that.
