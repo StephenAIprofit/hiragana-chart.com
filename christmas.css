@@ -2,7 +2,6 @@
 .xmas-page { --pine: #123d2b; --pine2: #1f6b45; --holly: #c8102e; --gold: #f3c969; --gold2: #c9a14a; --snow: #fbf8f1; }
 .xmas-page main { overflow: hidden; }
 .xmas-page .jp { font-family: "Noto Sans JP", sans-serif; }
-.xmas-page main > .ad-slot { width: min(1080px, calc(100% - 32px)); margin: 24px auto; }
 .xmas-page h2 { font-family: "Fraunces", serif; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.1; margin: 4px 0 18px; }
 .xm-eyebrow, .ny-eyebrow { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--holly); }
 .xm-intro { max-width: 70ch; color: var(--muted); margin: -6px 0 22px; }

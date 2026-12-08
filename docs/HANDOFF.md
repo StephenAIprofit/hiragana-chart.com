@@ -10,7 +10,7 @@ Read this first when starting a new Claude session on this repository.
 - Games: /games/hiragana-game (listen and pop bubbles) and /games/kana-vacuum (drag a vacuum to catch matching hiragana, katakana or N5 kanji; kids and grown-up modes). Both use `games/hiragana-game/game.css`; the vacuum adds `games/kana-vacuum/vacuum.css`. Best scores live in localStorage (`hg-best`, `kv-best`).
 - Homepage title, meta values and `YANDEX_VERIFICATION` live in `build_site.py`.
 - `apply_ads()` fills the marker pairs `<!-- ad:* -->`, `<!-- analytics:* -->` and `<!-- promo:* -->`:
-  - Adsterra: one native banner only. The slot stays hidden until it is filled.
+  - No ads: Adsterra was removed in December 2026. `ads.txt` (AdSense) is kept.
   - Microsoft Clarity: `zm2odeuif2`.
   - Google tag: `GTM-W5CMHQBH`, Google's own snippet, placed right after `<head>`.
   - Workbook promo cards.

@@ -1788,22 +1788,8 @@ def sitemap():
 
 
 # --------------------------------------------------------------------------
-# Ads (Adsterra). Set a value to None to switch that unit off, then rebuild.
+# Site-wide blocks: seasonal banner, workbook cards and analytics.
 # --------------------------------------------------------------------------
-ADS = {
-    # Native Banner: one per page, inside the content (not on About or Privacy)
-    "native": ('<script async="async" data-cfasync="false" '
-               'src="https://bauval.org/21/5c2cfe4e3ff98da5883dca9ac6078266"></script>\n'
-               '<div id="container-5c2cfe4e3ff98da5883dca9ac6078266"></div>'),
-    # Social Bar: site-wide, loaded at the end of <body>
-    # Off: overlay ads hurt mobile UX and search. Original code:
-    # <script data-cfasync="false" src="https://bauval.org/14/279534a20f1ef3932b92981035fd79eb"></script>
-    "social": None,
-    # Smartlink: a clearly labelled "Sponsored" link in the footer
-    # Off. Original link: https://araplhn.org/4/e5b0d610cd28171b069e67d4611ca605
-    "smartlink": None,
-}
-NO_NATIVE = {"about", "privacy"}
 # Seasonal banner at the top of the busiest pages. The HTML is the Christmas
 # version; a script picks the version by the visitor's date, every year:
 #   Dec 1-25 Christmas · Dec 26-31 よいおとしを · Jan 1-7 あけましておめでとう
@@ -1858,11 +1844,12 @@ CLARITY_TAG = """<script type="text/javascript">
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "%s");
 </script>"""
+# "ad" stays in the pattern so any old ad block left in a page is removed on rebuild.
 AD_MARK = re.compile(r"\n?[ \t]*<!-- (?:ad|analytics|promo):(\w+) -->.*?<!-- /(?:ad|analytics|promo):\1 -->", re.S)
 
 
 def apply_ads():
-    """Insert (or refresh) the ad blocks in every page. Safe to run repeatedly."""
+    """Insert (or refresh) the seasonal banner, workbook cards and analytics in every page. Safe to run repeatedly."""
     count = 0
     for dirpath, _, filenames in os.walk(ROOT):
         if "index.html" not in filenames or "/." in dirpath or "/scripts" in dirpath or "/products" in dirpath:
@@ -1872,7 +1859,6 @@ def apply_ads():
         with open(path, encoding="utf-8") as f:
             t = f.read()
         t = AD_MARK.sub("", t)
-        top = rel.split(os.sep)[0]
         if SEASON and rel in SEASON_PAGES:
             t, n = re.subn(r'(<main class="wrap[^"]*">)', r"\1\n    <!-- promo:season -->\n    "
                            + SEASON.replace("\\", "\\\\") + "\n    <!-- /promo:season -->", t, count=1)
@@ -1889,29 +1875,12 @@ def apply_ads():
             line = t.rfind("\n", 0, i)
             t = (t[:line] + "\n    <!-- promo:kanjibook -->\n    %s\n    <!-- /promo:kanjibook -->"
                  % kanji_promo(KANJI_PROMO_PAGES[rel][1], "translator") + t[line:])
-        if ADS["native"] and top not in NO_NATIVE:
-            box = ('\n    <!-- ad:native -->\n    <aside class="ad-slot no-print" aria-label="Advertisement">'
-                   '<p class="ad-label">Advertisement</p>\n%s\n    </aside>\n    <!-- /ad:native -->' % ADS["native"])
-            for anchor in ('<nav class="pager"', '<section class="section" id="faq">',
-                           '<section class="section" id="quiz-faq">', '<section class="section" id="translator-faq">',
-                           '</main>'):
-                i = t.find(anchor)
-                if i != -1:
-                    line = t.rfind("\n", 0, i)
-                    t = t[:line] + box + t[line:]
-                    break
-        if ADS["smartlink"]:
-            link = ('<!-- ad:smartlink --><p class="sponsored no-print"><a href="%s" target="_blank" '
-                    'rel="sponsored nofollow noopener">Sponsored</a></p><!-- /ad:smartlink -->' % ADS["smartlink"])
-            t, n = re.subn(r"(</p>)(\s*(?:</div>\s*)?</footer>)", r"\1" + link.replace("\\", "\\\\") + r"\2", t, count=1)
         if GOOGLE_TAG_ID:
             t = t.replace("<head>", "<head>\n  <!-- analytics:googletag -->\n  %s\n  <!-- /analytics:googletag -->"
                           % (GOOGLE_TAG % GOOGLE_TAG_ID).replace("\n", "\n  "), 1)
         if CLARITY_ID:
             t = t.replace("</head>", "  <!-- analytics:clarity -->\n  %s\n  <!-- /analytics:clarity -->\n</head>"
                           % (CLARITY_TAG % CLARITY_ID).replace("\n", "\n  "), 1)
-        if ADS["social"]:
-            t = t.replace("</body>", "  <!-- ad:social -->%s<!-- /ad:social -->\n</body>" % ADS["social"], 1)
         with open(path, "w", encoding="utf-8") as f:
             f.write(t)
         count += 1
@@ -1934,7 +1903,7 @@ def main():
     katakana_quiz()
     urls = sitemap()
     pages = apply_ads()
-    print("Built %d URLs in sitemap.xml; ads applied to %d pages" % (len(urls), pages))
+    print("Built %d URLs in sitemap.xml; site-wide blocks applied to %d pages" % (len(urls), pages))
 
 
 if __name__ == "__main__":
