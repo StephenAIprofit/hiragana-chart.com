@@ -17,6 +17,7 @@ It also rewrites the shared <nav> block in the hand-written pages
 (quiz, kanji-translator, guides, about, privacy, games) so navigation stays the same
 everywhere.
 """
+import base64
 import html
 import json
 import os
@@ -235,6 +236,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/confusable-kana">Confusable kana</a>
           <a href="/dakuten-yoon-guide">Dakuten and Yoon</a>
           <a href="/christmas-in-japanese">Christmas in Japanese</a>
+          <a href="/japanese-study-goals-2027">2027 study goals bingo</a>
         </div>
       </div>
     </nav>"""
@@ -1365,6 +1367,7 @@ def n5_workbook_page():
         <li><strong>Read the kana first.</strong> Every reading is in hiragana or katakana. Check them on the <a href="/">hiragana chart</a> and <a href="/katakana-chart">katakana chart</a>, or practise with the <a href="/kana-workbook">Kana Workbook</a>.</li>
         <li><strong>Look up words.</strong> Type English, romaji, or kana into the <a href="/kanji-translator">kanji translator</a> to find more words that use the kanji you are learning.</li>
         <li><strong>Type what you write.</strong> Use the <a href="/japanese-keyboard">Japanese keyboard</a> to type the readings and check your spelling.</li>
+        <li><strong>Set a goal for the year.</strong> Put "finish the workbook" and "pass JLPT N5" on a card you can see every day: <a href="{bingo_n5}" target="_blank" rel="noopener">make your study goal bingo card</a>. More ideas on <a href="/japanese-study-goals-2027">2027 Japanese study goals</a>.</li>
       </ul>
     </section>
 
@@ -1409,7 +1412,8 @@ def n5_workbook_page():
 </body>
 </html>
 """.format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", buy_gift=buy % "gift", rows="\n          ".join(rows),
-           price=N5_PRICE, faq=faq, footer=FOOTER)
+           price=N5_PRICE, faq=faq, footer=FOOTER,
+           bingo_n5=E(bingo_url(BINGO_N5, "n5-workbook")))
     write("n5-kanji-workbook/index.html", head(title, desc, path, jsonld,
                                                 og_title="N5 Kanji Workbook: 80 Kanji Stroke Order Practice Sheets (PDF)",
                                                 og_alt="N5 Kanji Practice Workbook cover") + body)
@@ -1674,6 +1678,7 @@ def christmas_page():
         </div>
         {ny_cards}
         <p class="ny-type">To type any of these, use the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>akemashiteomedetou</code> for hiragana, or <code>MERI-KURISUMASU</code> in capitals for katakana.</p>
+        <p class="ny-type">January is also when Japan writes down its goals for the year: <span class="jp" lang="ja">ことしのもくひょう</span> (kotoshi no mokuhyō). Set your 2027 Japanese goals as a bingo card: <a href="{bingo_kana}" target="_blank" rel="noopener">open a ready-made kana goal card</a> and change any square, or see <a href="/japanese-study-goals-2027">two study goal cards for 2027</a>.</p>
       </div>
     </section>
 
@@ -1745,7 +1750,8 @@ def christmas_page():
 </html>
 """.format(header=HEADER, snow=snow(), tree=TREE_SVG, garland=garland(), sun=SUNRISE_SVG,
            xmas_cards=word_cards(XMAS_WORDS, "xmas"), ny_cards=word_cards(NEWYEAR_WORDS, "ny"),
-           customs=customs, sheets=sheets, book=BOOK_ICON, faq=faq, footer=FOOTER)
+           customs=customs, sheets=sheets, book=BOOK_ICON, faq=faq, footer=FOOTER,
+           bingo_kana=E(bingo_url(BINGO_KANA, "christmas-new-year")))
     write("christmas-in-japanese/index.html",
           head(title, desc, path, jsonld, og_title="Christmas in Japanese: Merry Christmas, Words and Free Tracing Sheets",
                og_alt="Merry Christmas in Japanese: メリークリスマス", extra_meta=extra) + body)
@@ -1819,7 +1825,7 @@ def sitemap():
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
-            ("/christmas-in-japanese", "weekly", "0.8"),
+            ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
             ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3")]
     for script in ("hiragana", "katakana"):
@@ -1947,6 +1953,191 @@ def apply_ads():
     return count
 
 
+# --------------------------------------------------------------------------
+# 2027 Japanese study goals: bingo cards ( /japanese-study-goals-2027 )
+# The "open this card" links go to bingocardgo.com (same owner). Its share links
+# carry the whole card in the URL hash: base64 of UTF-8 JSON
+# {t: title, s: size, c: cells, d: "0/1" per cell, k: colour index, l: BINGO letters}.
+# --------------------------------------------------------------------------
+GOALS_PAGE = "/japanese-study-goals-2027"
+BINGO_SITE = "https://www.bingocardgo.com/"
+
+# (goal, link on this site or None). 24 goals each; FREE goes in the middle.
+BINGO_KANA = ("My 2027 Japanese Goals", 1, [
+    ("Read all 46 hiragana", "/"),
+    ("Learn all 46 katakana", "/katakana-chart"),
+    ("Write my name in katakana", "/japanese-keyboard"),
+    ("Score 100% on the hiragana quiz", "/quiz"),
+    ("Clear all 3 levels of Kana Vacuum", "/games/kana-vacuum"),
+    ("Learn dakuten: が ざ だ ば ぱ", "/dakuten-yoon-guide"),
+    ("Read 10 yoon like きゃ and しゅ", "/yoon-chart"),
+    ("Tell シ and ツ apart", "/confusable-kana"),
+    ("Finish a kana workbook", "/kana-workbook"),
+    ("Type Japanese on my phone", "/japanese-keyboard"),
+    ("Introduce myself in Japanese", None),
+    ("Learn 20 food words", None),
+    ("Count from 1 to 100", None),
+    ("Learn my first 10 kanji", "/n5-kanji-workbook"),
+    ("Watch an anime with Japanese subtitles", None),
+    ("Order food in Japanese", None),
+    ("Study 10 minutes a day for 30 days", None),
+    ("Send a New Year card in Japanese", "/christmas-in-japanese#new-year"),
+    ("Learn 5 everyday greetings", None),
+    ("Read a menu in katakana", "/katakana-quiz"),
+    ("Beat my Hiragana Game best score", "/games/hiragana-game"),
+    ("Sing one Japanese song", None),
+    ("Make a Japanese friend online", None),
+    ("Read a children's picture book", None),
+])
+BINGO_N5 = ("My 2027 JLPT N5 Bingo", 0, [
+    ("Learn the 80 N5 kanji", "/n5-kanji-workbook"),
+    ("Finish the N5 Kanji Workbook", "/n5-kanji-workbook"),
+    ("Sign up for JLPT N5", None),
+    ("Pass JLPT N5", None),
+    ("Take a full N5 practice test", None),
+    ("Learn 500 new words", None),
+    ("Clear Kana Vacuum level 3 in grown-up mode", "/games/kana-vacuum"),
+    ("Write 50 kanji from memory", "/n5-kanji-workbook"),
+    ("Look up 100 words with kanji", "/kanji-translator"),
+    ("Learn the days of the week: 月 火 水 木 金 土 日", None),
+    ("Tell the time in Japanese", None),
+    ("Count things: ひとつ, ふたつ, みっつ", None),
+    ("Use は, が and を correctly", None),
+    ("Learn the て-form", None),
+    ("Learn 30 verbs", None),
+    ("Write a diary entry in Japanese", "/japanese-keyboard"),
+    ("Read an NHK News Web Easy article", None),
+    ("Read a manga with furigana", None),
+    ("Have a 5-minute conversation", None),
+    ("Ask for directions in Japanese", None),
+    ("Listen to a Japanese podcast every week", None),
+    ("Watch a drama with Japanese subtitles", None),
+    ("Study with flashcards for 100 days", None),
+    ("Get 100% on the katakana quiz", "/katakana-quiz"),
+])
+
+
+def bingo_url(card, placement):
+    title, colour, goals = card
+    cells = [g for g, _ in goals]
+    cells.insert(12, "FREE")
+    state = {"t": title, "s": 5, "c": cells, "d": "".join("1" if i == 12 else "0" for i in range(25)),
+             "k": colour, "l": 1}
+    h = base64.b64encode(json.dumps(state, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).decode("ascii")
+    return (BINGO_SITE + "?utm_source=hiragana-chart&utm_medium=referral&utm_campaign=study-goals-2027"
+            "&utm_content=%s#%s" % (placement, h))
+
+
+def bingo_grid(card):
+    title, colour, goals = card
+    cells = ['<li>%s</li>' % E(g) for g, _ in goals]
+    cells.insert(12, '<li class="free">FREE</li>')
+    return ('<div class="bingo bingo-%d" aria-hidden="true"><p class="bingo-title">%s</p>'
+            '<p class="bingo-letters"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></p>'
+            '<ol class="bingo-grid">%s</ol></div>' % (colour, E(title), "".join(cells)))
+
+
+def bingo_practice(card):
+    seen, out = set(), []
+    for g, link in card[2]:
+        if link and link not in seen:
+            seen.add(link)
+            out.append('<li><a href="%s">%s</a></li>' % (link, E(g)))
+    return "\n          ".join(out)
+
+
+GOALS_FAQ = [
+    ("What should my 2027 Japanese goals be?",
+     "Pick goals you can check off on a specific day, such as \"read all 46 hiragana\" or \"take a full N5 practice test\". "
+     "\"Get better at Japanese\" never gets crossed off. Mix a few easy wins with two or three big ones, like passing JLPT N5."),
+    ("Why use a bingo card instead of a list?",
+     "A list of 24 goals is easy to forget. A bingo card fits on one page, you can stick it on the fridge, and five in a row "
+     "gives you a small win long before the year is over. Most people will not fill the whole card, and that is fine."),
+    ("Can I change the goals on the card?",
+     "Yes. The buttons open the card in a free bingo card maker on bingocardgo.com. Tap any square to rewrite it, shuffle the squares, "
+     "change the colour, then print it or save it as an image. Nothing is saved on this site."),
+    ("I am a complete beginner. Which card should I use?",
+     "Start with the kana card. Hiragana and katakana come first; everything else in Japanese is written with them. "
+     "When you can read both, move on to the N5 card."),
+]
+
+
+def goals_page():
+    path = GOALS_PAGE
+    title = "2027 Japanese Study Goals: Free Bingo Card for Learners"
+    desc = ("Two ready-made Japanese study goal bingo cards for 2027: one for kana beginners, one for JLPT N5. "
+            "Open one, change any square, and print it free.")
+    jsonld = [{"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+               "inLanguage": "en", "url": SITE + path, "dateModified": TODAY,
+               "author": {"@type": "Organization", "name": "Hiragana Chart", "url": SITE + "/"}},
+              faq_ld(GOALS_FAQ), breadcrumb([("Hiragana Chart", "/"), ("2027 Japanese study goals", path)])]
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % (q, E(a, quote=False)) for q, a in GOALS_FAQ)
+    body = """
+<body>
+  {header}
+  <main class="wrap goals-page">
+    <p class="crumb"><a href="/">Hiragana chart</a> / 2027 Japanese study goals</p>
+    <p class="kicker">New Year 2027 · <span lang="ja">ことしのもくひょう</span></p>
+    <h1>2027 Japanese study goals: a bingo card for learners</h1>
+    <p class="lede">In Japan, the first days of January are when people write down their goals for the year: <span class="jp" lang="ja">ことしのもくひょう</span> (kotoshi no mokuhyō). Here are two ready-made goal cards for learning Japanese. Each has 24 small, concrete goals. Cross one off when it is done, and try to get five in a row before the year ends.</p>
+
+    <section class="section goals-card" id="kana-card">
+      <div class="goals-text">
+        <h2>Card 1: just starting Japanese</h2>
+        <p>For your first year: hiragana, katakana, and your first words. Every square is something you can finish in a few days or weeks.</p>
+        <p class="actions"><a class="bingo-btn" href="{kana_url}" target="_blank" rel="noopener">Edit and print this card</a></p>
+        <p class="goals-note">Opens in a free bingo card maker. Rewrite any square, pick a colour, then print it or save it as an image.</p>
+        <h3>Practise for these squares here</h3>
+        <ul class="goals-links">
+          {kana_links}
+        </ul>
+      </div>
+      {kana_grid}
+    </section>
+
+    <section class="section goals-card" id="n5-card">
+      <div class="goals-text">
+        <h2>Card 2: aiming for JLPT N5</h2>
+        <p>You already read kana. This card is for the first 80 kanji, basic grammar, and the JLPT N5 test.</p>
+        <p class="actions"><a class="bingo-btn" href="{n5_url}" target="_blank" rel="noopener">Make your N5 goal card</a></p>
+        <p class="goals-note">The card opens ready to edit. Swap a goal you have already done for a new one.</p>
+        <h3>Practise for these squares here</h3>
+        <ul class="goals-links">
+          {n5_links}
+        </ul>
+      </div>
+      {n5_grid}
+    </section>
+
+    <section class="section">
+      <h2>How to make goals you will actually keep</h2>
+      <ul class="next-steps">
+        <li><strong>Make every square checkable.</strong> "Read all 46 hiragana" has a finish line. "Study more" does not.</li>
+        <li><strong>Mix small and big.</strong> Put a few one-week goals next to the big ones, so you get your first bingo in spring, not in December.</li>
+        <li><strong>Keep it where you see it.</strong> Print the card and put it on the fridge or next to your desk. Check it on the first of every month.</li>
+        <li><strong>Want to write your own?</strong> Start from <a href="{blank_url}" target="_blank" rel="noopener">a blank bingo card</a> and fill in every square yourself.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Study goal questions</h2>
+{faq}
+    </section>
+  </main>
+  {footer}
+  <script src="/nav.js"></script>
+</body>
+</html>
+""".format(header=HEADER, footer=FOOTER, faq=faq,
+           kana_url=E(bingo_url(BINGO_KANA, "goals-page-kana")), n5_url=E(bingo_url(BINGO_N5, "goals-page-n5")),
+           blank_url=E(BINGO_SITE + "?utm_source=hiragana-chart&utm_medium=referral&utm_campaign=study-goals-2027&utm_content=goals-page-blank"),
+           kana_links=bingo_practice(BINGO_KANA), n5_links=bingo_practice(BINGO_N5),
+           kana_grid=bingo_grid(BINGO_KANA), n5_grid=bingo_grid(BINGO_N5))
+    write("japanese-study-goals-2027/index.html",
+          head(title, desc, path, jsonld, og_title="2027 Japanese Study Goals: Free Bingo Cards",
+               og_alt="Japanese study goal bingo card for 2027") + body)
+
+
 def main():
     for script in ("hiragana", "katakana"):
         chart_page(script)
@@ -1958,6 +2149,7 @@ def main():
     workbook_page()
     n5_workbook_page()
     christmas_page()
+    goals_page()
     # update_hand_written() first: katakana_quiz() copies quiz/index.html, nav included
     update_hand_written()
     katakana_quiz()

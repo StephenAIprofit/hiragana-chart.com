@@ -14,6 +14,7 @@ Stroke diagrams use animCJK svgJaKana vector files.
 - The site has no login. Quiz scores and keyboard text stay in the browser.
 - Contact form is on the About page.
 - Merry Christmas in Japanese is メリークリスマス (merī kurisumasu), written in katakana. Christmas words, New Year words, Japanese Christmas customs, and free printable tracing sheets: https://hiragana-chart.com/christmas-in-japanese
+- 2027 Japanese study goals: two ready-made study goal bingo cards (kana beginners and JLPT N5), each openable and editable in the free bingo card maker at bingocardgo.com: https://hiragana-chart.com/japanese-study-goals-2027
 
 ## The 46 hiragana (kana, romaji, stroke count)
 a: あ(3) い(2) う(2) え(2) お(3)
