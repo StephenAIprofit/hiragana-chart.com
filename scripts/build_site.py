@@ -225,6 +225,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
         <div class="dropdown-menu">
           <a href="/japanese-keyboard">Japanese keyboard</a>
           <a href="/kanji-translator">Kanji translator</a>
+          <a href="/kanji-to-hiragana">Kanji to hiragana</a>
           <a href="/kana-workbook">Kana workbook (PDF)</a>
           <a href="/n5-kanji-workbook">N5 kanji workbook (PDF)</a>
         </div>
@@ -615,6 +616,22 @@ def related(e):
     return [x for x in ENTRIES if x["group"] == "yoon" and x["base"] == e["base"]]
 
 
+def root_of(e):
+    """Plain (unvoiced) hiragana a kana is built on: ば -> は, ぎゃ -> きゃ."""
+    if e["group"] == "basic":
+        return e["h"]
+    if e["group"] in ("dakuten", "handakuten"):
+        return e["base"]
+    return root_of(BY_H[e["base"]]) + e["small"]
+
+
+def voicing_family(e):
+    """The same kana with and without dakuten / handakuten, e.g. は ば ぱ. Empty when there is no other form."""
+    r = root_of(e)
+    fam = [x for x in ENTRIES if root_of(x) == r]
+    return fam if len(fam) > 1 else []
+
+
 def confusables(e, script):
     k = kana(e, script)
     for g in CONFUSABLE:
@@ -707,6 +724,21 @@ def char_page(e, script, prev_e, next_e):
     rel_title = {"basic": "Same row", "dakuten": "Same dakuten row", "handakuten": "Handakuten row",
                  "yoon": "Same yoon group"}[e["group"]]
 
+    fam = voicing_family(e)
+    fam_html = ""
+    if fam:
+        fam_links = "".join('<a href="%s"%s><span class="kana">%s</span><span class="romaji">%s</span></a>' % (
+            char_url(x, script), ' aria-current="page"' if x is e else "", kana(x, script), x["romaji"]) for x in fam)
+        fam_html = """
+    <section class="section">
+      <h2>{root} with and without dakuten</h2>
+      <div class="link-grid">{links}</div>
+      <p>{expl} See the <a href="/dakuten-yoon-guide">dakuten and yoon guide</a> for how the marks change the sound.</p>
+    </section>""".format(root=kana(fam[0], script), links=fam_links,
+                         expl=("The two dots (dakuten) make the sound voiced, and the small circle (handakuten) turns "
+                               "an h sound into p." if len(fam) > 2 else
+                               "The two dots (dakuten) make the sound voiced: the same shape, a different sound."))
+
     pager = []
     if prev_e:
         pager.append('<a href="%s">← %s %s</a>' % (char_url(prev_e, script), kana(prev_e, script), prev_e["romaji"]))
@@ -732,6 +764,7 @@ def char_page(e, script, prev_e, next_e):
       <div>
         <p class="romaji big-kana"><span class="jp">{k}</span> {r}</p>
         <p>{n} stroke{plural}</p>
+        <p class="counterpart">{Other}: <a href="{other_url}"><span class="jp">{ok}</span> ({r}) stroke order</a></p>
         <p class="no-print"><button class="play" id="play" type="button" data-audio="{audio}" data-kana="{k}">Play audio</button> <button class="play ghost" id="replay-strokes" type="button">Replay strokes</button></p>
       </div>
     </section>
@@ -751,7 +784,7 @@ def char_page(e, script, prev_e, next_e):
     <section class="section">
       <h2>{k} at a glance</h2>
       <table class="facts"><tbody>{facts}</tbody></table>
-    </section>{conf}
+    </section>{conf}{fam}
     <section class="section">
       <h2>{rel_title}</h2>
       <div class="link-grid">{rel}</div>
@@ -768,7 +801,8 @@ def char_page(e, script, prev_e, next_e):
            glyph=glyph, n=n, plural="" if n == 1 else "s", audio=e["audio"], steps=steps, write_tip=write_tip,
            note=note(e, script), word=word_html, facts=facts_html, conf=conf_html, rel_title=rel_title,
            rel=rel_html, chart=chart, anchor=anchor, quiz=s["quiz"], quiz_hash=quiz_hash,
-           pager=" ".join(pager), footer=FOOTER, wb=WORKBOOK_PAGE, icon=BOOK_ICON)
+           pager=" ".join(pager), footer=FOOTER, wb=WORKBOOK_PAGE, icon=BOOK_ICON,
+           fam=fam_html, Other=s["Other"], other_url=char_url(e, other), ok=ok)
     robots = "noindex, follow" if is_thin(e, script) else None
     write(path.lstrip("/") + "/index.html", head(title, desc, path, jsonld, robots=robots) + body)
 
@@ -805,7 +839,7 @@ def index_page(script):
     <p class="kicker">Free · no login</p>
     <h1>{name} stroke order chart</h1>
     <p class="lede">Every {name_l} character, for stroke order practice. Pick one to see its numbered strokes one by one, hear it, and learn an example word. The number after each reading is the stroke count.</p>
-    <p class="chart-note no-print">Looking for the full chart with audio? <a href="{chart}">Open the {name} chart</a>.</p>
+    <p class="chart-note no-print">Looking for the one-page chart? See the <a href="{chart}">{name_l} chart with stroke order</a> and audio for every sound.</p>
     <p class="no-print actions"><a class="quiz-cta" href="{chart}">Open the {name} chart</a> <a class="quiz-cta ghost" href="{quiz}">Take the {name} Quiz</a></p>
     {sections}
     <section class="section">
@@ -1464,6 +1498,8 @@ XMAS_SHEETS = [
      ["あけましておめでとう", "よいおとしを", "おしょうがつ", "ゆき", "ふゆ"]),
 ]
 XMAS_FAQ = [
+    ("What is Christmas in Japanese?",
+     "クリスマス (kurisumasu). It is a loanword from English, so it is written in katakana. Christmas Eve is クリスマスイブ (kurisumasu ibu)."),
     ("How do you say Merry Christmas in Japanese?",
      "メリークリスマス (merī kurisumasu). It comes from English, so it is written in katakana, and the ー after メ makes the e sound long."),
     ("Can I write Merry Christmas in hiragana?",
@@ -1625,6 +1661,10 @@ def christmas_page():
           <p class="xm-kicker">❄ Seasonal guide · free printables</p>
           <p class="xm-merry jp" lang="ja">メリークリスマス</p>
           <h1>Christmas in Japanese</h1>
+          <div class="xm-answer">
+            <h2>What is Christmas in Japanese?</h2>
+            <p>Christmas in Japanese is <span class="jp" lang="ja">クリスマス</span> (<strong>kurisumasu</strong>). It is written in katakana because the word comes from English, and Merry Christmas is <span class="jp" lang="ja">メリークリスマス</span> (merī kurisumasu).</p>
+          </div>
           <p class="xm-lede">Say <strong>merī kurisumasu</strong>, learn the 26 words you will see in Japan from Christmas Eve to New Year, find out why everyone eats fried chicken, and print two free kana tracing sheets.</p>
           <p class="actions no-print"><a class="xm-btn gold" href="#sheets">Free tracing sheets</a> <a class="xm-btn ghost" href="#gift">🎁 Last-minute gift</a></p>
         </div>
@@ -1820,7 +1860,7 @@ def update_hand_written():
 
 def sitemap():
     urls = [("/", "weekly", "1.0"), ("/katakana-chart", "weekly", "0.9"), ("/quiz", "weekly", "0.9"),
-            ("/katakana-quiz", "weekly", "0.9"), ("/kanji-translator", "weekly", "0.9"),
+            ("/katakana-quiz", "weekly", "0.9"), ("/kanji-translator", "weekly", "0.9"), ("/kanji-to-hiragana", "monthly", "0.8"),
             ("/hiragana", "monthly", "0.8"), ("/katakana", "monthly", "0.8"),
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
@@ -2138,6 +2178,126 @@ def goals_page():
                og_alt="Japanese study goal bingo card for 2027") + body)
 
 
+# --------------------------------------------------------------------------
+# Kanji to hiragana converter ( /kanji-to-hiragana )
+# --------------------------------------------------------------------------
+K2H_PAGE = "/kanji-to-hiragana"
+K2H_EXAMPLES = ["日本語を勉強しています", "今日は雨です", "東京へ行きます", "毎朝コーヒーを飲みます", "一人で映画を見ました"]
+K2H_FAQ = [
+    ("How do I convert kanji to hiragana?",
+     "Paste the Japanese text into the box and press Convert. The converter splits the text into words, looks each one up "
+     "in a dictionary of about 18,000 kanji words, and writes its reading in hiragana above the kanji, as furigana."),
+    ("Is the reading always right?",
+     "Usually, but not always. Many kanji have several readings, and the right one depends on the word and sometimes on the "
+     "sentence. The converter picks the most common reading and lists the others under Also read, so check the word list "
+     "when a reading looks wrong. Names of people and places are the most common mistakes."),
+    ("Why is は shown as wa in the romaji?",
+     "When は is the topic particle, as in 今日は (kyō wa), it is pronounced wa. The hiragana stays は, but the romaji line "
+     "writes wa. In the same way, the particle へ is read e and を is read o."),
+    ("What is furigana?",
+     "Furigana are small kana printed above or next to kanji to show how they are read. Japanese books for children and "
+     "learners use them, and so does this converter."),
+    ("How do I go the other way, from hiragana to kanji?",
+     "Use the <a href=\"/kanji-translator\">hiragana to kanji translator</a>: type a word in hiragana, romaji, or English "
+     "and pick the kanji whose meaning fits. You can also draw a kanji there if you cannot type it."),
+    ("Does it work offline or send my text anywhere?",
+     "The dictionary downloads once when the page opens, and the conversion runs in your browser. The text you type is not "
+     "sent to a server."),
+]
+
+
+def kanji_to_hiragana_page():
+    path = K2H_PAGE
+    title = "Kanji to Hiragana Converter: Readings with Furigana and Romaji"
+    desc = ("Free kanji to hiragana converter: paste Japanese text and see every kanji word in hiragana, with furigana, "
+            "romaji, meanings, and other readings.")
+    jsonld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kanji to Hiragana Converter",
+               "url": SITE + path, "applicationCategory": "EducationalApplication", "operatingSystem": "Web",
+               "isAccessibleForFree": True, "inLanguage": "en",
+               "description": "Converts Japanese text with kanji into hiragana readings, with furigana, romaji and meanings."},
+              faq_ld(K2H_FAQ), breadcrumb([("Hiragana Chart", "/"), ("Kanji to hiragana", path)])]
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in K2H_FAQ)
+    examples = " ".join('<button class="k2h-ex jp" type="button" data-k2h="%s" lang="ja">%s</button>' % (x, x)
+                        for x in K2H_EXAMPLES)
+    body = """
+<body>
+  {header}
+  <main class="wrap k2h-page">
+    <p class="crumb"><a href="/">Hiragana chart</a> / Kanji to hiragana</p>
+    <p class="kicker">Kanji → hiragana · furigana · romaji</p>
+    <h1>Kanji to Hiragana Converter</h1>
+    <p class="lede">Paste Japanese text with kanji and read it in hiragana. Each kanji word gets its reading above it as furigana, and the word list below gives the romaji, the English meaning, and any other readings.</p>
+
+    <section class="k2h-tool" aria-label="Converter">
+      <form id="k2h-form" data-clarity-mask="True">
+        <label for="k2h-in" class="k2h-label">Japanese text</label>
+        <textarea id="k2h-in" rows="3" maxlength="600" lang="ja" placeholder="日本語を勉強しています"></textarea>
+        <p class="k2h-actions"><button class="go" type="submit">Convert to hiragana</button></p>
+      </form>
+      <p class="k2h-examples no-print">Try: {examples}</p>
+      <noscript><p>The converter needs JavaScript.</p></noscript>
+      <div id="k2h-out" class="k2h-out" hidden aria-live="polite">
+        <p id="k2h-status" class="k2h-status"></p>
+        <h2>With furigana</h2>
+        <p id="k2h-furi" class="k2h-furi jp" lang="ja"></p>
+        <h2>In hiragana</h2>
+        <p class="k2h-line"><span id="k2h-hira" class="jp" lang="ja"></span> <button id="k2h-copy" class="k2h-copy no-print" type="button">Copy hiragana</button></p>
+        <h2>In romaji</h2>
+        <p id="k2h-roma" class="k2h-line"></p>
+        <h2>Word by word</h2>
+        <div class="k2h-table"><table class="facts"><thead><tr><th scope="col">Kanji</th><th scope="col">Hiragana</th><th scope="col">Romaji</th><th scope="col">Meaning</th></tr></thead><tbody id="k2h-rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How the converter reads kanji</h2>
+      <p>Japanese does not put spaces between words, so the converter first finds the words. It looks for the longest kanji word in its dictionary at each point in the text: in <span class="jp" lang="ja">日本語を勉強しています</span> it finds <span class="jp" lang="ja">日本語</span> (nihongo, Japanese) and <span class="jp" lang="ja">勉強</span> (benkyō, study). Hiragana and katakana are already readable, so they pass through unchanged.</p>
+      <p>Verbs and adjectives change their endings. When the converter finds <span class="jp" lang="ja">行きます</span>, it reads <span class="jp" lang="ja">行</span> through the dictionary form <span class="jp" lang="ja">行く</span> (iku, to go), and the word list shows which form it used.</p>
+    </section>
+
+    <section class="section">
+      <h2>Why one kanji has more than one reading</h2>
+      <p>Most kanji have a Japanese reading (kun'yomi) and one or more readings borrowed from Chinese (on'yomi). The word decides which one you use:</p>
+      <ul class="next-steps">
+        <li><span class="jp" lang="ja">日</span> is <span class="jp" lang="ja">ひ</span> (hi) in <span class="jp" lang="ja">日</span> (day, sun), <span class="jp" lang="ja">に</span> (ni) in <span class="jp" lang="ja">日本</span> (Japan), and <span class="jp" lang="ja">にち</span> (nichi) in <span class="jp" lang="ja">日曜日</span> (Sunday).</li>
+        <li><span class="jp" lang="ja">今日</span> (today) is read <span class="jp" lang="ja">きょう</span> (kyō) as a whole word, not kon + nichi.</li>
+        <li><span class="jp" lang="ja">人</span> is <span class="jp" lang="ja">ひと</span> (hito) alone, <span class="jp" lang="ja">じん</span> (jin) in <span class="jp" lang="ja">日本人</span>, and <span class="jp" lang="ja">にん</span> (nin) in <span class="jp" lang="ja">三人</span>.</li>
+      </ul>
+      <p>That is why the converter reads whole words rather than single kanji. When a word has more than one reading, the others are listed in the word list.</p>
+    </section>
+
+    <section class="section">
+      <h2>What it cannot do</h2>
+      <ul class="next-steps">
+        <li><strong>Names.</strong> Family names, given names, and many place names have readings no dictionary can guess. Ask the person, or look for furigana on an official page.</li>
+        <li><strong>Every reading in context.</strong> A few words are written the same but read differently, such as <span class="jp" lang="ja">上手</span> (jōzu, skilled, or uwate, upper side). The converter shows the common reading first.</li>
+        <li><strong>Rare kanji.</strong> A kanji outside the dictionary is marked in red. Draw it in the <a href="/kanji-translator">kanji translator</a> to find it.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Hiragana to kanji, and learning to read it yourself</h2>
+      <p>This page goes from kanji to hiragana. For the other direction, from hiragana or English to kanji, use the <a href="/kanji-translator">hiragana to kanji translator</a>. It can also look up a kanji you draw by hand.</p>
+      <p>To read the hiragana output without help, learn the 46 basic characters on the <a href="/">hiragana chart</a> and test yourself with the <a href="/quiz">hiragana quiz</a>. When you are ready for kanji, the <a href="{n5}">N5 kanji workbook</a> covers the first 80 for the JLPT N5.</p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Kanji to hiragana questions</h2>
+{faq}
+    </section>
+  </main>
+  {footer}
+  <script src="/vendor/wanakana.min.js"></script>
+  <script src="/nav.js"></script>
+  <script src="/kanji-to-hiragana/k2h.js"></script>
+</body>
+</html>
+""".format(header=HEADER, footer=FOOTER, faq=faq, examples=examples, n5=N5_PAGE)
+    write("kanji-to-hiragana/index.html",
+          head(title, desc, path, jsonld, og_title="Kanji to Hiragana Converter",
+               og_alt="Kanji to hiragana converter with furigana") + body)
+
+
 def main():
     for script in ("hiragana", "katakana"):
         chart_page(script)
@@ -2150,6 +2310,7 @@ def main():
     n5_workbook_page()
     christmas_page()
     goals_page()
+    kanji_to_hiragana_page()
     # update_hand_written() first: katakana_quiz() copies quiz/index.html, nav included
     update_hand_written()
     katakana_quiz()
