@@ -333,3 +333,24 @@ table.kb-rules td:first-child { white-space: nowrap; }
   .bingo-grid li { font-size: .56rem; padding: 2px; border-width: 1.5px; }
   .bingo-grid li.free { font-size: .7rem; }
 }
+
+/* Kanji to hiragana converter */
+.k2h-tool { margin: 18px 0 8px; padding: 18px; border: 1px solid var(--line, #e5dccb); border-radius: 14px; background: #fff; }
+.k2h-label { display: block; font-weight: 600; margin-bottom: 6px; }
+#k2h-in { width: 100%; box-sizing: border-box; font: 1.2rem/1.5 "Noto Sans JP", sans-serif; padding: 10px 12px; border: 1px solid #cfc4ae; border-radius: 10px; resize: vertical; }
+.k2h-actions { margin: 10px 0 0; }
+.k2h-tool .go { font: inherit; font-weight: 600; color: #fff; background: #b23a48; border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+.k2h-examples { margin: 12px 0 0; line-height: 2.2; }
+.k2h-ex { font-size: .95rem; padding: 3px 10px; margin: 0 2px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; }
+.k2h-out { margin-top: 14px; border-top: 1px solid #e5dccb; padding-top: 6px; }
+.k2h-out h2 { font-size: 1rem; margin: 14px 0 4px; }
+.k2h-status:empty { display: none; }
+.k2h-furi { font-size: 1.6rem; line-height: 2.4; margin: 0; overflow-wrap: anywhere; }
+.k2h-furi rt { font-size: .5em; color: #b23a48; }
+.k2h-unknown { color: #b23a48; text-decoration: underline wavy; }
+.k2h-line { font-size: 1.1rem; margin: 0; overflow-wrap: anywhere; }
+.k2h-copy { font: inherit; font-size: .85rem; margin-left: 6px; padding: 2px 10px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; }
+.k2h-table { overflow-x: auto; }
+.k2h-table table { width: 100%; }
+.k2h-form, .k2h-alt { color: var(--muted, #6b6457); font-size: .9em; }
+.counterpart { margin: 4px 0 10px; }

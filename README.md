@@ -19,6 +19,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Games | https://hiragana-chart.com/games | List of games. Each new game gets its own folder under `/games/<name>/` |
 | Japanese keyboard | https://hiragana-chart.com/japanese-keyboard | Romaji to kana as you type, on-screen kana keys, paste-and-convert (generated) |
 | Kanji translator | https://hiragana-chart.com/kanji-translator | Draw a kanji, or type English, romaji, or kana, to get kanji, reading, and meaning |
+| Kanji to hiragana | https://hiragana-chart.com/kanji-to-hiragana | Paste Japanese text: each kanji word gets its hiragana reading as furigana, plus romaji, meaning and other readings. Longest-match word split over the translator's dict.json, run in the browser (`kanji-to-hiragana/k2h.js`, page generated) |
 | Hiragana Quiz guide | https://hiragana-chart.com/hiragana-quiz-guide | How the quiz works: levels, modes, wrong-answer review |
 | Confusable kana | https://hiragana-chart.com/confusable-kana | Pairs that look alike, plus the two confusable tables |
 | Dakuten and Yoon | https://hiragana-chart.com/dakuten-yoon-guide | Rules for dakuten, handakuten, and yoon |

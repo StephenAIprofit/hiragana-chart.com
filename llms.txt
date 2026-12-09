@@ -55,6 +55,7 @@ n: ン(2)
 - Games: https://hiragana-chart.com/games
 - Japanese keyboard (romaji to kana as you type): https://hiragana-chart.com/japanese-keyboard
 - Kanji translator (draw or type English, romaji, or kana): https://hiragana-chart.com/kanji-translator
+- Kanji to hiragana converter (paste Japanese text, get the hiragana reading of every kanji word with furigana, romaji and meanings): https://hiragana-chart.com/kanji-to-hiragana
 - Kana workbook (printable PDF): https://hiragana-chart.com/kana-workbook
 - N5 kanji workbook (printable PDF): https://hiragana-chart.com/n5-kanji-workbook
 - Hiragana Quiz guide: https://hiragana-chart.com/hiragana-quiz-guide
