@@ -23,6 +23,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Confusable kana | https://hiragana-chart.com/confusable-kana | Pairs that look alike, plus the two confusable tables |
 | Dakuten and Yoon | https://hiragana-chart.com/dakuten-yoon-guide | Rules for dakuten, handakuten, and yoon |
 | Christmas in Japanese | https://hiragana-chart.com/christmas-in-japanese | Merry Christmas letter by letter, 26 Christmas and New Year words, how Japan celebrates, two printable A4 tracing sheets (one prints at a time), and a gift pitch for the workbook (generated) |
+| 2027 study goals | https://hiragana-chart.com/japanese-study-goals-2027 | Two 5×5 study goal bingo cards (kana beginners, JLPT N5) with links that open each card filled in on bingocardgo.com (the owner's other site; the card is encoded in the URL hash, see `bingo_url()`), plus links to the site's tools. Also linked from the New Year section of /christmas-in-japanese, the N5 workbook page and Kana Vacuum (generated) |
 | About | https://hiragana-chart.com/about | Why the site exists, contact form |
 | Privacy | https://hiragana-chart.com/privacy | No login, quiz data stays in the browser, ads and cookies (AdSense) |
 

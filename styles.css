@@ -305,3 +305,31 @@ table.kb-rules td:first-child { white-space: nowrap; }
   box-shadow: inset 0 0 0 3px #f3c969, inset 0 0 0 9px #a50d26, inset 0 0 0 10px #f3c969, 0 10px 28px rgba(0,0,0,.18); }
 .gift-card.ny::after { content: "🎍"; }
 .gift-card.ny .gift-what { background: rgba(90,6,18,.6); }
+/* 2027 study goals page: bingo card previews (colours match bingocardgo.com colours 0 and 1) */
+.goals-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 32px; align-items: start; border-top: 1px solid var(--line); }
+.goals-text h3 { font-size: 1rem; margin: 22px 0 4px; }
+.goals-note { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+.goals-links { padding-left: 20px; margin: 0; columns: 2; column-gap: 24px; font-size: .95rem; }
+.goals-links li { margin: 4px 0; break-inside: avoid; }
+.bingo-btn { display: inline-block; background: var(--red); color: #fff; border-radius: 999px; padding: 11px 20px; font-weight: 600; text-decoration: none; }
+.bingo-btn:hover { background: #8f1c13; }
+.bingo { --c1: #1f3a5f; --c2: #e8eef6; background: #fff; border-radius: 14px; padding: 18px 16px 16px; box-shadow: 0 8px 24px rgba(28,25,21,.12); }
+.bingo-1 { --c1: #b23a48; --c2: #fbe9eb; }
+.bingo-title { margin: 0 0 10px; text-align: center; color: var(--c1); font-family: "Fraunces", serif; font-size: 1.5rem; line-height: 1.2; }
+.bingo-letters, .bingo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.bingo-letters { margin: 0 0 6px; }
+.bingo-letters span { background: var(--c1); color: #fff; text-align: center; font-weight: 600; border-radius: 6px; padding: 2px 0; }
+.bingo-grid { list-style: none; margin: 0; padding: 0; }
+.bingo-grid li { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; background: var(--c2);
+  border: 2px solid var(--c1); border-radius: 6px; font-size: .74rem; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; overflow: hidden; }
+.bingo-grid li.free { background: var(--c1); color: #fff; font-size: .95rem; }
+@media (max-width: 860px) {
+  .goals-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .goals-links { columns: 1; }
+  .bingo { padding: 12px 8px 10px; }
+  .bingo-letters, .bingo-grid { gap: 3px; }
+  .bingo-grid li { font-size: .56rem; padding: 2px; border-width: 1.5px; }
+  .bingo-grid li.free { font-size: .7rem; }
+}
