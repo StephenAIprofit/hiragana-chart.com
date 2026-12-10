@@ -1125,7 +1125,7 @@ def workbook_page():
                "offers": {"@type": "Offer", "price": "9.90", "priceCurrency": "USD",
                           "availability": "https://schema.org/InStock", "url": WORKBOOK_URL,
                           # Digital download: nothing is shipped, and refunds are not offered.
-                          "shippingDetails": {"@type": "OfferShippingDetails", "doesNotShip": True},
+                          "shippingDetails": SHIP_NONE,
                           "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
                                                       "applicableCountry": WB_COUNTRIES,
                                                       "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}
@@ -1268,6 +1268,10 @@ def workbook_page():
 # claims. Change N5_PRICE here if the Gumroad price changes.
 # --------------------------------------------------------------------------
 N5_URL = "https://stephenzy2.gumroad.com/l/n5kanji"
+# Digital download: nothing ships. Google still asks for shippingDestination next to doesNotShip.
+SHIP_NONE = {"@type": "OfferShippingDetails", "doesNotShip": True,
+             "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": c}
+                                     for c in ("US", "GB", "CA", "AU", "DE", "FR", "JP", "IN", "PH", "SG")]}
 N5_PAGE = "/n5-kanji-workbook"
 N5_PRICE = "9.90"
 N5_BUY = N5_URL + "?utm_source=hiragana-chart&utm_medium=website&utm_campaign=n5-kanji-workbook"
@@ -1320,7 +1324,7 @@ def n5_workbook_page():
                "brand": {"@type": "Brand", "name": "Hiragana Chart"},
                "offers": {"@type": "Offer", "price": N5_PRICE, "priceCurrency": "USD",
                           "availability": "https://schema.org/InStock", "url": N5_URL,
-                          "shippingDetails": {"@type": "OfferShippingDetails", "doesNotShip": True},
+                          "shippingDetails": SHIP_NONE,
                           "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
                                                       "applicableCountry": WB_COUNTRIES,
                                                       "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}
