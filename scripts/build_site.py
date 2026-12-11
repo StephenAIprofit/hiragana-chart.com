@@ -224,7 +224,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
         <button class="nav-btn" type="button">Tools ▾</button>
         <div class="dropdown-menu">
           <a href="/japanese-keyboard">Japanese keyboard</a>
-          <a href="/kanji-translator">Kanji translator</a>
+          <a href="/kanji-translator">Hiragana to kanji</a>
           <a href="/kanji-to-hiragana">Kanji to hiragana</a>
           <a href="/kana-workbook">Kana workbook (PDF)</a>
           <a href="/n5-kanji-workbook">N5 kanji workbook (PDF)</a>
@@ -250,7 +250,7 @@ HEADER = """<header class="wrap nav">
 
 FOOTER = """<footer>
     <div class="wrap">
-      <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Kanji Translator</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
+      <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Hiragana to Kanji</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
@@ -508,7 +508,7 @@ def chart_page(script):
         <li><strong>Combinations like {kya} and {sho}.</strong> The <a href="/yoon-chart">yoon chart</a> shows all 36 hiragana and katakana combinations side by side, with romaji.</li>
         <li><strong>Test yourself.</strong> Take the <a href="{quiz}">{name} quiz</a> to check you can read all 46 without the chart, then add dakuten and yoon.</li>
         <li><strong>Need to type Japanese?</strong> The <a href="/japanese-keyboard">online Japanese keyboard</a> turns romaji into {name_l} as you type, with nothing to install.</li>
-        <li><strong>Found a kanji you cannot read?</strong> <a href="/kanji-translator">Draw a kanji you cannot type</a>, or translate English to kanji, and see its reading and meaning.</li>
+        <li><strong>Kanji next?</strong> Use the <a href="/kanji-translator">hiragana to kanji converter</a> to turn a word or sentence you can spell in kana into kanji, or draw a kanji you cannot type to see its reading and meaning.</li>
         <li><strong>Mixing up look-alikes?</strong> <a href="/confusable-kana">Confusable kana</a> compares pairs such as {pair}.</li>
       </ul>
     </section>
@@ -1403,7 +1403,7 @@ def n5_workbook_page():
       <h2>How to use it with this site</h2>
       <ul class="next-steps">
         <li><strong>Read the kana first.</strong> Every reading is in hiragana or katakana. Check them on the <a href="/">hiragana chart</a> and <a href="/katakana-chart">katakana chart</a>, or practise with the <a href="/kana-workbook">Kana Workbook</a>.</li>
-        <li><strong>Look up words.</strong> Type English, romaji, or kana into the <a href="/kanji-translator">kanji translator</a> to find more words that use the kanji you are learning.</li>
+        <li><strong>Look up words.</strong> Type English, romaji, or kana into the <a href="/kanji-translator">hiragana to kanji translator</a> to find more words that use the kanji you are learning.</li>
         <li><strong>Type what you write.</strong> Use the <a href="/japanese-keyboard">Japanese keyboard</a> to type the readings and check your spelling.</li>
         <li><strong>Set a goal for the year.</strong> Put "finish the workbook" and "pass JLPT N5" on a card you can see every day: <a href="{bingo_n5}" target="_blank" rel="noopener">make your study goal bingo card</a>. More ideas on <a href="/japanese-study-goals-2027">2027 Japanese study goals</a>.</li>
       </ul>

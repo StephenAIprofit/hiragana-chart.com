@@ -90,7 +90,8 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 
 ## Kanji translator
 
-- Type (default) or Draw. Results show kanji, reading, romaji, and English meaning (JMdict-based `dict.json`, about 1.7 MB).
+- Type (default) or Draw. Results show kanji, reading, romaji, and English meaning (JMdict-based `dict.json`, about 1.9 MB). Each entry has a word frequency score `f` (wordfreq, CC BY-SA 4.0, added by `scripts/add_word_freq.py`; rerun it if dict.json changes), used to rank results.
+- Sentence mode: a hiragana sentence (2+ words) is converted word by word in `translator.js` (`sentenceSegments`): longest/commonest reading match, verb stems (食べ, 飲み), endings such as ます/ています kept in kana; tap a word to pick another kanji.
 - Searches made before the dictionary has loaded show a "Loading the dictionary…" message and run automatically when it arrives; a failed load shows a reload message.
 - "How to translate Japanese characters" section under the tool.
 - The page is hand-written; only its nav and ad block are rewritten by the build.

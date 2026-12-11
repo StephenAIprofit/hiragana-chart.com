@@ -33,7 +33,8 @@
   {"@type":"Question","name":"How do I look up a Kanji by drawing it?","acceptedAnswer":{"@type":"Answer","text":"Write one Kanji at a time in the draw box. Draw in stroke order if you can."}},
   {"@type":"Question","name":"How do I look up a Kanji by typing?","acceptedAnswer":{"@type":"Answer","text":"Type English, Romaji, or kana. English matches meaning. Romaji uses Hepburn. Kana matches the reading."}},
   {"@type":"Question","name":"What does a result show?","acceptedAnswer":{"@type":"Answer","text":"The Kanji, its reading in kana and romaji, and its English meaning."}},
-  {"@type":"Question","name":"Can I convert hiragana or katakana to kanji?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the word in hiragana or katakana, one word at a time, and pick the kanji whose English meaning fits."}},
+  {"@type":"Question","name":"Can I convert hiragana or katakana to kanji?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type a word in hiragana or katakana and pick the kanji whose English meaning fits, or type a whole hiragana sentence to convert it word by word."}},
+  {"@type":"Question","name":"Can it convert a whole sentence from hiragana to kanji?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the sentence in hiragana. Each word is converted to its most common kanji, particles and endings stay in hiragana, and you can tap a word to choose another kanji with the same reading."}},
   {"@type":"Question","name":"How do I find the reading of a kanji?","acceptedAnswer":{"@type":"Answer","text":"Paste the kanji into the Type box, or draw it one character at a time. The result shows the reading in kana and romaji."}},
   {"@type":"Question","name":"Why do I get more than one result?","acceptedAnswer":{"@type":"Answer","text":"One reading or English word can match many Kanji. Exact English matches appear first."}},
   {"@type":"Question","name":"What should I do if I get no result?","acceptedAnswer":{"@type":"Answer","text":"Check the input. Try a single word, or switch between English and kana."}},
@@ -94,7 +95,7 @@
         <button class="nav-btn" type="button">Tools ▾</button>
         <div class="dropdown-menu">
           <a href="/japanese-keyboard">Japanese keyboard</a>
-          <a href="/kanji-translator">Kanji translator</a>
+          <a href="/kanji-translator">Hiragana to kanji</a>
           <a href="/kanji-to-hiragana">Kanji to hiragana</a>
           <a href="/kana-workbook">Kana workbook (PDF)</a>
           <a href="/n5-kanji-workbook">N5 kanji workbook (PDF)</a>
@@ -119,7 +120,7 @@
     <p class="kicker">English · romaji · kana</p>
     <p class="crumb"><a href="/">Hiragana chart</a> / Kanji translator</p>
     <h1>Hiragana to Kanji Translator</h1>
-    <p class="lede">Hiragana to kanji, English to kanji, or kanji to romaji: type a word or draw a Kanji to look it up. Results show the Kanji, its reading in kana and romaji, and the English meaning.</p>
+    <p class="lede">Type a word or a whole sentence in hiragana and get it in kanji, with the reading, romaji, and English meaning of each word. It also works from English or romaji, and you can draw a kanji you cannot type.</p>
     <div class="tabs" role="tablist" aria-label="Input method">
       <button class="tab" type="button" data-mode="type" aria-selected="true">Type</button>
       <button class="tab" type="button" data-mode="draw" aria-selected="false">Draw</button>
@@ -135,9 +136,16 @@
     </section>
     <section id="type-panel">
       <form class="row" id="form" data-clarity-mask="True">
-        <input id="q" type="search" placeholder="love, ai, or あい" autocomplete="off">
+        <input id="q" type="search" placeholder="あい, にほんご, or a sentence in hiragana" autocomplete="off">
         <button class="go" type="submit">Translate</button>
       </form>
+      <p class="try no-print">Try: <button type="button" data-try="あい" lang="ja">あい</button> <button type="button" data-try="にほんご" lang="ja">にほんご</button> <button type="button" data-try="たべる" lang="ja">たべる</button> <button type="button" data-try="わたしはにほんごをべんきょうしています" lang="ja">わたしはにほんごをべんきょうしています</button> <button type="button" data-try="love">love</button></p>
+    </section>
+    <section class="sentence" id="sentence" hidden aria-live="polite">
+      <h2>In kanji</h2>
+      <p class="sentence-line"><span id="sentence-out" class="jp" lang="ja"></span> <button id="sentence-copy" class="cmd" type="button">Copy</button></p>
+      <p class="sentence-help">Tap a word to choose another kanji with the same reading. The words found in your sentence are listed below.</p>
+      <div id="sentence-alt" class="sentence-alt"></div>
     </section>
     <div class="results" id="results"></div>
     <section class="stage" id="stage" hidden>
@@ -151,7 +159,9 @@
       <h2>How to translate Japanese characters</h2>
       <p>Written Japanese mixes three scripts. Hiragana (あ い う) is rounded and writes grammar and native words. Katakana (ア イ ウ) is angular and writes loanwords and names. Kanji (日 本 語) are the complex characters that carry meaning. If the text you want to understand is all kana, you do not need this translator: read it on the <a href="/">hiragana chart</a> or the <a href="/katakana-chart">katakana chart</a>. If it contains kanji, use one of the two methods below.</p>
       <h3>Convert hiragana to kanji (kana to kanji)</h3>
-      <p>To turn hiragana into kanji, choose <strong>Type</strong> and enter the word in hiragana. Type たべる and you get 食べる (to eat). Type にほんご and you get 日本語 (Japanese). Many readings belong to more than one word: type はし and you get 橋 (bridge), 箸 (chopsticks), and 端 (end, edge). Check the English meaning on each result to pick the right one. Type one word at a time, not a whole sentence.</p>
+      <p>To turn hiragana into kanji, choose <strong>Type</strong> and enter the word in hiragana. Type たべる and you get 食べる (to eat). Type にほんご and you get 日本語 (Japanese). Many readings belong to more than one word: type はし and you get 橋 (bridge), 箸 (chopsticks), and 端 (end, edge). Check the English meaning on each result to pick the right one. Common words come first.</p>
+      <h3>Convert a whole sentence from hiragana to kanji</h3>
+      <p>Type or paste a sentence in hiragana, such as わたしはにほんごをべんきょうしています, and the converter writes it with kanji: 私は日本語を勉強しています. It finds each word by its reading, picks the most common kanji, and leaves particles and verb endings in hiragana, the way Japanese is normally written. Words with the same reading are where it can go wrong: はし can be 橋 (bridge), 箸 (chopsticks), or 端 (edge). Tap any converted word to switch it to another kanji or keep it in hiragana, then copy the result. Like a Japanese input method, it guesses; check the meaning of each word before you use the text.</p>
       <h3>Draw a kanji to translate it</h3>
       <p>Seeing a kanji on a sign, a menu, or a screenshot does not help if you cannot type it. Choose <strong>Draw</strong>, copy one character into the box, and press Recognize. Draw one kanji at a time, not a whole word. Following the usual stroke order (top to bottom, left to right) makes recognition more reliable. Pick the match that looks right, then check its reading and meaning.</p>
       <h3>Translate English to kanji</h3>
@@ -169,16 +179,17 @@
       <details><summary>How do I look up a Kanji by drawing it?</summary><p>Write one Kanji at a time in the draw box. Draw in the usual stroke order if you can; it helps recognition. If the result is wrong, try clearer, separated strokes, or switch to typing instead. The draw box is for one character, not for a whole word or sentence.</p></details>
       <details><summary>How do I look up a Kanji by typing?</summary><p>You can type English, Romaji, or kana. English matches the meaning. Romaji is converted to Hiragana first, so use Hepburn spelling: shi, not si, and chi, not ti. Kana matches the reading. If you type a reading, you will get Kanji that share that reading, not just one result.</p></details>
       <details><summary>What does a result show?</summary><p>Each result card shows the Kanji in large type, its reading in kana, the same reading in romaji, and its English meaning, up to two lines. The card also shows stroke order where available. Use the reading to check pronunciation, and the meaning to check whether it is the Kanji you meant.</p></details>
-      <details><summary>Can I convert hiragana or katakana to kanji?</summary><p>Yes. Choose Type and enter the word in hiragana or katakana. Type はし and you get 橋 (bridge), 箸 (chopsticks), and 端 (end, edge). Katakana works the same way: it is matched against the same readings. Enter one word at a time, not a whole sentence.</p></details>
+      <details><summary>Can I convert hiragana or katakana to kanji?</summary><p>Yes. Choose Type and enter the word in hiragana or katakana. Type はし and you get 橋 (bridge), 箸 (chopsticks), and 端 (end, edge). Katakana works the same way: it is matched against the same readings. You can also enter a whole sentence in hiragana: it is converted word by word, and you can tap a word to change its kanji.</p></details>
+      <details><summary>Can it convert a whole sentence from hiragana to kanji?</summary><p>Yes. Type or paste the sentence in hiragana, for example わたしはにほんごをべんきょうしています. The converter writes each word with its most common kanji (私は日本語を勉強しています) and keeps particles such as は and を, and verb endings such as ています, in hiragana. Tap a word to switch to another kanji with the same reading, or to keep it in hiragana, then press Copy.</p></details>
       <details><summary>How do I find the reading of a kanji?</summary><p>Paste the kanji into the Type box. Paste 日本語 and the result shows にほんご and nihongo. If you cannot copy the kanji, draw it one character at a time in the Draw box, pick the match, and check its reading.</p></details>
       <details><summary>Why do I get more than one result?</summary><p>Because one reading can belong to many Kanji, and one English word can match many meanings. Exact English matches appear first. If the first result is not the one you want, check the reading and meaning on each card before you pick one, rather than picking the first large character.</p></details>
-      <details><summary>What should I do if I get no result?</summary><p>First check the input: in draw mode, make sure it is one character; in type mode, check Hepburn spelling and try the kana reading instead of English, or English instead of Romaji. If you typed a whole phrase, try a single word first. If you still get no result, the word may not be in the lookup data; try a simpler synonym.</p></details>
+      <details><summary>What should I do if I get no result?</summary><p>First check the input: in draw mode, make sure it is one character; in type mode, check Hepburn spelling and try the kana reading instead of English, or English instead of Romaji. If a sentence is not converted the way you expect, try one word at a time. If you still get no result, the word may not be in the lookup data; try a simpler synonym.</p></details>
       <details><summary>How does the Translator connect to the Chart and Quiz?</summary><p>The Translator is for looking up Kanji, not for learning the 46 kana. If you cannot read the kana in a result, go back to the chart to review that row, then use the Quiz to practice reading it. If you already know the kana, use the Translator to move from a word you know to the Kanji you need.</p></details>
     </section>
     </main>
   <footer class="wrap">
     <p><a href="/">Hiragana chart</a> · <a href="/quiz">Hiragana quiz</a> · <a href="/katakana-quiz">Katakana quiz</a></p>
-    <p>Dictionary: <a href="https://www.edrdg.org/jmdict/j_jmdict.html">JMdict</a> by EDRDG, CC BY-SA 4.0. Kanji stroke data: <a href="https://github.com/parsimonhi/animCJK">AnimCJK</a> (LGPL-3.0). Handwriting recognition: <a href="https://github.com/gugray/HanziLookupJS">HanziLookup</a>.</p>
+    <p>Dictionary: <a href="https://www.edrdg.org/jmdict/j_jmdict.html">JMdict</a> by EDRDG, CC BY-SA 4.0. Kanji stroke data: <a href="https://github.com/parsimonhi/animCJK">AnimCJK</a> (LGPL-3.0). Handwriting recognition: <a href="https://github.com/gugray/HanziLookupJS">HanziLookup</a>. Word frequencies: <a href="https://github.com/rspeer/wordfreq">wordfreq</a> by Robyn Speer, CC BY-SA 4.0.</p>
         <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
     </div>

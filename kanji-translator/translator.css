@@ -94,3 +94,19 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 22px 0
 @media (max-width: 700px) { .workbook-promo { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 420px) { .workbook-btn { white-space: normal; text-align: left; } }
 @media print { .no-print { display: none !important; } }
+
+/* examples, sentence mode, copy */
+.try { margin: 10px 0 0; line-height: 2.3; }
+.try button { font: inherit; font-size: .95rem; padding: 2px 10px; margin: 0 2px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
+.sentence { margin: 16px 0; padding: 14px 16px; border: 1px solid #e2d8c8; border-radius: 12px; background: #fff; }
+.sentence h2 { font-size: 1rem; margin: 0 0 6px; }
+.sentence-line { font-size: 1.6rem; line-height: 1.8; margin: 0; overflow-wrap: anywhere; }
+.sentence-line .cmd { font-size: .85rem; vertical-align: middle; }
+.sw { font: inherit; color: inherit; background: #fbe9eb; border: 0; border-bottom: 2px solid #b23a48; border-radius: 4px; padding: 0 2px; margin: 0 1px; cursor: pointer; }
+.sentence-help { color: #5c5348; font-size: .9rem; margin: 6px 0 0; }
+.sentence-alt { margin-top: 8px; }
+.sentence-alt .alt-title { margin: 4px 0; }
+.sentence-alt .alt { font: inherit; font-size: .9rem; margin: 3px; padding: 4px 10px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; }
+.sentence-alt .alt.on { border-color: #b23a48; background: #fbe9eb; }
+.card { position: relative; }
+.copy-kj { position: absolute; top: 8px; right: 8px; font: inherit; font-size: .75rem; padding: 2px 8px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; }
