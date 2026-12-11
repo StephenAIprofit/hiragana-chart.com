@@ -56,7 +56,6 @@ const WORDS_YOON = [
 function wordPool() {
   if (state.level === "dakuten") return WORDS_BASIC.concat(WORDS_DAKUTEN);
   if (state.level === "yoon") return WORDS_BASIC.concat(WORDS_DAKUTEN, WORDS_YOON);
-  if (state.level === "all") return WORDS_BASIC.concat(WORDS_DAKUTEN, WORDS_YOON);
   return WORDS_BASIC;
 }
 const state = {
@@ -81,7 +80,6 @@ function pool() {
   const yoon = state.script === "katakana" ? YOON_K : YOON_H;
   if (state.level === "dakuten") return base.concat(dakuten);
   if (state.level === "yoon") return base.concat(dakuten, yoon);
-  if (state.level === "all") return base.concat(dakuten, yoon);
   return base;
 }
 function shuffle(list) {
@@ -320,5 +318,5 @@ const hash = (location.hash || "").replace("#", "");
 if (document.body.dataset.script === "katakana" || params.get("script") === "katakana" || hash === "katakana") setScript("katakana");
 else start(false);
 if (hash === "dakuten") setLevel("dakuten");
-else if (hash === "yoon") setLevel("yoon");
+else if (hash === "yoon" || hash === "all") setLevel("yoon");  // #all: old L4 links
 else if (hash === "basic") setLevel("basic");
