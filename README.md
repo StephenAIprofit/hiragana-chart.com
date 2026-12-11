@@ -13,7 +13,7 @@ A static Japanese learning site: hiragana and katakana charts, a stroke order pa
 | Yoon chart | https://hiragana-chart.com/yoon-chart | All 36 combinations (きゃ…ぴょ), hiragana and katakana side by side, printable (generated) |
 | Kana workbook | https://hiragana-chart.com/kana-workbook | Product page for the 122-page A4 PDF workbook (214 characters, $9.90): preview pages, coverage, FAQ, Product markup; buy buttons go to Gumroad with UTM tags and send a `workbook_buy_click` event to GA4 and Clarity (generated) |
 | Stroke order pages | https://hiragana-chart.com/hiragana, /katakana | Index (basic 46 grouped by gojuon row, then dakuten and yoon) plus one page per character, e.g. /hiragana/ka, /katakana/shi (generated) |
-| Hiragana quiz | https://hiragana-chart.com/quiz | Characters and Words modes, L1–L4. "Get the Workbook · $9.90" button links to https://stephenzy2.gumroad.com/l/kanabook |
+| Hiragana quiz | https://hiragana-chart.com/quiz | Characters and Words modes, L1–L3. "Get the Workbook · $9.90" button links to https://stephenzy2.gumroad.com/l/kanabook |
 | Katakana quiz | https://hiragana-chart.com/katakana-quiz | The quiz opened in katakana (generated from quiz/index.html) |
 | Hiragana Game | https://hiragana-chart.com/games/hiragana-game | Listen and pop: hear a kana sound, tap the matching bubble. Hiragana, katakana, dakuten and yoon in 3 levels (5 bubbles/30 s, 4/25 s, 4/20 s); the ceiling drops a step every 5 seconds and on every wrong tap, 10 steps fails the level, surviving the timer opens the next. The board never shows two bubbles with the same sound. Best score in localStorage (`hg-best`). Hand-written: `games/hiragana-game/` (index.html, game.css, game.js) |
 | Games | https://hiragana-chart.com/games | List of games. Each new game gets its own folder under `/games/<name>/` |
@@ -76,7 +76,7 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 ## Quiz pages
 
 - Script tabs: Hiragana and Katakana, plus the workbook button, which opens in a new tab.
-- Characters mode and Words mode. L1–L4; L4 is the same set as L3 (107).
+- Characters mode and Words mode. L1 (46), L2 (71), L3 (107). The old L4 button (same set as L3) was removed; `#all` links open L3.
 - Wrong answers return in the same session. Nothing is stored on a server.
 - `/katakana-quiz` is generated from `quiz/index.html`; `/quiz?script=katakana` redirects there (vercel.json).
 
