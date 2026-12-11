@@ -32,13 +32,189 @@ function runSearch(query, onNone) {
   if (!ready) {
     pending = { query: query, onNone: onNone };
     clearStage();
+    hideSentence();
     results.innerHTML = '<p class="empty loading">Loading the dictionary… your search will appear in a moment.</p>';
     return;
   }
+  // A run of kana that is more than one dictionary word: convert it as a sentence.
+  const segs = sentenceSegments(query);
+  if (segs) {
+    renderSentence(segs);
+    renderResults(segs.filter((x) => x.cands).map((x) => x.cands[x.pick]), query);
+    return;
+  }
+  hideSentence();
   const found = search(query);
   renderResults(found, query);
   if (!found.length && onNone) onNone();
 }
+
+// ---------------------------------------------------------------------------
+// Sentence mode: hiragana sentence -> kanji, word by word.
+// Finds dictionary words by reading (longest, most common first) and leaves
+// particles and endings in kana. Each converted word can be switched to
+// another kanji with the same reading.
+// ---------------------------------------------------------------------------
+const sentenceBox = document.getElementById("sentence");
+const sentenceOut = document.getElementById("sentence-out");
+const sentenceAlt = document.getElementById("sentence-alt");
+const sentenceCopy = document.getElementById("sentence-copy");
+const HAS_KANJI = /[\u3400-\u9fff\u3005]/;
+const ONLY_KANA = /^[\u3041-\u3096\u30a1-\u30fa\u30fc\s、。！？!?,.]+$/;
+// Grammar words and endings that are normally written in kana.
+const KANA_WORDS = new Set(("です でした ます ました ません ませ まし から まで より して した しま します しない ない なかっ " +
+  "いる います いた ある あります あった あり この その あの どの これ それ あれ どれ ここ そこ あそこ どこ という " +
+  "けど でも ので のに だけ など ても では には とは へは よう そう こう どう もう まだ また とても ちょっと てい でい " +
+  "てる でる なる なり なっ くださ ください さん ちゃん くん みんな いい よく たち ため こと もの とき ところ " +
+  "ましょう でしょう だろう だっ だった なら たら れる られ せる させ たい たく たかっ").split(" "));
+const I_ROW = { "う": "い", "く": "き", "ぐ": "ぎ", "す": "し", "つ": "ち", "ぬ": "に", "ぶ": "び", "む": "み", "る": "り" };
+// Endings that stay in hiragana and that no word may swallow (して|います, not 指定|ます).
+const ENDINGS = /ていました|ています|ていた|ている|でいます|でいる|ませんでした|ません|ました|ましょう|ます|でした|です/g;
+const PARTICLES = "はがをにでとのもへやかよね";
+const NO_ONE_KANA = new Set(["い", "し", "あ", "な", "き"]);
+let byReading = null, byStem = null;
+let sentenceState = null;
+
+function toHira(text) {
+  return text.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+function buildReadingIndex() {
+  byReading = new Map();
+  byStem = new Map();
+  const add = (map, key, row, kanji, reading) => {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push({ k: kanji, r: reading, e: row.e, f: row.f || 0, form: kanji === row.k ? null : row.k });
+  };
+  dict.forEach((row) => {
+    if (!HAS_KANJI.test(row.k)) return;
+    const r = toHira(row.r);
+    add(byReading, r, row, row.k, r);
+    // 食べる -> stem 食べ (たべ), so たべます and たべたい convert too
+    const last = row.k.slice(-1);
+    if (row.k.length > 1 && /[\u3041-\u3096]/.test(last) && r.slice(-1) === last) {
+      const stem = row.k.slice(0, -1);
+      if (HAS_KANJI.test(stem)) {
+        if (r.length > 2 || (r.length === 2 && last === "る")) add(byStem, r.slice(0, -1), row, stem, r.slice(0, -1));
+        // 飲む -> 飲み (のみ), 会う -> 会い (あい): the form before ます
+        const i = I_ROW[last];
+        if (i) add(byStem, r.slice(0, -1) + i, row, stem + i, r.slice(0, -1) + i);
+      }
+    }
+  });
+  const byFreq = (a, b) => b.f - a.f;
+  byReading.forEach((list) => list.sort(byFreq));
+  byStem.forEach((list) => list.sort(byFreq));
+}
+function candidatesAt(text, i, len, locked) {
+  const sub = text.substr(i, len);
+  if (KANA_WORDS.has(sub) || !/^[\u3041-\u3096]+$/.test(sub)) return null;
+  for (let j = i; j < i + len; j++) if (locked[j]) return null;
+  if (sub[0] === "を" || (sub[0] === "へ" && i > 0)) return null;  // particles, not the start of a word
+  const next = text[i + len] || "";
+  const beforeMasu = next === "ま" && locked[i + len];
+  const stems = /[\u3041-\u3096]/.test(next) ? (byStem.get(sub) || []) : [];
+  if (len === 1) {
+    // 見ます, 出ます: a one-kana verb stem, only right before ます
+    if (!beforeMasu || NO_ONE_KANA.has(sub)) return null;
+    const list = stems.filter((x) => x.f >= 50);
+    return list.length ? list : null;
+  }
+  const full = byReading.get(sub) || [];
+  const extra = stems.filter((s) => !full.some((x) => x.k === s.k));
+  // Before ます the verb form is the likely one: 会い(ました) rather than 愛
+  let list = beforeMasu ? extra.concat(full) : full.concat(extra);
+  // Two-kana words are easy to find by accident (しは, もの): keep only common ones.
+  if (len === 2) list = list.filter((x) => x.f >= 40);
+  return list.length ? list : null;
+}
+function sentenceSegments(raw) {
+  const text = raw.trim();  // katakana stays as typed; only hiragana runs are converted
+  if (!dict.length || text.length < 4 || !ONLY_KANA.test(text) || HAS_KANJI.test(text)) return null;
+  if (!/[\u3041-\u3096]/.test(text)) return null;
+  if (!byReading) buildReadingIndex();
+  if (byReading.has(toHira(text)) && !/\s/.test(text)) return null;  // one word: the normal results are better
+  const n = text.length, locked = new Array(n).fill(false);
+  let m;
+  ENDINGS.lastIndex = 0;
+  while ((m = ENDINGS.exec(text))) for (let j = m.index; j < m.index + m[0].length; j++) locked[j] = true;
+  // best[i]: best score for text[i:], favouring long, common words
+  const best = new Array(n + 1).fill(0), step = new Array(n + 1).fill(null);
+  for (let i = n - 1; i >= 0; i--) {
+    // Leaving a kana unconverted is fine for particles and endings, a small loss otherwise (ね|焦がす|き vs ねこ|が|すき).
+    best[i] = best[i + 1] + (locked[i] || PARTICLES.includes(text[i]) || !/[\u3041-\u3096]/.test(text[i]) ? 0 : -2);
+    step[i] = null;
+    for (let len = Math.min(12, n - i); len >= 1; len--) {
+      const c = candidatesAt(text, i, len, locked);
+      if (!c) continue;
+      // に|あい, not 似合い: a word that starts with a particle right after other kana counts for less
+      const afterKana = i > 0 && /[\u3041-\u3096]/.test(text[i - 1]) && !PARTICLES.includes(text[i - 1]) && !locked[i - 1] && "にでとも".includes(text[i]);
+      const score = (afterKana ? (len - 1) * (len - 1) - 0.5 : len * len) + c[0].f / 100 + best[i + len];
+      if (score > best[i]) { best[i] = score; step[i] = { len: len, cands: c }; }
+    }
+  }
+  const segs = [];
+  let kana = "";
+  for (let i = 0; i < n;) {
+    if (step[i]) {
+      if (kana) { segs.push({ text: kana }); kana = ""; }
+      segs.push({ text: text.substr(i, step[i].len), cands: step[i].cands, pick: 0 });
+      i += step[i].len;
+    } else { kana += text[i]; i++; }
+  }
+  if (kana) segs.push({ text: kana });
+  const words = segs.filter((x) => x.cands).length;
+  return words >= 2 || (words === 1 && segs.length > 1) ? segs : null;
+}
+function sentenceText() {
+  return sentenceState.map((x) => (x.cands && x.pick >= 0 ? x.cands[x.pick].k : x.text)).join("");
+}
+function renderSentence(segs) {
+  if (!sentenceBox) return;
+  sentenceState = segs;
+  sentenceBox.hidden = false;
+  sentenceAlt.innerHTML = "";
+  sentenceOut.innerHTML = "";
+  segs.forEach((seg, idx) => {
+    if (!seg.cands) { sentenceOut.appendChild(document.createTextNode(seg.text)); return; }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sw";
+    btn.textContent = seg.pick >= 0 ? seg.cands[seg.pick].k : seg.text;
+    btn.title = seg.text;
+    btn.addEventListener("click", () => showAlternatives(idx));
+    sentenceOut.appendChild(btn);
+  });
+  if (sentenceCopy) sentenceCopy.textContent = "Copy";
+}
+function showAlternatives(idx) {
+  const seg = sentenceState[idx];
+  sentenceAlt.innerHTML = '<p class="alt-title">Other ways to write <span class="jp">' + escapeHtml(seg.text) + "</span>:</p>";
+  const pick = (p) => () => { seg.pick = p; renderSentence(sentenceState); };
+  seg.cands.slice(0, 8).forEach((c, p) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "alt" + (p === seg.pick ? " on" : "");
+    b.innerHTML = '<span class="jp">' + escapeHtml(c.k) + "</span> " + escapeHtml(c.e.split(/,\s*/).slice(0, 2).join(", "));
+    b.addEventListener("click", pick(p));
+    sentenceAlt.appendChild(b);
+  });
+  const keep = document.createElement("button");
+  keep.type = "button";
+  keep.className = "alt" + (seg.pick === -1 ? " on" : "");
+  keep.textContent = "Keep in hiragana";
+  keep.addEventListener("click", pick(-1));
+  sentenceAlt.appendChild(keep);
+}
+function hideSentence() {
+  if (sentenceBox) sentenceBox.hidden = true;
+  sentenceState = null;
+}
+if (sentenceCopy) sentenceCopy.addEventListener("click", () => {
+  if (sentenceState && navigator.clipboard) navigator.clipboard.writeText(sentenceText()).then(() => { sentenceCopy.textContent = "Copied"; }, () => {});
+});
+document.querySelectorAll("[data-try]").forEach((btn) => {
+  btn.addEventListener("click", () => { input.value = btn.dataset.try; runSearch(btn.dataset.try); });
+});
 
 function hasKanji(text) {
   return /[\u4e00-\u9fff]/.test(text);
@@ -74,7 +250,8 @@ function search(raw) {
     else if (englishPrefix && heads.some((h) => h.startsWith(q))) score = 20;
     if (score) scored.push({ row: row, score: score, i: i });
   });
-  scored.sort((a, b) => b.score - a.score || a.row.r.length - b.row.r.length || a.row.k.length - b.row.k.length || a.i - b.i);
+  // Same match type: common words first (f = word frequency, see scripts/add_word_freq.py).
+  scored.sort((a, b) => b.score - a.score || (b.row.f || 0) - (a.row.f || 0) || a.row.r.length - b.row.r.length || a.row.k.length - b.row.k.length || a.i - b.i);
   return scored.slice(0, 20).map((x) => x.row);
 }
 function clearStage() {
@@ -109,8 +286,12 @@ function renderResults(rows, query) {
   rows.forEach((row) => {
     const card = document.createElement("article");
     card.className = "card";
-    card.innerHTML = '<div class="kj">' + row.k + '</div><div class="reading">' + row.r + '</div>' + (window.wanakana ? '<div class="romaji">' + wanakana.toRomaji(row.r) + '</div>' : '') + '<div class="meta">' + row.e + '</div>';
+    card.innerHTML = '<button class="copy-kj" type="button" aria-label="Copy ' + escapeHtml(row.k) + '">Copy</button><div class="kj">' + row.k + '</div><div class="reading">' + row.r + '</div>' + (window.wanakana ? '<div class="romaji">' + wanakana.toRomaji(row.r) + '</div>' : '') + '<div class="meta">' + row.e + '</div>';
     /* result cards do not open a stroke panel */
+    card.querySelector(".copy-kj").addEventListener("click", (ev) => {
+      const b = ev.currentTarget;
+      if (navigator.clipboard) navigator.clipboard.writeText(row.k).then(() => { b.textContent = "Copied"; }, () => {});
+    });
     results.appendChild(card);
   });
   /* no stroke panel on search results */
