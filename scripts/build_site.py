@@ -380,7 +380,7 @@ H_FAQ = [
     ("What are Dakuten, Handakuten, and Yoon?", "Dakuten adds two dots and voices the sound: か becomes が. Handakuten adds a circle: は becomes ぱ. Yoon is a large kana plus a small ゃ, ゅ, or ょ, and counts as one beat, not two: きゃ is kya, one beat, while きや is ki-ya, two beats. In modern Japanese, ぢゃ, ぢゅ, and ぢょ sound the same as じゃ, じゅ, and じょ, and are rare."),
     ("What are Sokuon and long vowels?", "Sokuon is a small っ or ッ. It has no sound of its own; it doubles the next consonant and takes one beat. In Romaji this shows as a doubled letter: がっこう is gakkou, with kk. For long vowels, Katakana uses ー, as in コーヒー. Hiragana uses おう, おお, or えい, as in おかあさん, とおい, and せんせい. Tap an example to hear the doubled consonant."),
     ("Do I need to learn stroke order, and how do I see it?", "Click any character. The panel shows its numbered strokes in order. For Yoon, it shows the base character first, then the small kana, and the stroke count is the sum. If you only need to read, you can skip stroke order. If you write by hand, correct stroke order keeps characters balanced and readable. Practice by tracing the Printable chart, then writing the same character without looking."),
-    ("How long does it take to learn Hiragana, and how should I practice?", "Most learners recognize the basic 46 in one to two weeks at one row a day, then need more weeks to read them quickly. That is a typical range, not a guarantee. Practice in this order: learn one row a day in gojuon order, say each character aloud while you write it, test yourself backwards and shuffled, then take Quiz L1. When L1 is comfortable, move to L2 for Dakuten and Handakuten, then L3 for Yoon."),
+    ("How long does it take to learn Hiragana, and how should I practice?", "Most learners recognize the basic 46 in one to two weeks at one row a day, then need more weeks to read them quickly. That is a typical range, not a guarantee. Practice in this order: learn one row a day in gojuon order, say each character aloud while you write it, test yourself backwards and shuffled, then take the <a href=\"/quiz\">Hiragana Quiz</a> at L1, which tests the basic 46. When L1 is comfortable, move to L2, which adds Dakuten and Handakuten (71 in all), then L3, which adds Yoon (all 107). L4 is the same set as L3."),
 ]
 
 K_FAQ = [
@@ -414,8 +414,8 @@ def chart_page(script):
         og_title = "Hiragana Chart: Stroke Order & Audio"
         og_desc = "46 Japanese hiragana plus dakuten and yoon, with stroke order and audio. Free."
         h1 = "Hiragana Chart: 46 basic, 107 with Dakuten and Yoon"
-        dak_note = "Dakuten add two dots (が ざ だ ば). Handakuten add a circle (ぱ ぴ ぷ ぺ ぽ). In modern Japanese, ぢ is read ji and づ is read zu."
-        yoon_note = "Yoon is a large kana plus a small ゃ, ゅ, or ょ. The small character is not an independent sound. ぢゃ, ぢゅ, and ぢょ are rare; they use the same sound as じゃ, じゅ, and じょ."
+        dak_note = "Dakuten add two dots (が ざ だ ば). Handakuten add a circle (ぱ ぴ ぷ ぺ ぽ). In modern Japanese, ぢ is read ji and づ is read zu, the same as じ and ず, so the chart shows ji and zu. On a keyboard you still type them as di and du."
+        yoon_note = "Yoon is a large kana plus a small ゃ, ゅ, or ょ. The small character is not an independent sound. ぢゃ, ぢゅ, and ぢょ are rare; they use the same sound as じゃ, じゅ, and じょ, and are typed dya, dyu, and dyo."
         faq = H_FAQ
         faq_body = faq_html(faq, "What are Sokuon and long vowels?", SOKUON)
         jsonld = [faq_ld(faq),
@@ -428,8 +428,8 @@ def chart_page(script):
         og_title = "Katakana Chart: 46 Characters, Stroke Order & Audio"
         og_desc = "All 46 katakana plus dakuten and yoon (107 total), with stroke-order diagrams and Japanese audio. Free, no login."
         h1 = "Katakana Chart: 46 basic, 107 with Dakuten and Yoon"
-        dak_note = "Dakuten add two dots (ガ ザ ダ バ). Handakuten add a circle (パ ピ プ ペ ポ). In modern Japanese, ヂ is read ji and ヅ is read zu."
-        yoon_note = "Yoon is a large kana plus a small ャ, ュ, or ョ. The small character is not an independent sound. ヂャ, ヂュ, and ヂョ are rare; they use the same sound as ジャ, ジュ, and ジョ."
+        dak_note = "Dakuten add two dots (ガ ザ ダ バ). Handakuten add a circle (パ ピ プ ペ ポ). In modern Japanese, ヂ is read ji and ヅ is read zu, the same as ジ and ズ, so the chart shows ji and zu. On a keyboard you still type them as di and du."
+        yoon_note = "Yoon is a large kana plus a small ャ, ュ, or ョ. The small character is not an independent sound. ヂャ, ヂュ, and ヂョ are rare; they use the same sound as ジャ, ジュ, and ジョ, and are typed dya, dyu, and dyo."
         faq = K_FAQ
         faq_body = faq_html(faq)
         jsonld = [faq_ld(faq), breadcrumb([("Hiragana Chart", "/"), ("Katakana chart", path)])]
@@ -864,7 +864,7 @@ def index_page(script):
 # Yoon chart ( /yoon-chart )
 # --------------------------------------------------------------------------
 YOON_FAQ = [
-    ("How many yoon are there?", "36: twelve base kana (き し ち に ひ み り ぎ じ ぢ び ぴ) times three small kana (ゃ ゅ ょ). Because ぢゃ, ぢゅ, and ぢょ sound the same as じゃ, じゅ, and じょ, there are 33 different sounds. Added to the 71 kana with dakuten, they make 107."),
+    ("How many yoon are there?", "36: twelve base kana (き し ち に ひ み り ぎ じ ぢ び ぴ) times three small kana (ゃ ゅ ょ). Because ぢゃ, ぢゅ, and ぢょ sound the same as じゃ, じゅ, and じょ, there are 33 different sounds. Add the 36 yoon to the 71 kana from the basic and dakuten sets and you get 107 kana in all."),
     ("What is the difference between きゃ and きや?", "Size. In きゃ the や is small, and the pair is read as one beat: kya. In きや both kana are full size and read as two beats: ki-ya. When you write by hand, make the small kana about half the size and place it in the lower right."),
     ("Are Japanese combinations and yoon the same thing?", "Yes. Yoon (拗音) is the Japanese name for these combination sounds. English learning materials often call them hiragana combinations or contracted sounds. Katakana uses the same 36, plus extra combinations for loanwords such as ファ, ティ, and ウィ, which are not part of the standard yoon set."),
     ("How do I type yoon on a keyboard?", "Type the romaji: kya gives きゃ, sha gives しゃ, cha gives ちゃ. For じゃ, ja, jya, and zya all work. For the rare ぢゃ, type dya. To get a small ゃ on its own, type xya or lya."),
@@ -2130,7 +2130,7 @@ def goals_page():
         <h2>Card 1: just starting Japanese</h2>
         <p>For your first year: hiragana, katakana, and your first words. Every square is something you can finish in a few days or weeks.</p>
         <p class="actions"><a class="bingo-btn" href="{kana_url}" target="_blank" rel="noopener">Edit and print this card</a></p>
-        <p class="goals-note">Opens in a free bingo card maker. Rewrite any square, pick a colour, then print it or save it as an image.</p>
+        <p class="goals-note">Opens in <a href="{about_url}" target="_blank" rel="noopener">BingoCardGo</a>, a free bingo card maker. Rewrite any square, pick a colour, then print it or save it as an image.</p>
         <h3>Practise for these squares here</h3>
         <ul class="goals-links">
           {kana_links}
@@ -2173,7 +2173,8 @@ def goals_page():
 </body>
 </html>
 """.format(header=HEADER, footer=FOOTER, faq=faq,
-           kana_url=E(bingo_url(BINGO_KANA, "goals-page-kana")), n5_url=E(bingo_url(BINGO_N5, "goals-page-n5")),
+           kana_url=E(bingo_url(BINGO_KANA, "goals-page-kana")),
+           about_url=E(BINGO_SITE + "?utm_source=hiragana-chart&utm_medium=referral&utm_campaign=study-goals-2027&utm_content=goals-page-about"), n5_url=E(bingo_url(BINGO_N5, "goals-page-n5")),
            blank_url=E(BINGO_SITE + "?utm_source=hiragana-chart&utm_medium=referral&utm_campaign=study-goals-2027&utm_content=goals-page-blank"),
            kana_links=bingo_practice(BINGO_KANA), n5_links=bingo_practice(BINGO_N5),
            kana_grid=bingo_grid(BINGO_KANA), n5_grid=bingo_grid(BINGO_N5))
