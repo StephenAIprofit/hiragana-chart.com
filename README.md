@@ -62,7 +62,7 @@ Tool and quiz links; Hiragana chart, Katakana chart, both stroke order indexes, 
 ## Workbook entry points
 
 - Every link to the workbook goes to `/kana-workbook` first, never straight to Gumroad: Tools menu, footer, the quiz button, the box on every character page, and a promo card (`workbook_promo()`) after the printable table on both charts, after the yoon table, on both stroke order indexes, and at the end of the three guides (inserted by `apply_ads()` between `<!-- promo:workbook -->` markers).
-- Only `/kana-workbook` links to Gumroad.
+- Only `/kana-workbook` and `/n5-kanji-workbook` link to checkout (`WORKBOOK_URL` and `N5_URL` in `build_site.py`).
 
 ## Seasonal banner and gift
 
