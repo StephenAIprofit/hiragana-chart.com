@@ -29,7 +29,11 @@ Read this first when starting a new Claude session on this repository.
 - **Title/URL freeze:** from about 6 Dec 2026, for about two weeks, around Google's December core update. Adding new pages is fine.
 - When comparing Search Console numbers, compare the same weekdays.
 
-## Products (Gumroad, digital, no refunds)
+## Products (digital, no refunds)
+
+- Checkout links live in `scripts/build_site.py`: `WORKBOOK_URL` and `N5_URL`. They still point to Gumroad. To move to Creem, paste the two Creem product links there and rebuild. Set each Creem product's success URL to https://hiragana-chart.com/thank-you (noindex, not in the sitemap).
+- Support email: support@hiragana-chart.com (`SUPPORT_EMAIL`). It is in the footer, About, Privacy, Terms, the refund policy, and the product FAQs.
+- /terms and /refund-policy are built by `legal_pages()`. Keep the refund wording in line with the product pages.
 
 - Kana workbook: https://stephenzy2.gumroad.com/l/kanabook, $9.90, 122 pages. Its page on this site is /kana-workbook.
 - N5 Kanji Practice Workbook: 83 pages, 80 kanji. The generator is in `products/n5-kanji-workbook/` (see its README). Listing text is in `docs/gumroad-n5-kanji-listing.md`.

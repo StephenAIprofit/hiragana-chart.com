@@ -88,6 +88,10 @@ def to_script(h_char, script):
     return h_char if script == "hiragana" else H2K[h_char]
 
 
+# Checkout links for the paid PDFs. To move to Creem, paste the two Creem
+# product links here (WORKBOOK_URL and N5_URL) and rebuild; nothing else changes.
+SUPPORT_EMAIL = "support@hiragana-chart.com"
+SUPPORT_LINK = '<a href="mailto:%s">%s</a>' % (SUPPORT_EMAIL, SUPPORT_EMAIL)
 WORKBOOK_URL = "https://stephenzy2.gumroad.com/l/kanabook"
 WORKBOOK_PAGE = "/kana-workbook"
 WORKBOOK_BUY = WORKBOOK_URL + "?utm_source=hiragana-chart&utm_medium=website&utm_campaign=kana-workbook"
@@ -253,7 +257,7 @@ FOOTER = """<footer>
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Hiragana to Kanji</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
-      <p><a href="/about">About</a> · <a href="/privacy">Privacy</a></p>
+      <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></p>
     </div>
   </footer>"""
 
@@ -1095,20 +1099,21 @@ def keyboard_page():
 
 
 # --------------------------------------------------------------------------
-# Kana workbook ( /kana-workbook ): product page for the Gumroad PDF
+# Kana workbook ( /kana-workbook ): product page for the PDF
 # Facts here come from the workbook itself; do not add claims (reviews,
 # sales, refund terms) that the product does not state.
 # --------------------------------------------------------------------------
 WB_COUNTRIES = ["US", "GB", "CA", "AU", "NZ", "IE", "DE", "FR", "ES", "IT", "NL", "SE", "PL", "BR", "MX",
                 "JP", "KR", "TW", "HK", "SG", "MY", "ID", "PH", "TH", "VN", "IN", "AE", "ZA"]
 WB_FAQ = [
-    ("What do I get?", "A 122-page PDF, sized for A4 paper, that you download from Gumroad after paying. It covers all 214 characters: hiragana and katakana, each with the basic 46, dakuten and handakuten, and yoon."),
+    ("What do I get?", "A 122-page PDF, sized for A4 paper, that you download right after paying. It covers all 214 characters: hiragana and katakana, each with the basic 46, dakuten and handakuten, and yoon."),
     ("Can I print it on US Letter paper?", "Yes. In your print settings choose Fit to page (sometimes called Scale to fit), and the A4 pages shrink slightly to fit Letter paper."),
     ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
     ("Does the workbook have audio?", "A printed book cannot play sound, so every character has its romaji and an English sound guide instead, for example ka as in car. To hear each kana, click it on the <a href=\"/\">hiragana chart</a> or the <a href=\"/katakana-chart\">katakana chart</a>."),
     ("How is it different from the free chart on this site?", "The website is for seeing, hearing, and testing yourself: the chart, the stroke order animations, and the quiz. The workbook is for writing by hand on paper, with traceable characters and empty boxes for every kana."),
-    ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy."),
-    ("Can I give it as a gift?", "Yes. After you pay, Gumroad sends the download link to your email within minutes. Download the PDF and send it to the person, or print it for them, and use the free printable gift card in the Give it as a gift section of this page. Because nothing is shipped, it works as a last-minute present."),
+    ("What if the download link does not arrive?", "Check your spam or promotions folder first. If it is not there, email " + SUPPORT_LINK + " with the email address you used to pay, and you will get the file."),
+    ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy. See the <a href=\"/refund-policy\">refund policy</a>."),
+    ("Can I give it as a gift?", "Yes. After you pay, you get the download link on the order page and by email within minutes. Download the PDF and send it to the person, or print it for them, and use the free printable gift card in the Give it as a gift section of this page. Because nothing is shipped, it works as a last-minute present."),
     ("I am a complete beginner. Is it for me?", "Yes. It starts with あ and follows the order of the chart, one character at a time, so you do not need to know any Japanese first."),
 ]
 
@@ -1125,7 +1130,7 @@ def workbook_page():
                "image": SITE + "/kana-workbook/cover.jpg",
                "brand": {"@type": "Brand", "name": "Hiragana Chart"},
                "offers": {"@type": "Offer", "price": "9.90", "priceCurrency": "USD",
-                          "availability": "https://schema.org/InStock", "url": WORKBOOK_URL,
+                          "availability": "https://schema.org/InStock", "url": SITE + WORKBOOK_PAGE,
                           # Digital download: nothing is shipped, and refunds are not offered.
                           "shippingDetails": SHIP_NONE,
                           "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
@@ -1146,7 +1151,7 @@ def workbook_page():
         <h1>Kana Workbook: Printable Hiragana and Katakana Practice Sheets</h1>
         <p class="lede">Stop guessing stroke order. Every hiragana and katakana has its strokes drawn in colour, step by step, with boxes to trace and boxes to write it yourself.</p>
         <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
-        <p class="wb-small">PDF download from Gumroad, sized for A4 (prints on US Letter with Fit to page). Digital product: no refunds.</p>
+        <p class="wb-small">Instant PDF download, sized for A4 (prints on US Letter with Fit to page). Digital product: <a href="/refund-policy">no refunds</a>.</p>
         <ul class="wb-points">
           <li>All <strong>214 characters</strong>: hiragana and katakana, basic 46, dakuten and handakuten, and yoon</li>
           <li><strong>Colour-coded strokes</strong>: each stroke in its own colour, with a dot where it starts</li>
@@ -1186,7 +1191,7 @@ def workbook_page():
       <h2>Give it as a gift</h2>
       <p>Nothing is shipped, so the workbook is a gift you can still buy on Christmas Eve or the morning of a birthday. Do they already read kana? Give the <a href="/n5-kanji-workbook#gift">N5 Kanji Workbook</a> instead.</p>
       <ol class="wb-steps">
-        <li><strong>Buy it.</strong> Gumroad emails you the download link within minutes.</li>
+        <li><strong>Buy it.</strong> The download link comes by email within minutes.</li>
         <li><strong>Send or print it.</strong> Email the PDF to them, or print the pages and put them in a folder.</li>
         <li><strong>Add the card.</strong> Print the gift card below, write their name, and put it in a Christmas card or on top of the printed pages.</li>
       </ol>
@@ -1265,9 +1270,9 @@ def workbook_page():
                                            og_alt="Complete Japanese Kana Practice Workbook cover") + body)
 
 # --------------------------------------------------------------------------
-# N5 kanji workbook ( /n5-kanji-workbook ): product page for the Gumroad PDF
+# N5 kanji workbook ( /n5-kanji-workbook ): product page for the PDF
 # Facts come from the book (products/n5-kanji-workbook). No reviews or sales
-# claims. Change N5_PRICE here if the Gumroad price changes.
+# claims. Change N5_PRICE here if the checkout price changes.
 # --------------------------------------------------------------------------
 N5_URL = "https://stephenzy2.gumroad.com/l/n5kanji"
 # Digital download: nothing ships. Google still asks for shippingDestination next to doesNotShip.
@@ -1288,15 +1293,16 @@ N5_PARTS = [
     ("School, language and everyday", "学語本電車何"),
 ]
 N5_FAQ = [
-    ("What do I get?", "An 83-page PDF in two editions, A4 and US Letter, that you download from Gumroad after paying. It has a how-to-use page, one full page for each of the 80 kanji, and a last page with free ways to keep practising."),
+    ("What do I get?", "An 83-page PDF in two editions, A4 and US Letter, that you download right after paying. It has a how-to-use page, one full page for each of the 80 kanji, and a last page with free ways to keep practising."),
     ("Which kanji are in it?", "The 80 kanji most often taught for the JLPT N5 level, in 8 themed parts. The full list is on this page. JLPT has no official kanji list, so lists from different books vary a little."),
     ("Do I need to know hiragana and katakana first?", "Yes. Every reading is written in kana, with romaji next to it. If you are still learning kana, start with the <a href=\"/\">hiragana chart</a> and the <a href=\"/kana-workbook\">Kana Workbook</a>."),
     ("Is there a US Letter version?", "Yes. You get two PDFs: one sized for A4 and one sized for US Letter, with the same content and the same size practice boxes. Print the one that matches your paper."),
     ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
     ("Where does the stroke order come from?", "The stroke diagrams are drawn from KanjiVG, an open stroke order database for Japanese kanji, and are coloured stroke by stroke for this book."),
-    ("Can I give it as a gift?", "Yes. After you pay, Gumroad sends the download link to your email within minutes. Send the PDF to the person or print it for them, and add the free printable gift card from the Give it as a gift section of this page. Nothing is shipped, so it works as a last-minute present."),
+    ("Can I give it as a gift?", "Yes. After you pay, you get the download link on the order page and by email within minutes. Send the PDF to the person or print it for them, and add the free printable gift card from the Give it as a gift section of this page. Nothing is shipped, so it works as a last-minute present."),
     ("Is it an official JLPT book?", "No. It is not affiliated with or endorsed by the JLPT organisers. It covers the beginner kanji that N5 courses usually teach."),
-    ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy."),
+    ("What if the download link does not arrive?", "Check your spam or promotions folder first. If it is not there, email " + SUPPORT_LINK + " with the email address you used to pay, and you will get the file."),
+    ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy. See the <a href=\"/refund-policy\">refund policy</a>."),
 ]
 
 
@@ -1325,7 +1331,7 @@ def n5_workbook_page():
                "image": SITE + "/n5-kanji-workbook/cover.jpg",
                "brand": {"@type": "Brand", "name": "Hiragana Chart"},
                "offers": {"@type": "Offer", "price": N5_PRICE, "priceCurrency": "USD",
-                          "availability": "https://schema.org/InStock", "url": N5_URL,
+                          "availability": "https://schema.org/InStock", "url": SITE + N5_PAGE,
                           "shippingDetails": SHIP_NONE,
                           "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
                                                       "applicableCountry": WB_COUNTRIES,
@@ -1349,7 +1355,7 @@ def n5_workbook_page():
         <h1>N5 Kanji Workbook: Printable Stroke Order Practice for 80 Beginner Kanji</h1>
         <p class="lede">Stop guessing stroke order. Each of the 80 beginner kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
         <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
-        <p class="wb-small">PDF download from Gumroad, in A4 and US Letter editions. Digital product: no refunds.</p>
+        <p class="wb-small">Instant PDF download, in A4 and US Letter editions. Digital product: <a href="/refund-policy">no refunds</a>.</p>
         <ul class="wb-points">
           <li><strong>80 kanji</strong> for the JLPT N5 level, in 8 themed parts</li>
           <li><strong>Colour-coded strokes</strong>: each stroke numbered, in its own colour, with a dot where it starts</li>
@@ -1386,7 +1392,7 @@ def n5_workbook_page():
       <h2>Give it as a gift</h2>
       <p>For someone who already reads hiragana and katakana, this is the next step. Nothing is shipped, so you can still buy it on Christmas Eve or the morning of a birthday.</p>
       <ol class="wb-steps">
-        <li><strong>Buy it.</strong> Gumroad emails you the download link within minutes.</li>
+        <li><strong>Buy it.</strong> The download link comes by email within minutes.</li>
         <li><strong>Send or print it.</strong> Email the PDF to them, or print the pages and put them in a folder.</li>
         <li><strong>Add the card.</strong> Print the gift card below, write their name, and put it in a card or on top of the printed pages.</li>
       </ol>
@@ -1860,6 +1866,7 @@ def update_hand_written():
         if n != 1:
             raise SystemExit("nav block not found in %s" % p)
         t = t.replace("/quiz?script=katakana", "/katakana-quiz")
+        t = re.sub(r"<footer>.*?</footer>", lambda m: FOOTER, t, count=1, flags=re.S)
         with open(p, "w", encoding="utf-8") as f:
             f.write(t)
 
@@ -1873,7 +1880,8 @@ def sitemap():
             ("/dakuten-yoon-guide", "monthly", "0.8"),
             ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
             ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/about", "monthly", "0.5"),
-            ("/privacy", "yearly", "0.3")]
+            ("/privacy", "yearly", "0.3"),
+            ("/terms", "yearly", "0.3"), ("/refund-policy", "yearly", "0.3")]
     for script in ("hiragana", "katakana"):
         for e in ENTRIES:
             if is_thin(e, script):
@@ -2305,6 +2313,108 @@ def kanji_to_hiragana_page():
                og_alt="Kanji to hiragana converter with furigana") + body)
 
 
+# --------------------------------------------------------------------------
+# Terms ( /terms ), refund policy ( /refund-policy ), thank-you ( /thank-you )
+# Plain pages for the checkout. The thank-you page is noindex and stays out of
+# the sitemap. Keep the refund wording in line with the product pages.
+# --------------------------------------------------------------------------
+LEGAL_UPDATED = "December 19, 2026"
+SELLER_NOTE = ("Orders are processed by our online reseller, which is the Merchant of Record for the sale: "
+               '<a href="https://www.creem.io" rel="noopener">Creem</a>, or '
+               '<a href="https://gumroad.com" rel="noopener">Gumroad</a> for orders placed through Gumroad. '
+               "The reseller takes the payment, charges any sales tax or VAT, and sends the receipt.")
+
+TERMS_BODY = """
+    <p>These terms apply to hiragana-chart.com, run by Stephen Zhao. By using the site or buying a workbook, you agree to them.</p>
+    <h2>The free site</h2>
+    <p>The charts, stroke order pages, audio, quizzes, games, keyboard, and translators are free to use and need no account. They are provided as they are, without a promise that they are free of mistakes. If you find one, please tell us.</p>
+    <h2>Paid workbooks</h2>
+    <p>The site sells printable PDF workbooks: the <a href="/kana-workbook">Kana Workbook</a> and the <a href="/n5-kanji-workbook">N5 Kanji Workbook</a>. Each product page shows the price, the number of pages, and sample pages before you buy. Prices are in US dollars; tax may be added at checkout depending on where you live.</p>
+    <p>{seller}</p>
+    <p>A workbook is a digital download. Nothing is shipped. After you pay, you get the download link on the order page and by email, usually within minutes.</p>
+    <h2>Using the files</h2>
+    <p>You may use a workbook for your own study, and a teacher may print it for their own class. Please do not resell it, share the file, or post it online. Stroke diagrams and fonts that come from open projects stay under their own licences, which are listed inside each workbook.</p>
+    <h2>Refunds</h2>
+    <p>All sales are final. See the <a href="/refund-policy">refund policy</a> for the details and for what to do if a file does not work.</p>
+    <h2>Privacy</h2>
+    <p>How the site handles data is explained in the <a href="/privacy">privacy policy</a>.</p>
+    <h2>Changes</h2>
+    <p>These terms may be updated. The date at the top shows the latest version.</p>
+    <h2>Contact</h2>
+    <p>Questions about an order or these terms: {email}.</p>"""
+
+REFUND_BODY = """
+    <p>Our workbooks are digital downloads. Once a file has been delivered it cannot be returned, so <strong>all sales are final and refunds are not offered</strong>. Please look through the sample pages on the <a href="/kana-workbook">Kana Workbook</a> and <a href="/n5-kanji-workbook">N5 Kanji Workbook</a> pages before you buy.</p>
+    <h2>If something goes wrong</h2>
+    <ul class="next-steps">
+      <li><strong>The download link did not arrive.</strong> Check your spam or promotions folder. If it is not there, email us and we will send the file.</li>
+      <li><strong>The file does not open or is damaged.</strong> Email us and we will send a working copy.</li>
+      <li><strong>You were charged twice for the same workbook.</strong> Email us within 14 days and the duplicate charge will be refunded.</li>
+    </ul>
+    <p>Write to {email} with the email address you used to pay, and your order number if you have it.</p>
+    <h2>Your rights</h2>
+    <p>By completing the purchase, you ask for the download to be made available straight away and agree that you lose the right to cancel once it has been delivered. This policy does not take away any rights you have under the consumer law of your country.</p>
+    <p>{seller}</p>"""
+
+THANKS_BODY = """
+    <p class="lede">Your order is complete. The download link is on the order page and is on its way to your inbox.</p>
+    <p id="order-line" hidden>Your order number is <strong id="order-id"></strong>. Keep it in case you need help.</p>
+    <h2>Getting your PDF</h2>
+    <ul class="next-steps">
+      <li>Open the email from the checkout and click the download link. It usually arrives within a few minutes.</li>
+      <li>Nothing yet? Check your spam or promotions folder.</li>
+      <li>Still nothing after 30 minutes? Email {email} with the email address you used to pay.</li>
+    </ul>
+    <h2>Start practising</h2>
+    <ul class="next-steps">
+      <li>Print a few pages, or open the PDF in a note-taking app and write with a stylus.</li>
+      <li>Hear each kana on the <a href="/">hiragana chart</a> and the <a href="/katakana-chart">katakana chart</a>.</li>
+      <li>Test yourself with the <a href="/quiz">hiragana quiz</a> and the <a href="/katakana-quiz">katakana quiz</a>.</li>
+    </ul>"""
+
+THANKS_JS = """<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var id = q.get("order_id") || q.get("checkout_id");
+  if (id && /^[A-Za-z0-9_-]{4,80}$/.test(id)) {
+    document.getElementById("order-id").textContent = id;
+    document.getElementById("order-line").hidden = false;
+  }
+})();
+</script>"""
+
+
+def legal_page(path, kicker, h1, title, desc, inner, robots=None, extra_js="", updated=True):
+    jsonld = [] if robots else [breadcrumb([("Hiragana Chart", "/"), (kicker, path)])]
+    when = '\n    <p class="legal-date">Last updated: %s</p>' % LEGAL_UPDATED if updated else ""
+    body = """
+<body>
+  {header}
+  <main class="wrap legal">
+    <p class="kicker">{kicker}</p>
+    <h1>{h1}</h1>{when}{inner}
+  </main>
+  {footer}
+  <script src="/nav.js"></script>{js}
+</body>
+</html>
+""".format(header=HEADER, footer=FOOTER, kicker=kicker, h1=h1, when=when,
+           inner=inner.format(email=SUPPORT_LINK, seller=SELLER_NOTE), js=("\n  " + extra_js) if extra_js else "")
+    write(path.lstrip("/") + "/index.html", head(title, desc, path, jsonld, robots=robots) + body)
+
+
+def legal_pages():
+    legal_page("/terms", "Terms", "Terms of service", "Terms of Service | Hiragana Chart",
+               "Terms for using hiragana-chart.com and buying its printable PDF workbooks: delivery, file use, refunds, and contact.",
+               TERMS_BODY)
+    legal_page("/refund-policy", "Refund policy", "Refund policy", "Refund Policy | Hiragana Chart",
+               "Refund policy for the printable PDF workbooks on hiragana-chart.com: digital downloads are final sale, with help for missing or broken files.",
+               REFUND_BODY)
+    legal_page("/thank-you", "Thank you", "Thank you for your order", "Thank You | Hiragana Chart",
+               "Your workbook order is complete. Find your PDF download link and get help if it does not arrive.",
+               THANKS_BODY, robots="noindex, follow", extra_js=THANKS_JS, updated=False)
+
+
 def main():
     for script in ("hiragana", "katakana"):
         chart_page(script)
@@ -2318,6 +2428,7 @@ def main():
     christmas_page()
     goals_page()
     kanji_to_hiragana_page()
+    legal_pages()
     # update_hand_written() first: katakana_quiz() copies quiz/index.html, nav included
     update_hand_written()
     katakana_quiz()
