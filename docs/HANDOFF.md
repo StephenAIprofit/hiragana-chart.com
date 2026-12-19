@@ -31,7 +31,7 @@ Read this first when starting a new Claude session on this repository.
 
 ## Products (digital, no refunds)
 
-- Checkout links live in `scripts/build_site.py`: `WORKBOOK_URL` and `N5_URL`. They still point to Gumroad. To move to Creem, paste the two Creem product links there and rebuild. Set each Creem product's success URL to https://hiragana-chart.com/thank-you (noindex, not in the sitemap).
+- Checkout links live in `scripts/build_site.py`: `WORKBOOK_URL` and `N5_URL`. They still point to Gumroad. To move to Creem, paste the two Creem product links there and rebuild. Creem links (switch only after Creem verification passes): Kana Workbook https://www.creem.io/payment/prod_kJFyU6mfbpUQruc8tccuT, N5 Kanji Workbook https://www.creem.io/payment/prod_7ek0rFnvxBA27ZQLOk4Ono. Set each Creem product's success URL to https://hiragana-chart.com/thank-you (noindex, not in the sitemap).
 - Support email: support@hiragana-chart.com (`SUPPORT_EMAIL`). It is in the footer, About, Privacy, Terms, the refund policy, and the product FAQs.
 - /terms and /refund-policy are built by `legal_pages()`. Keep the refund wording in line with the product pages.
 
