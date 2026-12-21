@@ -88,11 +88,11 @@ def to_script(h_char, script):
     return h_char if script == "hiragana" else H2K[h_char]
 
 
-# Checkout links for the paid PDFs. To move to Creem, paste the two Creem
-# product links here (WORKBOOK_URL and N5_URL) and rebuild; nothing else changes.
+# Checkout links for the paid PDFs (Creem). The Gumroad products stay live so
+# earlier buyers can still download; the site no longer links to them.
 SUPPORT_EMAIL = "support@hiragana-chart.com"
 SUPPORT_LINK = '<a href="mailto:%s">%s</a>' % (SUPPORT_EMAIL, SUPPORT_EMAIL)
-WORKBOOK_URL = "https://stephenzy2.gumroad.com/l/kanabook"
+WORKBOOK_URL = "https://www.creem.io/payment/prod_kJFyU6mfbpUQruc8tccuT"
 WORKBOOK_PAGE = "/kana-workbook"
 WORKBOOK_BUY = WORKBOOK_URL + "?utm_source=hiragana-chart&utm_medium=website&utm_campaign=kana-workbook"
 
@@ -1274,7 +1274,7 @@ def workbook_page():
 # Facts come from the book (products/n5-kanji-workbook). No reviews or sales
 # claims. Change N5_PRICE here if the checkout price changes.
 # --------------------------------------------------------------------------
-N5_URL = "https://stephenzy2.gumroad.com/l/n5kanji"
+N5_URL = "https://www.creem.io/payment/prod_7ek0rFnvxBA27ZQLOk4Ono"
 # Digital download: nothing ships. Google still asks for shippingDestination next to doesNotShip.
 SHIP_NONE = {"@type": "OfferShippingDetails", "doesNotShip": True,
              "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": c}
