@@ -414,7 +414,7 @@ def chart_page(script):
         path = "/"
         # Title kept short for Naver (PR #10). The description's first sentence (78 chars) is what Naver
         # shows; the rest fills Bing/Google's 150-160 character snippet. Edit here, not in index.html.
-        title = "Hiragana Chart: Stroke Order & Audio"
+        title = "Free Hiragana Chart: Stroke Order, Audio & Printable"
         desc = ("Free Japanese hiragana chart: all 107 kana, stroke order and audio. No login. "
                 "Tap any kana to hear it, watch its strokes, then test yourself with the free quiz.")
         og_title = "Hiragana Chart: Stroke Order & Audio"
