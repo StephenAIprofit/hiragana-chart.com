@@ -86,4 +86,9 @@
   body.print-sheet .sheet { padding: 0; overflow: visible; }
   body.print-sheet .tb { width: 12.5mm; height: 12.5mm; font-size: 9.5mm; }
   body.print-sheet .ts-word { margin: 2mm 0 4mm; break-inside: avoid; }
+  /* centre the sheet on the page */
+  body.print-sheet .wrap, body.print-sheet .sheet-grid.one, body.print-sheet .sheet-card { max-width: none; width: 100%; margin: 0 auto; }
+  body.print-sheet .ts-head, body.print-sheet .ts-name { text-align: center; justify-content: center; }
+  body.print-sheet .ts-site { margin-left: 8mm; }
+  body.print-sheet .sheet-words { justify-content: center; column-gap: 12mm; }
 }
