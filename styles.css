@@ -357,3 +357,15 @@ table.kb-rules td:first-child { white-space: nowrap; }
 .k2h-table table { width: 100%; }
 .k2h-form, .k2h-alt { color: var(--muted, #6b6457); font-size: .9em; }
 .counterpart { margin: 4px 0 10px; }
+
+/* Both kanji workbooks in one card */
+.kanji-books > div { width: 100%; }
+.kb-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.kb-item { display: flex; gap: 12px; align-items: center; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.kb-item:hover { border-color: #c45c26; }
+.kb-item img { width: 64px; height: auto; flex: none; border-radius: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+.kb-item b { display: block; }
+.kb-item small { display: block; color: var(--muted); margin: 2px 0 8px; }
+.kb-see { display: inline-flex; align-items: center; gap: 5px; background: #c45c26; color: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: .9rem; }
+.kb-item:hover .kb-see { background: #a34b1e; }
+@media (max-width: 560px) { .kb-list { grid-template-columns: 1fr; } }
