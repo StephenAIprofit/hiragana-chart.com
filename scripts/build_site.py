@@ -2092,8 +2092,28 @@ def kana_links(text):
     return "".join(out)
 
 
+def _phrase_audio():
+    """Japanese text -> recorded MP3 (docs/phrase-audio-list.csv, files in audio/phrases/)."""
+    import csv
+    out = {}
+    src = os.path.join(ROOT, "docs", "phrase-audio-list.csv")
+    if os.path.exists(src):
+        for row in csv.DictReader(open(src, encoding="utf-8-sig")):
+            f = row["File name"]
+            if os.path.exists(os.path.join(ROOT, "audio", "phrases", f)):
+                for key in (row["Japanese (read this)"], row["Reading (kana)"]):
+                    out.setdefault(key.strip(), "/audio/phrases/" + f)
+    return out
+
+
+PHRASE_AUDIO = _phrase_audio()
+
+
 def say_button(kana):
-    return '<button class="say" type="button" data-say="%s" aria-label="Listen to %s">🔊 Listen</button>' % (E(kana), E(kana))
+    """Listen button: plays the recording when there is one, else the browser's Japanese voice."""
+    audio = PHRASE_AUDIO.get(kana) or PHRASE_AUDIO.get(kana.rstrip("！!"))
+    return '<button class="say" type="button" data-say="%s"%s aria-label="Listen to %s">🔊 Listen</button>' % (
+        E(kana), ' data-audio="%s"' % audio if audio else "", E(kana))
 
 
 def phrase_cards(phrases):
