@@ -230,8 +230,6 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/japanese-keyboard">Japanese keyboard</a>
           <a href="/kanji-translator">Hiragana to kanji</a>
           <a href="/kanji-to-hiragana">Kanji to hiragana</a>
-          <a href="/kana-workbook">Kana workbook (PDF)</a>
-          <a href="/n5-kanji-workbook">N5 kanji workbook (PDF)</a>
         </div>
       </div>
       <div class="dropdown">
@@ -242,6 +240,15 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/dakuten-yoon-guide">Dakuten and Yoon</a>
           <a href="/christmas-in-japanese">Christmas in Japanese</a>
           <a href="/japanese-study-goals-2027">2027 study goals bingo</a>
+        </div>
+      </div>
+      <div class="dropdown nav-shop">
+        <button class="nav-btn" type="button">Workbooks ▾</button>
+        <div class="dropdown-menu">
+          <span class="dropdown-label">Printable PDF workbooks</span>
+          <a href="/kana-workbook">Kana workbook<small>Hiragana and katakana, 214 kana</small></a>
+          <a href="/n5-kanji-workbook">N5 kanji workbook<small>80 beginner kanji</small></a>
+          <a href="/n4-kanji-workbook">N4 kanji workbook<small>165 kanji, after N5</small></a>
         </div>
       </div>
     </nav>"""
@@ -255,7 +262,7 @@ HEADER = """<header class="wrap nav">
 FOOTER = """<footer>
     <div class="wrap">
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Hiragana to Kanji</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
-      <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a></p>
+      <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a> · <a href="/n4-kanji-workbook">N4 kanji workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></p>
     </div>
@@ -1307,6 +1314,7 @@ N5_FAQ = [
     ("Where does the stroke order come from?", "The stroke diagrams are drawn from KanjiVG, an open stroke order database for Japanese kanji, and are coloured stroke by stroke for this book."),
     ("Can I give it as a gift?", "Yes. After you pay, you get the download link on the order page and by email within minutes. Send the PDF to the person or print it for them, and add the free printable gift card from the Give it as a gift section of this page. Nothing is shipped, so it works as a last-minute present."),
     ("Is it an official JLPT book?", "No. It is not affiliated with or endorsed by the JLPT organisers. It covers the beginner kanji that N5 courses usually teach."),
+    ("What comes after this book?", "The <a href=\"/n4-kanji-workbook\">N4 Kanji Workbook</a>: the next 165 kanji, in the same page layout."),
     ("What if the download link does not arrive?", "Check your spam or promotions folder first. If it is not there, email " + SUPPORT_LINK + " with the email address you used to pay, and you will get the file."),
     ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy. See the <a href=\"/refund-policy\">refund policy</a>."),
 ]
@@ -1424,6 +1432,8 @@ def n5_workbook_page():
       </ul>
     </section>
 
+    {n4_next}
+
     <section class="section wb-cta">
       <h2>Get the N5 Kanji Workbook</h2>
       <p>83 printable pages · A4 and US Letter · 80 kanji · PDF · ${price} · Digital download, no refunds</p>
@@ -1465,11 +1475,170 @@ def n5_workbook_page():
 </body>
 </html>
 """.format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", buy_gift=buy % "gift", rows="\n          ".join(rows),
-           price=N5_PRICE, faq=faq, footer=FOOTER,
+           price=N5_PRICE, faq=faq, footer=FOOTER, n4_next=n4_promo("After N5: the N4 Kanji Workbook", "n5-workbook"),
            bingo_n5=E(bingo_url(BINGO_N5, "n5-workbook")))
     write("n5-kanji-workbook/index.html", head(title, desc, path, jsonld,
                                                 og_title="N5 Kanji Workbook: 80 Kanji Stroke Order Practice Sheets (PDF)",
                                                 og_alt="N5 Kanji Practice Workbook cover") + body)
+
+# --------------------------------------------------------------------------
+# N4 kanji workbook ( /n4-kanji-workbook ): product page for the PDF
+# Facts come from the book (products/n4-kanji-workbook). No reviews or sales
+# claims. Change N4_PRICE here if the checkout price changes.
+# --------------------------------------------------------------------------
+N4_URL = "https://www.creem.io/payment/prod_5W8P6B0Ltcawyzm2jadqPj"
+N4_PAGE = "/n4-kanji-workbook"
+N4_PRICE = "14.90"
+N4_BUY = N4_URL + "?utm_source=hiragana-chart&utm_medium=website&utm_campaign=n4-kanji-workbook"
+N4_PARTS = [
+    ("Family and people", "兄弟姉妹親族私自者員主"),
+    ("Body and health", "体手足口目心力病医院"),
+    ("Time and seasons", "春夏秋冬朝昼夜夕週曜早代世度"),
+    ("Places and buildings", "町京店屋室家堂館駅道場地社住"),
+    ("Nature and animals", "田野海空風花犬牛魚鳥"),
+    ("Food and things", "肉茶飯飲料味品物服紙図写画映銀"),
+    ("Colours and describing words", "赤青黒色重安悪新古広多同特真明"),
+    ("Going and moving", "走歩止起動運転通送帰去近急旅"),
+    ("Everyday actions", "開集着待持使始終発借貸売買切"),
+    ("Thinking and speaking", "言思考知答問計意"),
+    ("School and study", "文字漢英教勉強習試験研究理題質"),
+    ("Work and making", "工仕事業作建会界"),
+    ("Useful words and ideas", "正立元公方台用不音有死以楽歌別注洋"),
+]
+assert sum(len(k) for _, k in N4_PARTS) == 165
+N4_FAQ = [
+    ("What do I get?", "A 168-page PDF in two editions, A4 and US Letter, that you download right after paying. It has a how-to-use page with the contents, one full page for each of the 165 kanji, and a last page with free ways to keep practising."),
+    ("Which kanji are in it?", "The 165 kanji most often taught for the JLPT N4 level, in 13 themed parts. The full list is on this page. JLPT has no official kanji list, so lists from different books vary a little."),
+    ("Do I need the N5 book first?", "You need to know the 80 N5 kanji, because they appear in the example words. They are not repeated here. If you are not there yet, start with the <a href=\"/n5-kanji-workbook\">N5 Kanji Workbook</a>."),
+    ("Is there a US Letter version?", "Yes. You get two PDFs: one sized for A4 and one sized for US Letter, with the same content and the same size practice boxes."),
+    ("Can I use it on a tablet?", "Yes. Open the PDF in a note-taking app that lets you write on PDFs with a stylus, and trace and write on the pages directly."),
+    ("Where does the stroke order come from?", "The stroke diagrams are drawn from KanjiVG, an open stroke order database for Japanese kanji, and are coloured stroke by stroke for this book. Readings were checked against KANJIDIC."),
+    ("Is it an official JLPT book?", "No. It is not affiliated with or endorsed by the JLPT organisers. It covers the kanji that N4 courses usually teach."),
+    ("What if the download link does not arrive?", "Check your spam or promotions folder first. If it is not there, email " + SUPPORT_LINK + " with the email address you used to pay, and you will get the file."),
+    ("Can I get a refund?", "No. The workbook is a digital download, so all sales are final and refunds are not offered. Look through the sample pages above before you buy. See the <a href=\"/refund-policy\">refund policy</a>."),
+]
+
+
+def n4_promo(lead, placement):
+    """Card that sends readers to the N4 kanji workbook page (not straight to checkout)."""
+    return (
+        '<aside class="workbook-promo no-print" data-placement="%s">'
+        '<a class="workbook-promo-cover" href="%s"><img src="/n4-kanji-workbook/cover.webp" width="96" height="136" loading="lazy" '
+        'alt="N4 Kanji Practice Workbook cover"></a>'
+        '<div><p class="workbook-promo-title">%s</p>'
+        '<p>The N4 Kanji Workbook has 168 printable pages (A4 and US Letter): the next 165 kanji, in the same layout, '
+        'with colour-coded stroke order, readings in kana and romaji, and example words.</p>'
+        '<a class="workbook-btn" href="%s">%sSee the N4 Kanji Workbook</a></div></aside>'
+        % (placement, N4_PAGE, lead, N4_PAGE, BOOK_ICON))
+
+
+def n4_workbook_page():
+    path = N4_PAGE
+    title = "N4 Kanji Workbook PDF: 165 Kanji Stroke Order Practice Sheets"
+    desc = ("Printable N4 kanji workbook: 168 pages (A4 and US Letter) for 165 JLPT N4 kanji, with colour-coded stroke order, "
+            "readings in kana and romaji, example words, and tracing and writing boxes. PDF, $%s." % N4_PRICE)
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in N4_FAQ)
+    product = {"@context": "https://schema.org", "@type": "Product",
+               "name": "N4 Kanji Practice Workbook",
+               "description": desc,
+               "image": SITE + "/n4-kanji-workbook/cover.jpg",
+               "brand": {"@type": "Brand", "name": "Hiragana Chart"},
+               "offers": {"@type": "Offer", "price": N4_PRICE, "priceCurrency": "USD",
+                          "availability": "https://schema.org/InStock", "url": SITE + N4_PAGE,
+                          "shippingDetails": SHIP_NONE,
+                          "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy",
+                                                      "applicableCountry": WB_COUNTRIES,
+                                                      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}
+    jsonld = [product, faq_ld(N4_FAQ), breadcrumb([("Hiragana Chart", "/"), ("N4 kanji workbook", path)])]
+    buy = ('<a class="workbook-btn wb-buy" href="%s" data-placement="%%s" rel="noopener">%sGet the workbook · $%s</a>'
+           % (N4_BUY, BOOK_ICON, N4_PRICE))
+    rows = "\n          ".join('<tr><th scope="row">%d. %s</th><td class="jp n5-list">%s</td><td>%d</td></tr>'
+                               % (i + 1, E(name), " ".join(ks), len(ks)) for i, (name, ks) in enumerate(N4_PARTS))
+    body = """
+<body data-script="hiragana">
+  {header}
+  <main class="wrap wb-page">
+    <p class="crumb"><a href="/">Hiragana chart</a> / N4 kanji workbook</p>
+    <section class="wb-hero">
+      <img class="wb-cover" src="/n4-kanji-workbook/cover.webp" width="400" height="566" alt="Cover of the N4 Kanji Practice Workbook: the kanji 楽 with each stroke in its own colour">
+      <div>
+        <p class="kicker">Printable PDF · 168 pages · A4 and US Letter · 165 kanji</p>
+        <h1>N4 Kanji Workbook: Printable Stroke Order Practice for 165 Kanji</h1>
+        <p class="lede">The next step after N5. Each of the 165 N4 kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
+        <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
+        <p class="wb-small">Instant PDF download, in A4 and US Letter editions. Digital product: <a href="/refund-policy">no refunds</a>.</p>
+        <ul class="wb-points">
+          <li><strong>165 kanji</strong> for the JLPT N4 level, in 13 themed parts</li>
+          <li><strong>Colour-coded strokes</strong>: each stroke numbered, in its own colour, with a dot where it starts</li>
+          <li><strong>Readings you can read</strong>: ON and KUN readings in kana with romaji, and 3 example words for each kanji</li>
+          <li><strong>Trace, then write</strong>: 7 tracing boxes and 14 empty boxes on every page</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="inside">
+      <h2>What's inside</h2>
+      <p>The same layout as the <a href="/n5-kanji-workbook">N5 Kanji Workbook</a>, so you can go straight from one book to the next. The 80 N5 kanji are not repeated, but they appear in the example words.</p>
+      <p>To check the reading of any kanji while you practice, use the free <a href="/kanji-to-hiragana">kanji to hiragana converter</a>.</p>
+      <figure class="wb-figure"><img src="/n4-kanji-workbook/inside-1.webp" width="1400" height="989" loading="lazy" alt="Workbook pages for 駅 and 楽: colour-coded stroke diagram, readings, three example words, a stroke-by-stroke strip, tracing boxes and writing boxes"><figcaption>駅 (station) and 楽 (fun, music)</figcaption></figure>
+      <ol class="wb-steps">
+        <li><strong>Look at the coloured picture.</strong> Each stroke has its own colour and number, and a dot marks where it starts.</li>
+        <li><strong>Learn the readings.</strong> ON and KUN readings in kana and romaji, plus 3 everyday words such as 勉強 (benkyou, study). Some pages add a memory tip.</li>
+        <li><strong>Follow the strip.</strong> The kanji builds up one stroke at a time, with the new stroke in colour, up to 18 strokes.</li>
+        <li><strong>Trace, then write.</strong> Go over 7 pale kanji, then fill 14 empty boxes, saying the reading as you write.</li>
+      </ol>
+      <figure class="wb-figure"><img src="/n4-kanji-workbook/inside-2.webp" width="1400" height="989" loading="lazy" alt="Workbook pages for 勉 and 曜, including the 18-stroke strip for 曜"><figcaption>勉 (effort) and 曜 (day of the week), 18 strokes</figcaption></figure>
+    </section>
+
+    <section class="section" id="kanji-list">
+      <h2>The 165 kanji</h2>
+      <table class="facts wb-table"><thead><tr><th>Part</th><th>Kanji</th><th>Count</th></tr></thead>
+        <tbody>
+          {rows}
+        </tbody></table>
+      <p>JLPT publishes no official kanji list, so these are the kanji N4 courses usually teach. 少, often listed for N4, is already in the N5 book. Not affiliated with the JLPT.</p>
+      <figure class="wb-figure wb-narrow"><img src="/n4-kanji-workbook/contents.webp" width="900" height="1274" loading="lazy" alt="The workbook's How to use this book page, with an explanation of ON and KUN readings and the 13-part contents"><figcaption>The workbook's own "How to use this book" and contents page</figcaption></figure>
+    </section>
+
+    <section class="section">
+      <h2>How to use it with this site</h2>
+      <ul class="next-steps">
+        <li><strong>Missing the N5 kanji?</strong> Start with the <a href="/n5-kanji-workbook">N5 Kanji Workbook</a>: 80 kanji in the same layout.</li>
+        <li><strong>Look up words.</strong> Type English, romaji, or kana into the <a href="/kanji-translator">hiragana to kanji translator</a> to find more words that use the kanji you are learning.</li>
+        <li><strong>Check readings.</strong> Paste a sentence into the <a href="/kanji-to-hiragana">kanji to hiragana converter</a> to see how each word is read.</li>
+        <li><strong>Type what you write.</strong> Use the <a href="/japanese-keyboard">Japanese keyboard</a> to type the readings and check your spelling.</li>
+      </ul>
+    </section>
+
+    <section class="section wb-cta">
+      <h2>Get the N4 Kanji Workbook</h2>
+      <p>168 printable pages · A4 and US Letter · 165 kanji · PDF · ${price} · Digital download, no refunds</p>
+      <p class="actions">{buy_bottom}</p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Workbook questions</h2>
+{faq}
+    </section>
+  </main>
+  {footer}
+  <script src="/nav.js"></script>
+  <script>
+    // Count clicks on the buy buttons in GA4 and Clarity, by placement.
+    document.querySelectorAll(".wb-buy").forEach(function (a) {{
+      a.addEventListener("click", function () {{
+        try {{ if (window.gtag) gtag("event", "n4_workbook_buy_click", {{ placement: a.dataset.placement }}); }} catch (e) {{}}
+        try {{ if (window.clarity) clarity("event", "n4_workbook_buy_click"); }} catch (e) {{}}
+      }});
+    }});
+  </script>
+</body>
+</html>
+""".format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", rows=rows,
+           price=N4_PRICE, faq=faq, footer=FOOTER)
+    write("n4-kanji-workbook/index.html", head(title, desc, path, jsonld,
+                                                og_title="N4 Kanji Workbook: 165 Kanji Stroke Order Practice Sheets (PDF)",
+                                                og_alt="N4 Kanji Practice Workbook cover") + body)
 
 # --------------------------------------------------------------------------
 # Christmas and New Year in Japanese ( /christmas-in-japanese )
@@ -1882,7 +2051,7 @@ def sitemap():
     urls = [("/", "weekly", "1.0"), ("/katakana-chart", "weekly", "0.9"), ("/quiz", "weekly", "0.9"),
             ("/katakana-quiz", "weekly", "0.9"), ("/kanji-translator", "weekly", "0.9"), ("/kanji-to-hiragana", "monthly", "0.8"),
             ("/hiragana", "monthly", "0.8"), ("/katakana", "monthly", "0.8"),
-            ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
+            ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/n4-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
             ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
@@ -2336,7 +2505,7 @@ TERMS_BODY = """
     <h2>The free site</h2>
     <p>The charts, stroke order pages, audio, quizzes, games, keyboard, and translators are free to use and need no account. They are provided as they are, without a promise that they are free of mistakes. If you find one, please tell us.</p>
     <h2>Paid workbooks</h2>
-    <p>The site sells printable PDF workbooks: the <a href="/kana-workbook">Kana Workbook</a> and the <a href="/n5-kanji-workbook">N5 Kanji Workbook</a>. Each product page shows the price, the number of pages, and sample pages before you buy. Prices are in US dollars; tax may be added at checkout depending on where you live.</p>
+    <p>The site sells printable PDF workbooks: the <a href="/kana-workbook">Kana Workbook</a>, the <a href="/n5-kanji-workbook">N5 Kanji Workbook</a> and the <a href="/n4-kanji-workbook">N4 Kanji Workbook</a>. Each product page shows the price, the number of pages, and sample pages before you buy. Prices are in US dollars; tax may be added at checkout depending on where you live.</p>
     <p>{seller}</p>
     <p>A workbook is a digital download. Nothing is shipped. After you pay, you get the download link on the order page and by email, usually within minutes.</p>
     <h2>Using the files</h2>
@@ -2351,7 +2520,7 @@ TERMS_BODY = """
     <p>Questions about an order or these terms: {email}.</p>"""
 
 REFUND_BODY = """
-    <p>Our workbooks are digital downloads. Once a file has been delivered it cannot be returned, so <strong>all sales are final and refunds are not offered</strong>. Please look through the sample pages on the <a href="/kana-workbook">Kana Workbook</a> and <a href="/n5-kanji-workbook">N5 Kanji Workbook</a> pages before you buy.</p>
+    <p>Our workbooks are digital downloads. Once a file has been delivered it cannot be returned, so <strong>all sales are final and refunds are not offered</strong>. Please look through the sample pages on the <a href="/kana-workbook">Kana Workbook</a>, <a href="/n5-kanji-workbook">N5 Kanji Workbook</a> and <a href="/n4-kanji-workbook">N4 Kanji Workbook</a> pages before you buy.</p>
     <h2>If something goes wrong</h2>
     <ul class="next-steps">
       <li><strong>The download link did not arrive.</strong> Check your spam or promotions folder. If it is not there, email us and we will send the file.</li>
@@ -2432,6 +2601,7 @@ def main():
     keyboard_page()
     workbook_page()
     n5_workbook_page()
+    n4_workbook_page()
     christmas_page()
     goals_page()
     kanji_to_hiragana_page()
