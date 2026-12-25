@@ -29,9 +29,16 @@ Read this first when starting a new Claude session on this repository.
 - **Title/URL freeze:** from about 6 Dec 2026, for about two weeks, around Google's December core update. Adding new pages is fine.
 - When comparing Search Console numbers, compare the same weekdays.
 
+## Holiday and phrase pages
+
+- /japanese-holidays (hub), /setsubun, /valentines-day-in-japan, /i-love-you-in-japanese, /happy-birthday-in-japanese are built by `holiday_pages()` in `build_site.py`, styled by `holiday.css`, with `holiday.js` for the Listen buttons (browser Japanese voice) and sheet printing.
+- **Every December:** set `HOLIDAY_YEAR` to the next year, add the next year to `SETSUBUN_DAY`, check the equinox days against the Cabinet Office holiday list (published each February for the following year), rebuild. Titles, dates and weekdays update from that one number.
+- Publish seasonal pages 6–8 weeks before the search peak. /christmas-in-japanese went live 12/9 and reached position ~10 only as the peak passed.
+- Put the exact search phrase in the title (Christmas page: "merry christmas in japanese" sat at position ~58 because the title lacked it). Pages rank best for "... in hiragana / katakana" queries, so every page has a "how to write it" section.
+
 ## Products (digital, no refunds)
 
-- Checkout links live in `scripts/build_site.py`: `WORKBOOK_URL` and `N5_URL`. They point to Creem (switched 12/2026). The old Gumroad products stay live for earlier buyers; the site does not link to them. Set each Creem product's success URL to https://hiragana-chart.com/thank-you (noindex, not in the sitemap).
+- Checkout links live in `scripts/build_site.py`: `WORKBOOK_URL`, `N5_URL` and `N4_URL`. They point to Creem (switched 12/2026). The old Gumroad products stay live for earlier buyers; the site does not link to them. Set each Creem product's success URL to https://hiragana-chart.com/thank-you (noindex, not in the sitemap).
 - Support email: support@hiragana-chart.com (`SUPPORT_EMAIL`). It is in the footer, About, Privacy, Terms, the refund policy, and the product FAQs.
 - /terms and /refund-policy are built by `legal_pages()`. Keep the refund wording in line with the product pages.
 

@@ -238,7 +238,13 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/hiragana-quiz-guide">Hiragana Quiz guide</a>
           <a href="/confusable-kana">Confusable kana</a>
           <a href="/dakuten-yoon-guide">Dakuten and Yoon</a>
+          <span class="dropdown-label">Holidays and phrases</span>
+          <a href="/japanese-holidays">Japanese holidays</a>
+          <a href="/setsubun">Setsubun</a>
+          <a href="/valentines-day-in-japan">Valentine's Day in Japan</a>
           <a href="/christmas-in-japanese">Christmas in Japanese</a>
+          <a href="/i-love-you-in-japanese">I love you in Japanese</a>
+          <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a>
           <a href="/japanese-study-goals-2027">2027 study goals bingo</a>
         </div>
       </div>
@@ -264,6 +270,7 @@ FOOTER = """<footer>
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Hiragana to Kanji</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a> · <a href="/n4-kanji-workbook">N4 kanji workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
+      <p><a href="/japanese-holidays">Japanese holidays</a> · <a href="/setsubun">Setsubun</a> · <a href="/valentines-day-in-japan">Valentine's Day in Japan</a> · <a href="/i-love-you-in-japanese">I love you in Japanese</a> · <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></p>
     </div>
   </footer>"""
@@ -1713,7 +1720,8 @@ def tracing_sheet(sid, label, script, words, theme):
         </div>
         <figcaption class="no-print"><button class="sheet-print" type="button" data-sheet="{sid}">🖨 Print this sheet</button> <span>{script} · 1 A4 page · free</span></figcaption>
       </figure>""".format(sid=sid, label=E(label), script=script.capitalize(), theme=theme,
-                          orn="❄ ❄ ❄" if theme == "xmas" else "🎍",
+                          orn={"xmas": "❄ ❄ ❄", "ny": "🎍", "setsubun": "👹 🫘", "valentine": "💝",
+                               "love": "♥ ♥", "birthday": "🎂"}.get(theme, "✿"),
                           rows="\n".join("            " + r for r in rows))
 
 
@@ -1850,7 +1858,7 @@ def christmas_page():
         </div>
         {ny_cards}
         <p class="ny-type">To type any of these, use the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>akemashiteomedetou</code> for hiragana, or <code>MERI-KURISUMASU</code> in capitals for katakana.</p>
-        <p class="ny-type">January is also when Japan writes down its goals for the year: <span class="jp" lang="ja">ことしのもくひょう</span> (kotoshi no mokuhyō). Set your 2027 Japanese goals as a bingo card: <a href="{bingo_kana}" target="_blank" rel="noopener">open a ready-made kana goal card</a> and change any square, or see <a href="/japanese-study-goals-2027">two study goal cards for 2027</a>.</p>
+        <p class="ny-type">January is also when Japan writes down its goals for the year: <span class="jp" lang="ja">ことしのもくひょう</span> (kotoshi no mokuhyō). Set your 2027 Japanese goals as a bingo card: <a href="{bingo_kana}" target="_blank" rel="noopener">open a ready-made kana goal card</a> and change any square, or see <a href="/japanese-study-goals-2027">two study goal cards for 2027</a>. Every other holiday of the year, from Setsubun to Obon, is on <a href="/japanese-holidays">Japanese holidays 2027</a>.</p>
         <p class="ny-type" id="workbooks">Starting Japanese this year? Learn to write it with a printable workbook: the <a href="/kana-workbook">Kana Workbook</a> for all 214 hiragana and katakana, then the <a href="/n5-kanji-workbook">N5</a> and <a href="/n4-kanji-workbook">N4</a> kanji workbooks.</p>
       </div>
     </section>
@@ -1972,7 +1980,7 @@ def sitemap():
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/n4-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
-            ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
+            ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-holidays", "weekly", "0.8"), ("/setsubun", "weekly", "0.8"), ("/valentines-day-in-japan", "weekly", "0.8"), ("/i-love-you-in-japanese", "monthly", "0.8"), ("/happy-birthday-in-japanese", "monthly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
             ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3"),
             ("/terms", "yearly", "0.3"), ("/refund-policy", "yearly", "0.3")]
@@ -1990,6 +1998,617 @@ def sitemap():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     return [SITE + u for u, _, _ in urls]
+
+
+# --------------------------------------------------------------------------
+# Japanese holidays: hub ( /japanese-holidays ) and guides for single days
+# ( /setsubun, /valentines-day-in-japan, /i-love-you-in-japanese,
+#   /happy-birthday-in-japanese ). One renderer, one stylesheet (/holiday.css).
+# Every December: set HOLIDAY_YEAR to the next year, check the equinox dates
+# against the Cabinet Office list, add the next SETSUBUN_DAY, and rebuild.
+# --------------------------------------------------------------------------
+from datetime import date as _date, timedelta as _td
+
+HOLIDAY_YEAR = 2027
+SETSUBUN_DAY = {2027: 3, 2028: 3, 2029: 2}   # February day (the day before risshun)
+TIDBAT = "https://tidbat.com/"
+HOL_PAGE = "/japanese-holidays"
+SETSUBUN_PAGE = "/setsubun"
+VALENTINE_PAGE = "/valentines-day-in-japan"
+LOVE_PAGE = "/i-love-you-in-japanese"
+BIRTHDAY_PAGE = "/happy-birthday-in-japanese"
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+
+def _nth_monday(y, m, n):
+    d = _date(y, m, 1)
+    d += _td(days=(7 - d.weekday()) % 7)
+    return d + _td(weeks=n - 1)
+
+
+def _equinox(y, base):
+    # Standard approximation used for Japan's equinox days (valid 1980-2099).
+    return int(base + 0.242194 * (y - 1980) - int((y - 1980) / 4))
+
+
+def national_holidays(y):
+    """Japan's 16 national holidays for year y, plus substitute holidays (furikae kyūjitsu)."""
+    days = [
+        (_date(y, 1, 1), "ganjitsu"), (_nth_monday(y, 1, 2), "seijin"), (_date(y, 2, 11), "kenkoku"),
+        (_date(y, 2, 23), "tennou"), (_date(y, 3, _equinox(y, 20.8431)), "shunbun"), (_date(y, 4, 29), "showa"),
+        (_date(y, 5, 3), "kenpou"), (_date(y, 5, 4), "midori"), (_date(y, 5, 5), "kodomo"),
+        (_nth_monday(y, 7, 3), "umi"), (_date(y, 8, 11), "yama"), (_nth_monday(y, 9, 3), "keirou"),
+        (_date(y, 9, _equinox(y, 23.2488)), "shuubun"), (_nth_monday(y, 10, 2), "sports"),
+        (_date(y, 11, 3), "bunka"), (_date(y, 11, 23), "kinrou")]
+    taken = {d for d, _ in days}
+    subs = []
+    for d, _ in days:
+        if d.weekday() == 6:
+            s = d + _td(days=1)
+            while s in taken:
+                s += _td(days=1)
+            taken.add(s)
+            subs.append((s, "furikae"))
+    # A weekday squeezed between two holidays is also a holiday (kokumin no kyūjitsu).
+    for d in sorted(taken):
+        mid = d + _td(days=1)
+        if mid not in taken and mid + _td(days=1) in taken and mid.weekday() != 6:
+            subs.append((mid, "kokumin"))
+    return sorted(days + subs)
+
+
+def _fmt(d):
+    return "%s %d" % (MONTHS[d.month - 1], d.day)
+
+
+def kana_links(text):
+    """Kana characters link to their stroke order pages; everything else stays plain."""
+    out, i = [], 0
+    while i < len(text):
+        two, one = text[i:i + 2], text[i]
+        for k in (two, one):
+            e = BY_H.get(k) or BY_K.get(k)
+            if e:
+                script = "hiragana" if k in BY_H else "katakana"
+                out.append('<a href="%s" title="Stroke order of %s">%s</a>' % (char_url(e, script), k, k))
+                i += len(k)
+                break
+        else:
+            out.append(E(one))
+            i += 1
+    return "".join(out)
+
+
+def say_button(kana):
+    return '<button class="say" type="button" data-say="%s" aria-label="Listen to %s">🔊 Listen</button>' % (E(kana), E(kana))
+
+
+def phrase_cards(phrases):
+    """phrases: (japanese, kana, romaji, english, note)"""
+    cards = []
+    for jp, kana, rom, en, note in phrases:
+        sub = '<span class="ph-kana jp" lang="ja">%s</span>' % kana if kana != jp else ""
+        cards.append('<li class="ph"><span class="ph-jp jp" lang="ja">%s</span>%s<span class="ph-rom">%s</span>'
+                     '<span class="ph-en">%s</span>%s%s</li>'
+                     % (jp, sub, E(rom), en, '<span class="ph-note">%s</span>' % note if note else "", say_button(jp)))
+    return '<ul class="phrases">%s</ul>' % "".join(cards)
+
+
+def write_table(rows):
+    """rows: (script name, text, note). Kana link to their stroke order pages."""
+    trs = "".join('<tr><th scope="row">%s</th><td class="wt-jp jp" lang="ja">%s</td><td>%s</td></tr>'
+                  % (E(s), kana_links(t), n) for s, t, n in rows)
+    return ('<table class="facts wt"><thead><tr><th>Script</th><th>Written</th><th>Notes</th></tr></thead><tbody>%s</tbody></table>'
+            '<p class="wt-tip">Tap any hiragana or katakana character in the table to see its stroke order.</p>' % trs)
+
+
+def hol_word_cards(words):
+    """words: (japanese, kana, romaji, english)"""
+    return '<ul class="hwords">%s</ul>' % "".join(
+        '<li><span class="hw-jp jp" lang="ja">%s</span>%s<span class="hw-rom">%s</span><span class="hw-en">%s</span></li>'
+        % (j, '<span class="hw-kana jp" lang="ja">%s</span>' % k if k != j else "", E(r), E(en)) for j, k, r, en in words)
+
+
+def hol_sheet(sid, label, script, words, theme):
+    WORD_ROMAJI.update({w: r for w, r in words})
+    return tracing_sheet(sid, label, script, [w for w, _ in words], theme)
+
+
+HOL_CSS_FONT = "https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap&text="
+
+
+def holiday_page(c):
+    """Render one holiday or phrase page from a config dict."""
+    from urllib.parse import quote
+    sheet_html, extra = "", '<link rel="stylesheet" href="/holiday.css">'
+    if c.get("sheet"):
+        sid, label, script, words = c["sheet"]
+        chars = "".join(sorted(set("".join(w for w, _ in words))))
+        extra = '<link href="%s%s" rel="stylesheet">\n  %s' % (HOL_CSS_FONT, quote(chars), extra)
+        sheet_html = """
+    <section class="section" id="sheet">
+      <h2>Free printable tracing sheet</h2>
+      <p>Trace the grey characters twice, then write the word on your own, saying it out loud. One A4 page (on US Letter, choose Fit to page).</p>
+      <div class="sheet-grid one">
+%s
+      </div>
+    </section>""" % hol_sheet(sid, label, script, words, c["theme"])
+    jsonld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["title"], "description": c["desc"],
+               "inLanguage": "en", "url": SITE + c["path"], "dateModified": TODAY,
+               "author": {"@type": "Organization", "name": "Hiragana Chart", "url": SITE + "/"}},
+              faq_ld(c["faq"]),
+              breadcrumb([("Hiragana Chart", "/")] + ([("Japanese holidays", HOL_PAGE)] if c["path"] != HOL_PAGE else [])
+                         + [(c["crumb"], c["path"])])]
+    crumb = '<a href="/">Hiragana chart</a> / ' + (
+        '<a href="%s">Japanese holidays</a> / ' % HOL_PAGE if c["path"] != HOL_PAGE else "") + E(c["crumb"])
+    parts = []
+    if c.get("say"):
+        parts.append('<section class="section" id="say">\n      <h2>%s</h2>\n      %s\n      %s\n    </section>'
+                     % (c["say"][0], c["say"][1], phrase_cards(c["say"][2])))
+    if c.get("write"):
+        parts.append('<section class="section" id="write">\n      <h2>%s</h2>\n      %s\n      %s\n    </section>'
+                     % (c["write"][0], c["write"][1], write_table(c["write"][2])))
+    for sid, h2, html_ in c.get("sections", []):
+        parts.append('<section class="section" id="%s">\n      <h2>%s</h2>\n%s\n    </section>' % (sid, h2, html_))
+    if c.get("words"):
+        parts.append('<section class="section" id="words">\n      <h2>%s</h2>\n      %s\n    </section>'
+                     % (c["words"][0], hol_word_cards(c["words"][1])))
+    parts.append(sheet_html)
+    if c.get("related"):
+        parts.append('<section class="section" id="related">\n      <h2>Keep going</h2>\n      <ul class="next-steps">%s</ul>\n    </section>'
+                     % "".join("<li>%s</li>" % r for r in c["related"]))
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in c["faq"])
+    body = """
+<body data-script="hiragana" class="hol-page hol-%(theme)s">
+  %(header)s
+  <main>
+    <section class="hol-hero">
+      <div class="wrap">
+        <p class="crumb no-print">%(crumb)s</p>
+        <p class="hol-kicker">%(kicker)s</p>
+        <p class="hol-big jp" lang="ja">%(big)s</p>
+        <h1>%(h1)s</h1>
+        <div class="hol-answer">
+          <h2>%(ah2)s</h2>
+          <p>%(answer)s</p>
+        </div>
+        <p class="hol-lede">%(lede)s</p>
+      </div>
+    </section>
+    <div class="wrap hol-body">
+    %(parts)s
+    %(promo)s
+    <section class="section" id="faq">
+      <h2>Questions</h2>
+%(faq)s
+    </section>
+    </div>
+  </main>
+  %(footer)s
+  <script src="/nav.js"></script>
+  <script src="/holiday.js"></script>
+</body>
+</html>
+""" % dict(theme=c["theme"], header=HEADER, crumb=crumb, kicker=c["kicker"], big=c["big"], h1=E(c["h1"]),
+           ah2=E(c["answer"][0]), answer=c["answer"][1], lede=c["lede"], parts="\n    ".join(p for p in parts if p),
+           promo=kanji_books_promo(c.get("promo", "Learn to write Japanese, stroke by stroke"), "holiday-" + c["path"].strip("/")),
+           faq=faq, footer=FOOTER)
+    write(c["path"].strip("/") + "/index.html",
+          head(c["title"], c["desc"], c["path"], jsonld, og_alt=c["h1"], extra_meta=extra) + body)
+
+
+# ---- Hub ------------------------------------------------------------------
+# id: (english, japanese, kana, romaji, kind, text, phrase or None, words, link)
+HOL_INFO = {
+    "ganjitsu": ("New Year's Day", "元日", "がんじつ", "ganjitsu", "National holiday",
+                 "The biggest holiday of the year. Most offices close from about December 29 to January 3. Families eat <i>osechi</i> (New Year food in layered boxes), visit a shrine for <i>hatsumōde</i>, the first prayer of the year, and children receive <i>otoshidama</i>, New Year money.",
+                 ("あけましておめでとう", "akemashite omedetō", "Happy New Year"),
+                 [("お正月", "おしょうがつ", "oshōgatsu", "the New Year holidays"), ("初詣", "はつもうで", "hatsumōde", "first shrine visit")],
+                 ("/christmas-in-japanese#new-year", "New Year words and a free tracing sheet")),
+    "seijin": ("Coming of Age Day", "成人の日", "せいじんのひ", "seijin no hi", "National holiday",
+               "Cities hold ceremonies for young people turning 20, and many women wear long-sleeved <i>furisode</i> kimono. The legal age of adulthood became 18 in 2022, but most cities still hold the ceremony at 20.",
+               None, [("成人", "せいじん", "seijin", "adult"), ("振袖", "ふりそで", "furisode", "long-sleeved kimono")], None),
+    "setsubun": ("Setsubun (bean-throwing day)", "節分", "せつぶん", "setsubun", "Tradition, not a day off",
+                 "The day before spring begins on the old calendar. Families throw roasted soybeans to drive out <i>oni</i> (ogres) and invite good luck in, then eat one bean for each year of their age.",
+                 ("鬼は外、福は内", "oni wa soto, fuku wa uchi", "Ogres out, good luck in!"),
+                 [("鬼", "おに", "oni", "ogre, demon"), ("豆まき", "まめまき", "mamemaki", "bean throwing")],
+                 (SETSUBUN_PAGE, "Setsubun guide, words and a free tracing sheet")),
+    "kenkoku": ("National Foundation Day", "建国記念の日", "けんこくきねんのひ", "kenkoku kinen no hi", "National holiday",
+                "Marks the founding of Japan as told in its oldest chronicles, when the legendary first emperor, Jimmu, took the throne.",
+                None, [("建国", "けんこく", "kenkoku", "founding of a country")], None),
+    "valentine": ("Valentine's Day and White Day", "バレンタインデー", "バレンタインデー", "barentain dē", "Popular custom, not a day off",
+                  "In Japan, women give chocolate to men on February 14: <i>honmei choko</i> for a partner or crush, <i>giri choko</i> for coworkers, <i>tomo choko</i> for friends. On White Day, March 14 (ホワイトデー), men give a gift back.",
+                  None, [("本命チョコ", "ほんめいチョコ", "honmei choko", "chocolate for the one you love"), ("ホワイトデー", "ホワイトデー", "howaito dē", "White Day, March 14")],
+                  (VALENTINE_PAGE, "Valentine's Day in Japan: the rules and the words")),
+    "tennou": ("The Emperor's Birthday", "天皇誕生日", "てんのうたんじょうび", "tennō tanjōbi", "National holiday",
+               "The birthday of Emperor Naruhito. The Imperial Palace in Tokyo opens its grounds for the Emperor's public birthday greeting.",
+               None, [("天皇", "てんのう", "tennō", "emperor"), ("誕生日", "たんじょうび", "tanjōbi", "birthday")],
+               (BIRTHDAY_PAGE, "How to say Happy Birthday in Japanese")),
+    "hinamatsuri": ("Hinamatsuri (Girls' Day)", "ひな祭り", "ひなまつり", "hinamatsuri", "Tradition, not a day off",
+                    "Families with daughters display <i>hina</i> dolls of an emperor, empress and their court on red-carpeted steps, and eat <i>chirashi-zushi</i> and diamond-shaped <i>hishi mochi</i>. Tradition says the dolls must be put away soon after, or the daughters will marry late.",
+                    None, [("ひな人形", "ひなにんぎょう", "hina ningyō", "hina dolls"), ("桃の節句", "もものせっく", "momo no sekku", "Peach Festival, another name for the day")], None),
+    "shunbun": ("Vernal Equinox Day", "春分の日", "しゅんぶんのひ", "shunbun no hi", "National holiday",
+                "Day and night are about the same length. Many families visit their ancestors' graves in the week around it, called <i>ohigan</i>.",
+                None, [("春", "はる", "haru", "spring"), ("お彼岸", "おひがん", "ohigan", "equinox week")], None),
+    "hanami": ("Cherry blossom viewing", "お花見", "おはなみ", "ohanami", "Season, not a day off",
+               "From late March in Tokyo, friends and coworkers hold picnics under the cherry trees. The weather news follows the <i>sakura zensen</i>, the cherry blossom front, as it moves north through April and into May in Hokkaido.",
+               None, [("桜", "さくら", "sakura", "cherry blossom"), ("満開", "まんかい", "mankai", "full bloom")], None),
+    "showa": ("Shōwa Day", "昭和の日", "しょうわのひ", "shōwa no hi", "National holiday",
+              "The birthday of Emperor Shōwa (Hirohito) and the first day of Golden Week.", None, [], None),
+    "kenpou": ("Constitution Memorial Day", "憲法記念日", "けんぽうきねんび", "kenpō kinenbi", "National holiday",
+               "Marks the day Japan's postwar constitution took effect in 1947.", None, [], None),
+    "midori": ("Greenery Day", "みどりの日", "みどりのひ", "midori no hi", "National holiday",
+               "A day to enjoy nature. Many parks and gardens are free to enter.", None, [], None),
+    "kodomo": ("Children's Day", "こどもの日", "こどものひ", "kodomo no hi", "National holiday",
+               "The last day of Golden Week. Families fly carp streamers, <i>koinobori</i>, so their children grow up strong like carp swimming upstream, display a samurai helmet, and eat <i>kashiwa mochi</i>.",
+               ("こどものひ", "kodomo no hi", "Children's Day"),
+               [("こいのぼり", "こいのぼり", "koinobori", "carp streamers"), ("柏餅", "かしわもち", "kashiwa mochi", "rice cake in an oak leaf")], None),
+    "tanabata": ("Tanabata (Star Festival)", "七夕", "たなばた", "tanabata", "Tradition, not a day off",
+                 "The legend says two lovers, the stars Orihime and Hikoboshi, are kept apart by the Milky Way and may meet only on the seventh night of the seventh month. People write wishes on strips of colored paper, <i>tanzaku</i>, and hang them on bamboo. Some cities, such as Sendai, celebrate a month later, in August.",
+                 None, [("短冊", "たんざく", "tanzaku", "wish paper"), ("天の川", "あまのがわ", "amanogawa", "the Milky Way"), ("願い事", "ねがいごと", "negaigoto", "a wish")], None),
+    "umi": ("Marine Day", "海の日", "うみのひ", "umi no hi", "National holiday",
+            "A day of thanks for the sea, which falls just as school summer holidays begin.", None, [("海", "うみ", "umi", "sea")], None),
+    "yama": ("Mountain Day", "山の日", "やまのひ", "yama no hi", "National holiday",
+             "Japan's newest national holiday, first held in 2016.", None, [("山", "やま", "yama", "mountain")], None),
+    "obon": ("Obon", "お盆", "おぼん", "obon", "Tradition, not a day off",
+             "In mid-August, people return to their hometowns to welcome the spirits of their ancestors. Towns hold <i>bon odori</i> dances, and on the last night fires and floating lanterns send the spirits back. It is not a national holiday, but many companies close, and trains and highways are at their busiest.",
+             None, [("盆踊り", "ぼんおどり", "bon odori", "Obon dance"), ("帰省", "きせい", "kisei", "going back to your hometown")], None),
+    "keirou": ("Respect for the Aged Day", "敬老の日", "けいろうのひ", "keirō no hi", "National holiday",
+               "A day to honor older people. Towns send gifts to residents who turn 100.", None, [], None),
+    "shuubun": ("Autumnal Equinox Day", "秋分の日", "しゅうぶんのひ", "shūbun no hi", "National holiday",
+                "Day and night are about the same length again, and families visit graves in the autumn <i>ohigan</i> week.",
+                None, [("秋", "あき", "aki", "autumn")], None),
+    "sports": ("Sports Day", "スポーツの日", "スポーツの日", "supōtsu no hi", "National holiday",
+               "Started as Health and Sports Day to remember the opening of the 1964 Tokyo Olympics. Many schools hold their sports festival, <i>undōkai</i>, around this time.",
+               None, [("運動会", "うんどうかい", "undōkai", "school sports day")], None),
+    "halloween": ("Halloween", "ハロウィン", "ハロウィン", "harowin", "Popular custom, not a day off",
+                  "Not a traditional holiday, but costume parties are popular, and crowds in costume fill Tokyo's Shibuya district.",
+                  ("ハッピーハロウィン", "happī harowin", "Happy Halloween"), [], None),
+    "bunka": ("Culture Day", "文化の日", "ぶんかのひ", "bunka no hi", "National holiday",
+              "A day for the arts and learning. The Order of Culture is awarded at the Imperial Palace.", None, [], None),
+    "shichigosan": ("Shichi-Go-San", "七五三", "しちごさん", "shichi-go-san", "Tradition, not a day off",
+                    "The name means seven-five-three. Girls aged 3 and 7 and boys aged 5 (and 3 in some areas) visit a shrine in kimono, usually on a weekend near November 15, and get long sticks of <i>chitose ame</i>, thousand-year candy.",
+                    None, [("千歳飴", "ちとせあめ", "chitose ame", "thousand-year candy")], None),
+    "kinrou": ("Labor Thanksgiving Day", "勤労感謝の日", "きんろうかんしゃのひ", "kinrō kansha no hi", "National holiday",
+               "A day to thank workers, with roots in the old harvest festival, <i>niinamesai</i>.", None, [], None),
+    "christmas": ("Christmas", "クリスマス", "クリスマス", "kurisumasu", "Popular custom, not a day off",
+                  "A night for couples and for fried chicken and strawberry cake, not a family or religious holiday. December 25 is an ordinary working day.",
+                  ("メリークリスマス", "merī kurisumasu", "Merry Christmas"), [],
+                  ("/christmas-in-japanese", "Christmas in Japanese: words, customs and tracing sheets")),
+    "oomisoka": ("New Year's Eve", "大晦日", "おおみそか", "ōmisoka", "Tradition, not a day off",
+                 "Families eat <i>toshikoshi soba</i>, year-crossing noodles, and temple bells ring 108 times at midnight, <i>joya no kane</i>. Before the year ends, people part with よいおとしを (yoi otoshi o), Have a good New Year.",
+                 ("よいおとしを", "yoi otoshi o", "Have a good New Year"), [("年越しそば", "としこしそば", "toshikoshi soba", "year-crossing soba")],
+                 ("/christmas-in-japanese#new-year", "New Year words and a free tracing sheet")),
+    "furikae": ("Substitute holiday", "振替休日", "ふりかえきゅうじつ", "furikae kyūjitsu", "National holiday",
+                "When a national holiday falls on a Sunday, the next weekday is a day off instead.", None, [], None),
+    "kokumin": ("Citizens' Holiday", "国民の休日", "こくみんのきゅうじつ", "kokumin no kyūjitsu", "National holiday",
+                "A weekday between two national holidays becomes a holiday too.", None, [], None),
+}
+
+
+def hub_events(y):
+    ev = [(d, k) for d, k in national_holidays(y)]
+    ev += [(_date(y, 2, SETSUBUN_DAY[y]), "setsubun"), (_date(y, 2, 14), "valentine"), (_date(y, 3, 3), "hinamatsuri"),
+           (_date(y, 7, 7), "tanabata"), (_date(y, 8, 13), "obon"), (_date(y, 10, 31), "halloween"),
+           (_date(y, 11, 15), "shichigosan"), (_date(y, 12, 25), "christmas"), (_date(y, 12, 31), "oomisoka")]
+    return sorted(ev)
+
+
+HUB_WHEN = {"obon": "about August 13–16", "hanami": "late March to early May, by region", "valentine": "February 14 · White Day March 14",
+            "shichigosan": "around November 15", "christmas": "December 24–25"}
+
+
+def hub_section(k, d=None):
+    en, jp, kana, rom, kind, text, phrase, words, link = HOL_INFO[k]
+    when = HUB_WHEN.get(k) or ("%s, %s" % (_fmt(d), WEEKDAYS[d.weekday()]) if d else "")
+    reading = '<span class="hs-kana jp" lang="ja">%s</span> ' % kana if kana != jp else ""
+    bits = ['<article class="hs" id="%s">' % k,
+            '<h3><span class="hs-jp jp" lang="ja">%s</span> %s</h3>' % (jp, E(en)),
+            '<p class="hs-meta">%s<span class="hs-rom">%s</span> · %s · <span class="hs-kind">%s</span></p>' % (reading, E(rom), E(when), E(kind)),
+            "<p>%s</p>" % text]
+    if phrase:
+        bits.append('<p class="hs-say"><span class="jp" lang="ja">%s</span> <span class="hs-rom">%s</span> = %s %s</p>'
+                    % (phrase[0], E(phrase[1]), E(phrase[2]), say_button(phrase[0])))
+    if words:
+        bits.append(hol_word_cards(words))
+    if link:
+        bits.append('<p class="hs-more"><a href="%s">%s →</a></p>' % (link[0], E(link[1])))
+    bits.append("</article>")
+    return "\n        ".join(bits)
+
+
+HUB_FAQ = [
+    ("How many public holidays does Japan have?",
+     "Japan has 16 national holidays (国民の祝日, kokumin no shukujitsu). When one falls on a Sunday, the next weekday is a substitute holiday, so most years have 16 to 18 days off."),
+    ("What happens when a Japanese holiday falls on a Sunday?",
+     "The next weekday that is not already a holiday becomes a day off, called 振替休日 (furikae kyūjitsu). A holiday on a Saturday is not moved."),
+    ("What is Golden Week in Japan?",
+     "Four national holidays close together: Shōwa Day (April 29), Constitution Memorial Day (May 3), Greenery Day (May 4) and Children's Day (May 5). Many people take the days between off as well, so it is the busiest travel week of the year."),
+    ("Is Christmas a holiday in Japan?",
+     "No. December 25 is a normal working day. Christmas is a popular celebration, but the big family holiday is New Year, from about December 29 to January 3. See <a href=\"/christmas-in-japanese\">Christmas in Japanese</a>."),
+    ("What is the Japanese word for holiday?",
+     "A public holiday is 祝日 (しゅくじつ, shukujitsu). A day off is 休み (やすみ, yasumi), and a festival is 祭り (まつり, matsuri)."),
+    ("Are Setsubun, Hinamatsuri, Tanabata and Obon days off?",
+     "No. They are traditional festivals, not national holidays. Obon is not official, but many companies close for a few days in mid-August."),
+]
+
+
+def holidays_hub():
+    y = HOLIDAY_YEAR
+    ev = hub_events(y)
+    rows = []
+    for d, k in ev:
+        en, jp, kana, rom, kind, *_ = HOL_INFO[k]
+        off = kind == "National holiday"
+        rows.append('<tr class="%s"><td>%s</td><td>%s</td><td>%s</td><td class="jp" lang="ja">%s</td><td>%s</td><td>%s</td></tr>'
+                    % ("off" if off else "", _fmt(d), WEEKDAYS[d.weekday()][:3],
+                       E(en) if k in ("furikae", "kokumin") else '<a href="#%s">%s</a>' % (k, E(en)), jp, E(rom),
+                       "Day off" if off else "Not a day off"))
+    nat = [d for d, k in national_holidays(y)]
+    seasons = [("winter", "Winter: January and February", [1, 2]), ("spring", "Spring: March to May", [3, 4, 5]),
+               ("summer", "Summer: July and August", [7, 8]), ("autumn", "Autumn: September to November", [9, 10, 11]),
+               ("december", "December", [12])]
+    secs = []
+    for sid, h2, months in seasons:
+        items = [(d, k) for d, k in ev if d.month in months and k not in ("furikae", "kokumin")]
+        if sid == "spring":
+            items.append((_date(y, 3, 28), "hanami"))
+            items.sort()
+        body = "\n        ".join(hub_section(k, d) for d, k in items)
+        if sid == "spring":
+            body += ('\n        <p class="hs-gw">April 29 to May 5 is <b>Golden Week</b> (ゴールデンウィーク, gōruden wīku): '
+                     'Shōwa Day, Constitution Memorial Day, Greenery Day and Children&#39;s Day in one week.</p>')
+        secs.append((sid, h2, '      <div class="hs-list">\n        %s\n      </div>' % body))
+    cal = ('      <p>National holidays are days off for schools, banks and most offices. Festivals and customs are marked "not a day off".</p>\n'
+           '      <div class="table-scroll"><table class="facts hol-cal"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>Japanese</th><th>Romaji</th><th></th></tr></thead>'
+           '<tbody>%s</tbody></table></div>\n'
+           '      <p class="wt-tip">Dates follow Japan&#39;s Act on National Holidays. The equinox days are fixed each February by the government for the following year.</p>' % "".join(rows))
+    words = ("Holiday words in Japanese", [("祝日", "しゅくじつ", "shukujitsu", "public holiday"), ("休み", "やすみ", "yasumi", "day off, break"),
+                                       ("祭り", "まつり", "matsuri", "festival"), ("連休", "れんきゅう", "renkyū", "a run of days off"),
+                                       ("お正月", "おしょうがつ", "oshōgatsu", "New Year"), ("年中行事", "ねんじゅうぎょうじ", "nenjū gyōji", "yearly events")])
+    holiday_page(dict(
+        path=HOL_PAGE, theme="hub", crumb="Japanese holidays",
+        title="Japanese Holidays %d: Dates, Names in Japanese & Traditions" % y,
+        desc=("All Japanese holidays and festivals in %d with dates, the name of each day in hiragana, kanji and romaji, "
+              "and what people do: New Year, Setsubun, Golden Week, Tanabata, Obon and more." % y),
+        h1="Japanese Holidays and Festivals %d" % y, kicker="Calendar · %d days off in %d" % (len(nat), y),
+        big="しゅくじつ・まつり",
+        answer=("How many holidays does Japan have?",
+                "Japan has 16 national holidays, and in %d there are %d days off in all, counting substitute holidays. "
+                "The three big holiday seasons are New Year (おしょうがつ, oshōgatsu), Golden Week at the start of May, "
+                "and Obon in mid-August." % (y, len(nat))),
+        lede="Below: the %d calendar, then every holiday and festival with its name in Japanese, what people do, and a word or phrase to say. Tap 🔊 to hear it." % y,
+        sections=[("calendar", "Japanese holidays %d: the calendar" % y, cal)] + secs,
+        words=words, faq=HUB_FAQ, promo="Learn to read the holiday names yourself",
+        related=['<a href="/">Hiragana chart</a>: every name on this page is written in hiragana, with audio and stroke order.',
+                 '<a href="/kanji-to-hiragana">Kanji to hiragana converter</a>: paste any holiday name to see how it is read.',
+                 '<a href="%s">Setsubun</a>, <a href="%s">Valentine&#39;s Day in Japan</a> and <a href="/christmas-in-japanese">Christmas in Japanese</a>: full guides with free tracing sheets.' % (SETSUBUN_PAGE, VALENTINE_PAGE)]))
+
+
+# ---- Setsubun -------------------------------------------------------------
+EHO = {0: "west-southwest (西南西)", 5: "west-southwest (西南西)", 1: "south-southeast (南南東)", 3: "south-southeast (南南東)",
+       6: "south-southeast (南南東)", 8: "south-southeast (南南東)", 2: "north-northwest (北北西)", 7: "north-northwest (北北西)",
+       4: "east-northeast (東北東)", 9: "east-northeast (東北東)"}
+
+
+def setsubun_page():
+    y = HOLIDAY_YEAR
+    d = _date(y, 2, SETSUBUN_DAY[y])
+    when = "%s, %s" % (_fmt(d), WEEKDAYS[d.weekday()])
+    holiday_page(dict(
+        path=SETSUBUN_PAGE, theme="setsubun", crumb="Setsubun",
+        title="Setsubun %d: Oni wa Soto, Fuku wa Uchi (Japan's Bean-Throwing Day)" % y,
+        desc=("Setsubun is on %s %d. What to shout (鬼は外、福は内, oni wa soto, fuku wa uchi), how to write it in hiragana and kanji, "
+              "bean throwing, ehomaki, and a free tracing sheet." % (when, y)),
+        h1="Setsubun: Japan's Bean-Throwing Day (%s, %d)" % (_fmt(d), y), kicker="👹 Tradition · %s, %d" % (when, y),
+        big="鬼は外！福は内！",
+        answer=("What is Setsubun?",
+                "Setsubun (節分, せつぶん) is the day before spring begins on the old Japanese calendar. In %d it falls on %s. "
+                "Families throw roasted soybeans at someone dressed as an <i>oni</i>, an ogre, and shout "
+                "<span class=\"jp\" lang=\"ja\">鬼は外！福は内！</span> (oni wa soto, fuku wa uchi): Ogres out, good luck in! "
+                "It is a tradition, not a day off." % (y, when)),
+        lede="Learn the chant, how to read it (the は is said <b>wa</b>), the words for the day, and print a tracing sheet for the bean throwing.",
+        say=("How to say it", "<p>Shout the first line as you throw beans out of the door or window, then the second line as you throw them inside.</p>",
+             [("鬼は外！", "おにはそと", "oni wa soto!", "Ogres out!", "鬼 (おに, oni) is an ogre or demon; 外 (そと, soto) means outside."),
+              ("福は内！", "ふくはうち", "fuku wa uchi!", "Good luck in!", "福 (ふく, fuku) is good fortune; 内 (うち, uchi) means inside, or home."),
+              ("節分", "せつぶん", "setsubun", "Setsubun", "Literally division of the seasons.")]),
+        write=("How to write it in hiragana and kanji",
+               "<p>Why is は read <b>wa</b> here? When は is the topic particle, it is pronounced wa, even though the character is ha. It is the same は as in こんにちは (konnichiwa). The kana spelling stays は, so in hiragana the chant is written おにはそと.</p>",
+               [("Hiragana", "おにはそと、ふくはうち", "What children write. Each character is on the <a href=\"/\">hiragana chart</a>."),
+                ("Kanji", "鬼は外、福は内", "How adults write it: 鬼 ogre, 外 outside, 福 luck, 内 inside."),
+                ("Hiragana", "せつぶん", "Setsubun, said se-tsu-bu-n."),
+                ("Kanji", "節分", "節 season, joint; 分 divide."),
+                ("Katakana", "オニ", "Sometimes used for the ogre on posters and packets of beans.")]),
+        sections=[("customs", "What people do on Setsubun", """      <ol class="wb-steps">
+        <li><strong>Mamemaki, throwing beans.</strong> Roasted soybeans called 福豆 (ふくまめ, fukumame) are thrown out of the house and inside it. At home, a parent often wears an ogre mask. Big temples and shrines hold events where celebrities throw beans to the crowd.</li>
+        <li><strong>Eating your age in beans.</strong> Afterwards, eat one bean for each year of your age (年の数, としのかず, toshi no kazu), or one more in some regions, for good health in the year ahead.</li>
+        <li><strong>Ehōmaki, the lucky-direction roll.</strong> A thick sushi roll eaten whole and in silence while facing the year's lucky direction, 恵方 (えほう, ehō). The lucky direction for %d is %s.</li>
+        <li><strong>Hiiragi iwashi.</strong> Some homes hang a holly sprig with a grilled sardine head by the door: ogres are said to hate the sharp leaves and the smell.</li>
+      </ol>
+      <p>Why February? The next day is 立春 (りっしゅん, risshun), the first day of spring on the old calendar, and Setsubun clears away bad luck before the new season. It is usually February 3, and some years February 2.</p>""" % (y, EHO[y % 10]))],
+        words=("Setsubun words", [("節分", "せつぶん", "setsubun", "Setsubun"), ("鬼", "おに", "oni", "ogre, demon"),
+                                  ("豆まき", "まめまき", "mamemaki", "bean throwing"), ("福豆", "ふくまめ", "fukumame", "lucky roasted soybeans"),
+                                  ("福", "ふく", "fuku", "good luck"), ("恵方巻き", "えほうまき", "ehōmaki", "lucky-direction sushi roll"),
+                                  ("恵方", "えほう", "ehō", "the year's lucky direction"), ("立春", "りっしゅん", "risshun", "first day of spring"),
+                                  ("お面", "おめん", "omen", "mask")]),
+        sheet=("sheet-setsubun", "Setsubun words in hiragana", "hiragana",
+               [("おにはそと", "oni wa soto"), ("ふくはうち", "fuku wa uchi"), ("まめまき", "mamemaki"), ("せつぶん", "setsubun"), ("えほうまき", "ehōmaki")]),
+        faq=[("When is Setsubun %d?" % y, "%s, %d. Setsubun is the day before 立春 (risshun), the start of spring on the old calendar, so it is usually February 3 and some years February 2." % (when, y)),
+             ("What do you shout on Setsubun?", "鬼は外！福は内！ (おにはそと、ふくはうち, oni wa soto, fuku wa uchi), which means Ogres out! Good luck in!"),
+             ("Why is は read wa in oni wa soto?", "は is the topic particle here, and the particle は is always pronounced wa. The spelling stays は, just like in こんにちは (konnichiwa)."),
+             ("Is Setsubun a holiday in Japan?", "No. Schools and offices are open. Families throw beans in the evening, and temples and shrines hold events during the day."),
+             ("What is ehomaki?", "恵方巻き (えほうまき, ehōmaki) is a thick, uncut sushi roll eaten on Setsubun while facing the year's lucky direction. For %d the direction is %s." % (y, EHO[y % 10])),
+             ("How do you write Setsubun in Japanese?", "In kanji 節分, in hiragana せつぶん (se-tsu-bu-n).")],
+        promo="Learn to write 鬼 and 福 and the rest of the kanji",
+        related=['<a href="%s">Japanese holidays %d</a>: every holiday and festival of the year.' % (HOL_PAGE, y),
+                 '<a href="%s">Valentine&#39;s Day in Japan</a>, eleven days later.' % VALENTINE_PAGE,
+                 'Type it yourself with the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>onihasoto</code>.']))
+
+
+# ---- Valentine's Day --------------------------------------------------------
+def valentine_page():
+    holiday_page(dict(
+        path=VALENTINE_PAGE, theme="valentine", crumb="Valentine's Day in Japan",
+        title="Valentine's Day in Japan: Chocolate, White Day & Japanese Words",
+        desc=("How Valentine's Day works in Japan: women give chocolate on February 14 (honmei, giri and tomo choco), "
+              "men give back on White Day, March 14. Plus how to say Happy Valentine's Day in Japanese."),
+        h1="Valentine's Day in Japan", kicker="💝 February 14 · White Day March 14", big="ハッピーバレンタイン",
+        answer=("How is Valentine's Day celebrated in Japan?",
+                "In Japan, women give chocolate to men on February 14. One month later, on White Day (ホワイトデー, howaito dē, March 14), "
+                "men give a gift back. Valentine's Day in Japanese is バレンタインデー (barentain dē), and Happy Valentine's Day is "
+                "ハッピーバレンタイン (happī barentain)."),
+        lede="The kinds of chocolate and what each one means, White Day, the words to use, and how to tell someone you like them.",
+        say=("How to say Happy Valentine's Day in Japanese", "<p>The first two come from English, so they are written in katakana.</p>",
+             [("ハッピーバレンタイン", "ハッピーバレンタイン", "happī barentain", "Happy Valentine's Day", "Common on cards and in shops."),
+              ("バレンタインデー", "バレンタインデー", "barentain dē", "Valentine's Day", ""),
+              ("好きです", "すきです", "suki desu", "I like you (the usual way to confess)", "See <a href=\"%s\">I love you in Japanese</a>." % LOVE_PAGE),
+              ("付き合ってください", "つきあってください", "tsukiatte kudasai", "Please go out with me", "")]),
+        sections=[("chocolate", "The kinds of Valentine's chocolate", """      <table class="facts"><thead><tr><th>Chocolate</th><th>Given to</th><th>What it means</th></tr></thead><tbody>
+        <tr><th scope="row"><span class="jp" lang="ja">本命チョコ</span><br>honmei choko</th><td>A partner or crush</td><td>True feelings. Often handmade, 手作り (てづくり, tezukuri), or the most expensive box.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">義理チョコ</span><br>giri choko</th><td>Coworkers, a boss</td><td>Obligation chocolate, given out of politeness. Less common now: many offices have stopped it.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">友チョコ</span><br>tomo choko</th><td>Friends</td><td>Friendship chocolate, swapped between friends, especially at school.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">自分チョコ</span><br>jibun choko</th><td>Yourself</td><td>A treat for yourself, from the special chocolate on sale only in February.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">逆チョコ</span><br>gyaku choko</th><td>A woman, from a man</td><td>Reverse chocolate: a man gives on Valentine&#39;s Day instead of waiting for White Day.</td></tr>
+      </tbody></table>"""),
+                  ("white-day", "White Day: March 14", """      <p>White Day, ホワイトデー (howaito dē), is the answer to Valentine&#39;s Day. Men who got chocolate give a gift back: cookies, white chocolate, candy, flowers or jewelry. A popular joke rule is 三倍返し (さんばいがえし, sanbai gaeshi), "give back three times as much". The day started in Japan in the late 1970s and spread to South Korea, Taiwan and China.</p>
+      <p>To thank someone for chocolate, say ありがとう (arigatō), or チョコ、ありがとう (choko, arigatō): Thanks for the chocolate.</p>"""),
+                  ("tidbat", "See a real Japanese Valentine's site", """      <p>Want to read Japanese in context? Our sister site <a href="%s">Tidbat</a> is a Valentine&#39;s site in English, Spanish, Thai and Japanese, with confession ideas, date ideas, love letters and a couple quiz. Switch it to 日本語 and practice reading words like 告白 (kokuhaku, confession), デート (dēto, date) and ラブレター (rabu retā, love letter).</p>""" % TIDBAT)],
+        words=("Valentine's words", [("バレンタインデー", "バレンタインデー", "barentain dē", "Valentine's Day"), ("ホワイトデー", "ホワイトデー", "howaito dē", "White Day"),
+                                     ("チョコ", "チョコ", "choko", "chocolate (short for チョコレート)"), ("本命", "ほんめい", "honmei", "the one you really love"),
+                                     ("義理", "ぎり", "giri", "obligation"), ("告白", "こくはく", "kokuhaku", "confessing your feelings"),
+                                     ("手作り", "てづくり", "tezukuri", "handmade"), ("恋人", "こいびと", "koibito", "boyfriend or girlfriend"),
+                                     ("片思い", "かたおもい", "kataomoi", "a crush (one-sided love)"), ("お返し", "おかえし", "okaeshi", "a return gift")]),
+        sheet=("sheet-valentine", "Valentine's words in katakana", "katakana",
+               [("バレンタイン", "barentain"), ("ホワイトデー", "howaito dē"), ("チョコレート", "chokorēto"), ("プレゼント", "purezento"), ("ハート", "hāto")]),
+        faq=[("Do men give gifts on Valentine's Day in Japan?", "Traditionally no: women give chocolate on February 14, and men give a gift back on White Day, March 14. Some men now give 逆チョコ (gyaku choko), reverse chocolate, on Valentine's Day."),
+             ("What is White Day in Japan?", "March 14, one month after Valentine's Day, when men give gifts to the women who gave them chocolate. It is called ホワイトデー (howaito dē)."),
+             ("What is giri choco?", "義理チョコ (giri choko) is obligation chocolate, given to coworkers or a boss out of politeness, not love. Many people and companies have stopped the custom."),
+             ("How do you say Happy Valentine's Day in Japanese?", "ハッピーバレンタイン (happī barentain), written in katakana because it comes from English."),
+             ("Is Valentine's Day a holiday in Japan?", "No. It is a popular custom, and schools and offices are open."),
+             ("How do you confess on Valentine's Day in Japanese?", "The usual words are 好きです (suki desu), I like you, and 付き合ってください (tsukiatte kudasai), please go out with me. See <a href=\"%s\">I love you in Japanese</a> for more." % LOVE_PAGE)],
+        promo="Write your own Valentine in Japanese",
+        related=['<a href="%s">I love you in Japanese</a>: 好き, 大好き and 愛してる, and when to use each.' % LOVE_PAGE,
+                 '<a href="/katakana-chart">Katakana chart</a>: バレンタイン and ホワイトデー are written in katakana.',
+                 '<a href="%s">Japanese holidays %d</a>: what comes next.' % (HOL_PAGE, HOLIDAY_YEAR)]))
+
+
+# ---- I love you -------------------------------------------------------------
+def love_page():
+    holiday_page(dict(
+        path=LOVE_PAGE, theme="love", crumb="I love you in Japanese",
+        title="I Love You in Japanese: Hiragana, Katakana & Kanji",
+        desc=("How to say I love you in Japanese: 愛してる (aishiteru), 好き (suki) and 大好き (daisuki), what each one means, "
+              "how to write them in hiragana, katakana and kanji, with audio and a free tracing sheet."),
+        h1="I Love You in Japanese", kicker="♥ Phrase guide · with audio", big="愛してる",
+        answer=("How do you say I love you in Japanese?",
+                "I love you in Japanese is 愛してる (あいしてる, <b>aishiteru</b>). But it is a heavy word that many couples rarely say. "
+                "Day to day, Japanese people say 好き (すき, <b>suki</b>), I like you, or 大好き (だいすき, <b>daisuki</b>), I really like you, "
+                "which mean love when said to a partner."),
+        lede="The ways to say it from light to deep, how to write each one, how to answer, and what to say to family and friends.",
+        say=("Ways to say I love you, from light to deep", "<p>Tap 🔊 to hear each one. The polite forms end in です (desu) or います (imasu).</p>",
+             [("好きです", "すきです", "suki desu", "I like you / I love you", "The standard confession. Polite, and the most common."),
+              ("好き", "すき", "suki", "I like you (casual)", "Between partners, this already means I love you."),
+              ("大好き", "だいすき", "daisuki", "I really like you; I love you", "Also for family, friends, pets and food: ラーメン大好き!"),
+              ("愛してる", "あいしてる", "aishiteru", "I love you (deep)", "Serious and rare in daily life: weddings, films, songs."),
+              ("愛しています", "あいしています", "aishite imasu", "I love you (polite)", "The polite form of 愛してる."),
+              ("恋してる", "こいしてる", "koishiteru", "I'm in love", "Mostly in songs and stories.")]),
+        write=("How to write I love you in hiragana, katakana and kanji",
+               "<p>Japanese normally writes 愛してる with one kanji, 愛 (あい, ai, love), followed by hiragana. 好 is made of 女 (woman) and 子 (child).</p>",
+               [("Hiragana", "あいしてる", "a-i-shi-te-ru. Five sounds, each on the <a href=\"/\">hiragana chart</a>."),
+                ("Kanji + hiragana", "愛してる", "The usual spelling."),
+                ("Katakana", "アイシテル", "Used for effect, in song titles and manga."),
+                ("Hiragana", "だいすき", "da-i-su-ki. In speech the u is almost silent: dai-ski."),
+                ("Kanji + hiragana", "大好き", "大 big, 好 like."),
+                ("Hiragana", "すきです", "su-ki-de-su. Said like ski-dess.")]),
+        sections=[("reply", "How to answer I love you", """      <table class="facts"><tbody>
+        <tr><th scope="row"><span class="jp" lang="ja">私も</span> (watashi mo)</th><td>Me too. Anyone can say it.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">僕も</span> (boku mo)</th><td>Me too, said by men.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">私も好き</span> (watashi mo suki)</th><td>I like you too.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">ありがとう</span> (arigatō)</th><td>Thank you: a kind answer if you do not feel the same.</td></tr>
+      </tbody></table>"""),
+                  ("family", "Saying it to family and friends", """      <p>Japanese has no everyday phrase like the English "love you" at the end of a call. To show love to family or friends, people say 大好き (daisuki): お母さん、大好き (okāsan, daisuki), I love you, Mom. Saying 愛してる to a friend would sound strange.</p>
+      <p>Love itself is 愛 (あい, ai), and romantic love is 恋 (こい, koi). A boyfriend or girlfriend is 恋人 (こいびと, koibito), or 彼氏 (かれし, kareshi) and 彼女 (かのじょ, kanojo).</p>""")],
+        words=("Love words in Japanese", [("愛", "あい", "ai", "love"), ("恋", "こい", "koi", "romantic love"), ("好き", "すき", "suki", "like, love"),
+                                         ("大好き", "だいすき", "daisuki", "really like, love"), ("恋人", "こいびと", "koibito", "partner"),
+                                         ("彼氏", "かれし", "kareshi", "boyfriend"), ("彼女", "かのじょ", "kanojo", "girlfriend"),
+                                         ("告白", "こくはく", "kokuhaku", "confession of love"), ("片思い", "かたおもい", "kataomoi", "a crush")]),
+        sheet=("sheet-love", "I love you in hiragana", "hiragana",
+               [("あいしてる", "aishiteru"), ("だいすき", "daisuki"), ("すきです", "suki desu"), ("わたしも", "watashi mo"), ("ありがとう", "arigatō")]),
+        faq=[("How do you say I love you in Japanese?", "愛してる (あいしてる, aishiteru). In daily life most people say 好き (suki) or 大好き (daisuki) instead, which also mean I love you between partners."),
+             ("Do Japanese people say aishiteru?", "Rarely. 愛してる sounds very serious, so it is saved for big moments and is common in songs and dramas. Couples usually say 好き or 大好き."),
+             ("How do you write I love you in hiragana?", "あいしてる (aishiteru). With kanji it is 愛してる. 大好き in hiragana is だいすき."),
+             ("What is the kanji for love?", "愛 (あい, ai) is love in general. 恋 (こい, koi) is romantic love, as in 恋人 (koibito), a partner."),
+             ("How do you say I love you too in Japanese?", "私も (watashi mo), me too, or 私も好き (watashi mo suki). Men often say 僕も (boku mo)."),
+             ("How do you say I love you to a friend in Japanese?", "Say 大好き (daisuki). It is warm without being romantic, and is used for friends, family and even favorite foods.")],
+        promo="Write 愛 and 好 yourself, stroke by stroke",
+        related=['<a href="%s">Valentine&#39;s Day in Japan</a>: who gives chocolate to whom, and White Day.' % VALENTINE_PAGE,
+                 '<a href="%s">Happy Birthday in Japanese</a>.' % BIRTHDAY_PAGE,
+                 '<a href="/japanese-keyboard">Japanese keyboard</a>: type <code>aishiteru</code> to write あいしてる.']))
+
+
+# ---- Happy birthday ---------------------------------------------------------
+def birthday_page():
+    holiday_page(dict(
+        path=BIRTHDAY_PAGE, theme="birthday", crumb="Happy Birthday in Japanese",
+        title="Happy Birthday in Japanese: Hiragana, Kanji & How to Say It",
+        desc=("How to say Happy Birthday in Japanese: お誕生日おめでとう (otanjōbi omedetō), polite and casual forms, "
+              "how to write it in hiragana and kanji, birthday card messages and the birthday song, with audio."),
+        h1="Happy Birthday in Japanese", kicker="🎂 Phrase guide · with audio", big="お誕生日おめでとう",
+        answer=("How do you say Happy Birthday in Japanese?",
+                "Happy Birthday in Japanese is お誕生日おめでとう (おたんじょうびおめでとう, <b>otanjōbi omedetō</b>). "
+                "To a teacher, a boss or someone older, add ございます: お誕生日おめでとうございます (otanjōbi omedetō gozaimasu)."),
+        lede="Casual and polite ways to say it, how to write it in hiragana and kanji, messages for a card, and how Japan sings the birthday song.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("お誕生日おめでとう", "おたんじょうびおめでとう", "otanjōbi omedetō", "Happy birthday", "Friends and family."),
+              ("お誕生日おめでとうございます", "おたんじょうびおめでとうございます", "otanjōbi omedetō gozaimasu", "Happy birthday (polite)", "Teachers, bosses, people you have just met."),
+              ("誕生日おめでとう", "たんじょうびおめでとう", "tanjōbi omedetō", "Happy birthday (casual)", "Close friends, without the polite お."),
+              ("おめでとう！", "おめでとう", "omedetō!", "Congratulations! / Happy birthday!", "On its own, when everyone knows why."),
+              ("ハッピーバースデー", "ハッピーバースデー", "happī bāsudē", "Happy birthday (from English)", "Common on cakes, cards and balloons.")]),
+        write=("How to write Happy Birthday in hiragana and kanji",
+               "<p>誕生日 (たんじょうび) means birthday: 誕 birth, 生 life, 日 day. The お in front makes it polite, and おめでとう means congratulations.</p>",
+               [("Hiragana", "おたんじょうびおめでとう", "o-ta-n-jo-u-bi o-me-de-to-u. じょ is one sound, jo."),
+                ("Kanji + hiragana", "お誕生日おめでとう", "How adults write it on a card."),
+                ("Katakana", "ハッピーバースデー", "The English phrase in katakana."),
+                ("Hiragana", "たんじょうび", "Birthday on its own.")]),
+        sections=[("song", "The birthday song in Japan", """      <p>Japan sings the English song, to the same tune, with Japanese sounds: ハッピーバースデートゥーユー (happī bāsudē tū yū). For the third line, put in the person's name with ちゃん (chan) or くん (kun) for a child, or さん (san). Then everyone says おめでとう！ and claps as the candles, ろうそく (rōsoku), are blown out.</p>
+      <p>A birthday cake is usually a white strawberry shortcake, いちごのショートケーキ (ichigo no shōtokēki).</p>"""),
+                  ("card", "Messages for a birthday card", """      <table class="facts"><tbody>
+        <tr><th scope="row"><span class="jp" lang="ja">すてきな一年になりますように</span></th><td>sutekina ichinen ni narimasu yō ni: I hope you have a wonderful year.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">いつもありがとう</span></th><td>itsumo arigatō: Thanks for always being there.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">これからもよろしくね</span></th><td>kore kara mo yoroshiku ne: Here's to many more years together (friendly).</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">遅くなったけど、お誕生日おめでとう</span></th><td>osoku natta kedo, otanjōbi omedetō: Happy belated birthday.</td></tr>
+      </tbody></table>"""),
+                  ("ask", "Asking about birthdays", """      <table class="facts"><tbody>
+        <tr><th scope="row"><span class="jp" lang="ja">誕生日はいつですか</span></th><td>tanjōbi wa itsu desu ka: When is your birthday?</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">何歳になりましたか</span></th><td>nansai ni narimashita ka: How old are you now? (Ask only friends.)</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">二十歳</span> (はたち)</th><td>hatachi: 20 years old, a special reading for a special birthday.</td></tr>
+      </tbody></table>""")],
+        words=("Birthday words", [("誕生日", "たんじょうび", "tanjōbi", "birthday"), ("おめでとう", "おめでとう", "omedetō", "congratulations"),
+                                  ("ケーキ", "ケーキ", "kēki", "cake"), ("プレゼント", "プレゼント", "purezento", "present"),
+                                  ("ろうそく", "ろうそく", "rōsoku", "candle"), ("お祝い", "おいわい", "oiwai", "celebration"),
+                                  ("〜歳", "〜さい", "-sai", "… years old"), ("誕生日会", "たんじょうびかい", "tanjōbikai", "birthday party")]),
+        sheet=("sheet-birthday", "Happy Birthday in hiragana", "hiragana",
+               [("おたんじょうび", "otanjōbi"), ("おめでとう", "omedetō"), ("ございます", "gozaimasu"), ("ありがとう", "arigatō"), ("たんじょうび", "tanjōbi")]),
+        faq=[("How do you say Happy Birthday in Japanese?", "お誕生日おめでとう (おたんじょうびおめでとう, otanjōbi omedetō). The polite form is お誕生日おめでとうございます (otanjōbi omedetō gozaimasu)."),
+             ("How do you write Happy Birthday in hiragana?", "おたんじょうびおめでとう. With kanji: お誕生日おめでとう."),
+             ("What is the polite way to say Happy Birthday in Japanese?", "Add ございます: お誕生日おめでとうございます. Use it with teachers, bosses and older people."),
+             ("Do Japanese people sing Happy Birthday?", "Yes, the English song to the same tune, sung as ハッピーバースデートゥーユー (happī bāsudē tū yū)."),
+             ("How do you say Happy belated birthday in Japanese?", "遅くなったけど、お誕生日おめでとう (osoku natta kedo, otanjōbi omedetō): It's late, but happy birthday."),
+             ("How do you say thank you when someone says Happy Birthday?", "ありがとう (arigatō), or ありがとうございます (arigatō gozaimasu) to be polite.")],
+        promo="Write a birthday card in Japanese",
+        related=['<a href="%s">I love you in Japanese</a>.' % LOVE_PAGE,
+                 '<a href="%s">Japanese holidays %d</a>, including the Emperor&#39;s Birthday.' % (HOL_PAGE, HOLIDAY_YEAR),
+                 '<a href="/japanese-keyboard">Japanese keyboard</a>: type <code>otanjoubiomedetou</code>.']))
+
+
+def holiday_pages():
+    holidays_hub()
+    setsubun_page()
+    valentine_page()
+    love_page()
+    birthday_page()
 
 
 # --------------------------------------------------------------------------
@@ -2515,6 +3134,7 @@ def main():
     n5_workbook_page()
     n4_workbook_page()
     christmas_page()
+    holiday_pages()
     goals_page()
     kanji_to_hiragana_page()
     legal_pages()
