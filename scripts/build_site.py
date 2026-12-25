@@ -404,6 +404,10 @@ SOKUON = """      <p class="sokuon-examples">
       </p>"""
 
 
+K2H_CHART_NOTE = ('\n    <p class="chart-note no-print">Found a kanji you can\'t read? Paste it into the '
+                  '<a href="/kanji-to-hiragana">kanji to hiragana converter</a> to see its reading.</p>')
+
+
 def chart_page(script):
     s = SCRIPTS[script]
     name = s["name"]
@@ -488,7 +492,7 @@ def chart_page(script):
         {ygrid}
       </div>
       <p class="no-print actions"><a class="quiz-cta" href="{quiz}#yoon">Quiz this set</a> <a href="/yoon-chart">Yoon chart: all 36 combinations in hiragana and katakana</a></p>
-    </section>
+    </section>{k2h_note}
     <section class="section printable" id="table">
       <h2>Printable {name} chart</h2>
       <p class="no-print"><button class="print" id="print" type="button">Print this table</button></p>
@@ -537,6 +541,7 @@ def chart_page(script):
            first_url=char_url(first, script), first_kana=kana(first, script),
            grid=grid_html(basic, script), dgrid=grid_html(dak, script), ygrid=grid_html(yoon, script),
            dak_note=dak_note, yoon_note=yoon_note, rows=table_rows(script),
+           k2h_note=K2H_CHART_NOTE if script == "hiragana" else "",
            links=stroke_links(script), faq=faq_body, footer=FOOTER,
            kya=to_script("き", script) + to_script("ゃ", script), sho=to_script("し", script) + to_script("ょ", script),
            pair="ね, れ, and わ" if script == "hiragana" else "シ and ツ", name_l=name.lower(),
@@ -1048,6 +1053,7 @@ def keyboard_page():
         <div class="kb-fnrow">{fn}</div>
       </div>
     </section>
+    <p class="kb-k2h">Typed or pasted a word with kanji? Use the <a href="/kanji-to-hiragana">kanji to hiragana converter</a> to check how it is read.</p>
 
     <section class="section">
       <h2>How to type Japanese with romaji</h2>
@@ -1368,6 +1374,7 @@ def n5_workbook_page():
     <section class="section" id="inside">
       <h2>What's inside</h2>
       <p>Every kanji page has the same layout, so after the first page you know exactly what to do.</p>
+      <p>To check the reading of any kanji while you practice, use the free <a href="/kanji-to-hiragana">kanji to hiragana converter</a>.</p>
       <figure class="wb-figure"><img src="/n5-kanji-workbook/inside-1.webp" width="1400" height="989" loading="lazy" alt="Workbook pages for 日 and 食: colour-coded stroke diagram, readings, three example words, a stroke-by-stroke strip, tracing boxes and writing boxes"><figcaption>日 (sun, day) and 食 (eat, food)</figcaption></figure>
       <ol class="wb-steps">
         <li><strong>Look at the coloured picture.</strong> Each stroke has its own colour and number, and a dot marks where it starts.</li>
@@ -2224,8 +2231,8 @@ K2H_FAQ = [
 def kanji_to_hiragana_page():
     path = K2H_PAGE
     title = "Kanji to Hiragana Converter: Readings with Furigana and Romaji"
-    desc = ("Free kanji to hiragana converter: paste Japanese text and see every kanji word in hiragana, with furigana, "
-            "romaji, meanings, and other readings.")
+    desc = ("Paste Japanese text and get the hiragana reading instantly. Free converter with furigana, romaji and "
+            "English meanings. Your text stays in your browser.")
     jsonld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kanji to Hiragana Converter",
                "url": SITE + path, "applicationCategory": "EducationalApplication", "operatingSystem": "Web",
                "isAccessibleForFree": True, "inLanguage": "en",
@@ -2247,7 +2254,7 @@ def kanji_to_hiragana_page():
       <form id="k2h-form" data-clarity-mask="True">
         <label for="k2h-in" class="k2h-label">Japanese text</label>
         <textarea id="k2h-in" rows="3" maxlength="600" lang="ja" placeholder="日本語を勉強しています"></textarea>
-        <p class="k2h-actions"><button class="go" type="submit">Convert to hiragana</button></p>
+        <p class="k2h-actions"><button class="go" type="submit">Convert to hiragana</button> <button class="k2h-try" type="button" data-k2h="日本語を勉強しています">Try an example</button></p>
       </form>
       <p class="k2h-examples no-print">Try: {examples}</p>
       <noscript><p>The converter needs JavaScript.</p></noscript>
@@ -2256,7 +2263,7 @@ def kanji_to_hiragana_page():
         <h2>With furigana</h2>
         <p id="k2h-furi" class="k2h-furi jp" lang="ja"></p>
         <h2>In hiragana</h2>
-        <p class="k2h-line"><span id="k2h-hira" class="jp" lang="ja"></span> <button id="k2h-copy" class="k2h-copy no-print" type="button">Copy hiragana</button></p>
+        <p class="k2h-line"><span id="k2h-hira" class="jp" lang="ja"></span> <button id="k2h-copy" class="k2h-copy no-print" type="button" disabled>Copy hiragana</button></p>
         <h2>In romaji</h2>
         <p id="k2h-roma" class="k2h-line"></p>
         <h2>Word by word</h2>

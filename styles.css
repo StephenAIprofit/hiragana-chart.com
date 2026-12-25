@@ -338,7 +338,7 @@ table.kb-rules td:first-child { white-space: nowrap; }
 .k2h-tool { margin: 18px 0 8px; padding: 18px; border: 1px solid var(--line, #e5dccb); border-radius: 14px; background: #fff; }
 .k2h-label { display: block; font-weight: 600; margin-bottom: 6px; }
 #k2h-in { width: 100%; box-sizing: border-box; font: 1.2rem/1.5 "Noto Sans JP", sans-serif; padding: 10px 12px; border: 1px solid #cfc4ae; border-radius: 10px; resize: vertical; }
-.k2h-actions { margin: 10px 0 0; }
+.k2h-actions { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .k2h-tool .go { font: inherit; font-weight: 600; color: #fff; background: #b23a48; border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
 .k2h-examples { margin: 12px 0 0; line-height: 2.2; }
 .k2h-ex { font-size: .95rem; padding: 3px 10px; margin: 0 2px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; }
@@ -349,6 +349,9 @@ table.kb-rules td:first-child { white-space: nowrap; }
 .k2h-furi rt { font-size: .5em; color: #b23a48; }
 .k2h-unknown { color: #b23a48; text-decoration: underline wavy; }
 .k2h-line { font-size: 1.1rem; margin: 0; overflow-wrap: anywhere; }
+.k2h-try { font: inherit; font-size: .95rem; padding: 6px 14px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; }
+.k2h-copy:disabled { opacity: .5; cursor: default; }
+.kb-k2h { margin: 14px 0 0; }
 .k2h-copy { font: inherit; font-size: .85rem; margin-left: 6px; padding: 2px 10px; border: 1px solid #cfc4ae; border-radius: 999px; background: #faf6ee; cursor: pointer; }
 .k2h-table { overflow-x: auto; }
 .k2h-table table { width: 100%; }

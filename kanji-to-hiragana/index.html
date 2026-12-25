@@ -13,14 +13,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kanji to Hiragana Converter: Readings with Furigana and Romaji</title>
-  <meta name="description" content="Free kanji to hiragana converter: paste Japanese text and see every kanji word in hiragana, with furigana, romaji, meanings, and other readings.">
+  <meta name="description" content="Paste Japanese text and get the hiragana reading instantly. Free converter with furigana, romaji and English meanings. Your text stays in your browser.">
   <meta name="theme-color" content="#f6f1e7">
   <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://hiragana-chart.com/kanji-to-hiragana">
   <meta property="og:title" content="Kanji to Hiragana Converter">
-  <meta property="og:description" content="Free kanji to hiragana converter: paste Japanese text and see every kanji word in hiragana, with furigana, romaji, meanings, and other readings.">
+  <meta property="og:description" content="Paste Japanese text and get the hiragana reading instantly. Free converter with furigana, romaji and English meanings. Your text stays in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hiragana-chart.com/kanji-to-hiragana">
   <meta property="og:image" content="https://hiragana-chart.com/og-image.png">
@@ -205,7 +205,7 @@
       <form id="k2h-form" data-clarity-mask="True">
         <label for="k2h-in" class="k2h-label">Japanese text</label>
         <textarea id="k2h-in" rows="3" maxlength="600" lang="ja" placeholder="日本語を勉強しています"></textarea>
-        <p class="k2h-actions"><button class="go" type="submit">Convert to hiragana</button></p>
+        <p class="k2h-actions"><button class="go" type="submit">Convert to hiragana</button> <button class="k2h-try" type="button" data-k2h="日本語を勉強しています">Try an example</button></p>
       </form>
       <p class="k2h-examples no-print">Try: <button class="k2h-ex jp" type="button" data-k2h="日本語を勉強しています" lang="ja">日本語を勉強しています</button> <button class="k2h-ex jp" type="button" data-k2h="今日は雨です" lang="ja">今日は雨です</button> <button class="k2h-ex jp" type="button" data-k2h="東京へ行きます" lang="ja">東京へ行きます</button> <button class="k2h-ex jp" type="button" data-k2h="毎朝コーヒーを飲みます" lang="ja">毎朝コーヒーを飲みます</button> <button class="k2h-ex jp" type="button" data-k2h="一人で映画を見ました" lang="ja">一人で映画を見ました</button></p>
       <noscript><p>The converter needs JavaScript.</p></noscript>
@@ -214,7 +214,7 @@
         <h2>With furigana</h2>
         <p id="k2h-furi" class="k2h-furi jp" lang="ja"></p>
         <h2>In hiragana</h2>
-        <p class="k2h-line"><span id="k2h-hira" class="jp" lang="ja"></span> <button id="k2h-copy" class="k2h-copy no-print" type="button">Copy hiragana</button></p>
+        <p class="k2h-line"><span id="k2h-hira" class="jp" lang="ja"></span> <button id="k2h-copy" class="k2h-copy no-print" type="button" disabled>Copy hiragana</button></p>
         <h2>In romaji</h2>
         <p id="k2h-roma" class="k2h-line"></p>
         <h2>Word by word</h2>
