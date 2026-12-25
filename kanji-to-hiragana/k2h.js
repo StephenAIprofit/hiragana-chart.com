@@ -22,6 +22,7 @@
   let stems = null;  // "食べ" -> [entries for 食べる], for verb and adjective forms
   let maxLen = 1;
   let pending = null;
+  let copyTimer = null;
 
   fetch("/kanji-translator/dict.json")
     .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
@@ -187,7 +188,11 @@
     hira.textContent = hiraText;
     roma.textContent = romaParts.filter(Boolean).join(" ").replace(/\s+([.,!?])/g, "$1");
     rows.innerHTML = rowHtml || '<tr><td colspan="4">No kanji words found.</td></tr>';
-    if (copy) copy.textContent = "Copy hiragana";
+    if (copy) {
+      clearTimeout(copyTimer);
+      copy.textContent = "Copy hiragana";
+      copy.disabled = !hiraText.trim();
+    }
   }
 
   form.addEventListener("submit", (ev) => {
@@ -203,8 +208,26 @@
   });
   if (copy) {
     copy.addEventListener("click", () => {
-      const done = () => { copy.textContent = "Copied"; };
-      if (navigator.clipboard) navigator.clipboard.writeText(hira.textContent).then(done, () => {});
+      const text = hira.textContent;
+      if (!text.trim()) return;
+      const done = () => {
+        copy.textContent = "Copied";
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => { copy.textContent = "Copy hiragana"; }, 2000);
+      };
+      const fallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { if (document.execCommand("copy")) done(); } catch (e) {}
+        ta.remove();
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
     });
   }
   const q = new URLSearchParams(location.search).get("q");
