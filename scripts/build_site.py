@@ -242,6 +242,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/japanese-holidays">Japanese holidays</a>
           <a href="/setsubun">Setsubun</a>
           <a href="/valentines-day-in-japan">Valentine's Day in Japan</a>
+          <a href="/cherry-blossom-in-japanese">Cherry blossom in Japanese</a>
           <a href="/christmas-in-japanese">Christmas in Japanese</a>
           <a href="/i-love-you-in-japanese">I love you in Japanese</a>
           <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a>
@@ -270,7 +271,7 @@ FOOTER = """<footer>
       <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Hiragana to Kanji</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a> · <a href="/n4-kanji-workbook">N4 kanji workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
-      <p><a href="/japanese-holidays">Japanese holidays</a> · <a href="/setsubun">Setsubun</a> · <a href="/valentines-day-in-japan">Valentine's Day in Japan</a> · <a href="/i-love-you-in-japanese">I love you in Japanese</a> · <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a></p>
+      <p><a href="/japanese-holidays">Japanese holidays</a> · <a href="/setsubun">Setsubun</a> · <a href="/valentines-day-in-japan">Valentine's Day in Japan</a> · <a href="/i-love-you-in-japanese">I love you in Japanese</a> · <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a> · <a href="/hinamatsuri">Hinamatsuri</a> · <a href="/cherry-blossom-in-japanese">Cherry blossom in Japanese</a> · <a href="/childrens-day-japan">Children's Day</a> · <a href="/tanabata">Tanabata</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></p>
     </div>
   </footer>"""
@@ -1721,7 +1722,8 @@ def tracing_sheet(sid, label, script, words, theme):
         <figcaption class="no-print"><button class="sheet-print" type="button" data-sheet="{sid}">🖨 Print this sheet</button> <span>{script} · 1 A4 page · free</span></figcaption>
       </figure>""".format(sid=sid, label=E(label), script=script.capitalize(), theme=theme,
                           orn={"xmas": "❄ ❄ ❄", "ny": "🎍", "setsubun": "👹 🫘", "valentine": "💝",
-                               "love": "♥ ♥", "birthday": "🎂"}.get(theme, "✿"),
+                               "love": "♥ ♥", "birthday": "🎂", "hina": "🎎", "sakura": "🌸 🌸",
+                               "kodomo": "🎏", "tanabata": "🎋 ✨"}.get(theme, "✿"),
                           rows="\n".join("            " + r for r in rows))
 
 
@@ -1980,7 +1982,7 @@ def sitemap():
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/n4-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
-            ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-holidays", "weekly", "0.8"), ("/setsubun", "weekly", "0.8"), ("/valentines-day-in-japan", "weekly", "0.8"), ("/i-love-you-in-japanese", "monthly", "0.8"), ("/happy-birthday-in-japanese", "monthly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
+            ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-holidays", "weekly", "0.8"), ("/setsubun", "weekly", "0.8"), ("/valentines-day-in-japan", "weekly", "0.8"), ("/i-love-you-in-japanese", "monthly", "0.8"), ("/happy-birthday-in-japanese", "monthly", "0.8"), ("/hinamatsuri", "weekly", "0.8"), ("/cherry-blossom-in-japanese", "weekly", "0.8"), ("/childrens-day-japan", "monthly", "0.8"), ("/tanabata", "monthly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
             ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3"),
             ("/terms", "yearly", "0.3"), ("/refund-policy", "yearly", "0.3")]
@@ -2011,7 +2013,7 @@ from datetime import date as _date, timedelta as _td
 
 HOLIDAY_YEAR = 2027
 SETSUBUN_DAY = {2027: 3, 2028: 3, 2029: 2}   # February day (the day before risshun)
-TIDBAT = "https://tidbat.com/"
+TIDBAT = "https://tidbat.com/ja"
 HOL_PAGE = "/japanese-holidays"
 SETSUBUN_PAGE = "/setsubun"
 VALENTINE_PAGE = "/valentines-day-in-japan"
@@ -2228,13 +2230,15 @@ HOL_INFO = {
                (BIRTHDAY_PAGE, "How to say Happy Birthday in Japanese")),
     "hinamatsuri": ("Hinamatsuri (Girls' Day)", "ひな祭り", "ひなまつり", "hinamatsuri", "Tradition, not a day off",
                     "Families with daughters display <i>hina</i> dolls of an emperor, empress and their court on red-carpeted steps, and eat <i>chirashi-zushi</i> and diamond-shaped <i>hishi mochi</i>. Tradition says the dolls must be put away soon after, or the daughters will marry late.",
-                    None, [("ひな人形", "ひなにんぎょう", "hina ningyō", "hina dolls"), ("桃の節句", "もものせっく", "momo no sekku", "Peach Festival, another name for the day")], None),
+                    None, [("ひな人形", "ひなにんぎょう", "hina ningyō", "hina dolls"), ("桃の節句", "もものせっく", "momo no sekku", "Peach Festival, another name for the day")],
+                    ("/hinamatsuri", "Hinamatsuri guide, words and a free tracing sheet")),
     "shunbun": ("Vernal Equinox Day", "春分の日", "しゅんぶんのひ", "shunbun no hi", "National holiday",
                 "Day and night are about the same length. Many families visit their ancestors' graves in the week around it, called <i>ohigan</i>.",
                 None, [("春", "はる", "haru", "spring"), ("お彼岸", "おひがん", "ohigan", "equinox week")], None),
     "hanami": ("Cherry blossom viewing", "お花見", "おはなみ", "ohanami", "Season, not a day off",
                "From late March in Tokyo, friends and coworkers hold picnics under the cherry trees. The weather news follows the <i>sakura zensen</i>, the cherry blossom front, as it moves north through April and into May in Hokkaido.",
-               None, [("桜", "さくら", "sakura", "cherry blossom"), ("満開", "まんかい", "mankai", "full bloom")], None),
+               None, [("桜", "さくら", "sakura", "cherry blossom"), ("満開", "まんかい", "mankai", "full bloom")],
+               ("/cherry-blossom-in-japanese", "Cherry blossom in Japanese: sakura words and bloom dates")),
     "showa": ("Shōwa Day", "昭和の日", "しょうわのひ", "shōwa no hi", "National holiday",
               "The birthday of Emperor Shōwa (Hirohito) and the first day of Golden Week.", None, [], None),
     "kenpou": ("Constitution Memorial Day", "憲法記念日", "けんぽうきねんび", "kenpō kinenbi", "National holiday",
@@ -2244,10 +2248,12 @@ HOL_INFO = {
     "kodomo": ("Children's Day", "こどもの日", "こどものひ", "kodomo no hi", "National holiday",
                "The last day of Golden Week. Families fly carp streamers, <i>koinobori</i>, so their children grow up strong like carp swimming upstream, display a samurai helmet, and eat <i>kashiwa mochi</i>.",
                ("こどものひ", "kodomo no hi", "Children's Day"),
-               [("こいのぼり", "こいのぼり", "koinobori", "carp streamers"), ("柏餅", "かしわもち", "kashiwa mochi", "rice cake in an oak leaf")], None),
+               [("こいのぼり", "こいのぼり", "koinobori", "carp streamers"), ("柏餅", "かしわもち", "kashiwa mochi", "rice cake in an oak leaf")],
+               ("/childrens-day-japan", "Children's Day guide: koinobori, kabuto and words")),
     "tanabata": ("Tanabata (Star Festival)", "七夕", "たなばた", "tanabata", "Tradition, not a day off",
                  "The legend says two lovers, the stars Orihime and Hikoboshi, are kept apart by the Milky Way and may meet only on the seventh night of the seventh month. People write wishes on strips of colored paper, <i>tanzaku</i>, and hang them on bamboo. Some cities, such as Sendai, celebrate a month later, in August.",
-                 None, [("短冊", "たんざく", "tanzaku", "wish paper"), ("天の川", "あまのがわ", "amanogawa", "the Milky Way"), ("願い事", "ねがいごと", "negaigoto", "a wish")], None),
+                 None, [("短冊", "たんざく", "tanzaku", "wish paper"), ("天の川", "あまのがわ", "amanogawa", "the Milky Way"), ("願い事", "ねがいごと", "negaigoto", "a wish")],
+                 ("/tanabata", "Tanabata guide: the story and how to write a wish")),
     "umi": ("Marine Day", "海の日", "うみのひ", "umi no hi", "National holiday",
             "A day of thanks for the sea, which falls just as school summer holidays begin.", None, [("海", "うみ", "umi", "sea")], None),
     "yama": ("Mountain Day", "山の日", "やまのひ", "yama no hi", "National holiday",
@@ -2384,7 +2390,7 @@ def holidays_hub():
         words=words, faq=HUB_FAQ, promo="Learn to read the holiday names yourself",
         related=['<a href="/">Hiragana chart</a>: every name on this page is written in hiragana, with audio and stroke order.',
                  '<a href="/kanji-to-hiragana">Kanji to hiragana converter</a>: paste any holiday name to see how it is read.',
-                 '<a href="%s">Setsubun</a>, <a href="%s">Valentine&#39;s Day in Japan</a> and <a href="/christmas-in-japanese">Christmas in Japanese</a>: full guides with free tracing sheets.' % (SETSUBUN_PAGE, VALENTINE_PAGE)]))
+                 'Full guides with free tracing sheets: <a href="%s">Setsubun</a>, <a href="%s">Valentine&#39;s Day</a>, <a href="/hinamatsuri">Hinamatsuri</a>, <a href="/cherry-blossom-in-japanese">cherry blossoms</a>, <a href="/childrens-day-japan">Children&#39;s Day</a>, <a href="/tanabata">Tanabata</a> and <a href="/christmas-in-japanese">Christmas</a>.' % (SETSUBUN_PAGE, VALENTINE_PAGE)]))
 
 
 # ---- Setsubun -------------------------------------------------------------
@@ -2474,7 +2480,7 @@ def valentine_page():
       </tbody></table>"""),
                   ("white-day", "White Day: March 14", """      <p>White Day, ホワイトデー (howaito dē), is the answer to Valentine&#39;s Day. Men who got chocolate give a gift back: cookies, white chocolate, candy, flowers or jewelry. A popular joke rule is 三倍返し (さんばいがえし, sanbai gaeshi), "give back three times as much". The day started in Japan in the late 1970s and spread to South Korea, Taiwan and China.</p>
       <p>To thank someone for chocolate, say ありがとう (arigatō), or チョコ、ありがとう (choko, arigatō): Thanks for the chocolate.</p>"""),
-                  ("tidbat", "See a real Japanese Valentine's site", """      <p>Want to read Japanese in context? Our sister site <a href="%s">Tidbat</a> is a Valentine&#39;s site in English, Spanish, Thai and Japanese, with confession ideas, date ideas, love letters and a couple quiz. Switch it to 日本語 and practice reading words like 告白 (kokuhaku, confession), デート (dēto, date) and ラブレター (rabu retā, love letter).</p>""" % TIDBAT)],
+                  ("tidbat", "See a real Japanese Valentine's site", """      <p>Want to read Japanese in context? Our sister site has a <a href="%s">Japanese Valentine&#39;s site, Tidbat (日本語)</a>, written for Japanese readers: ideas for a confession, 告白 (kokuhaku), and a date, デート (dēto), plus a couple quiz, カップルクイズ (kappuru kuizu), and a quiz on whether someone likes you, 脈あり診断 (myaku ari shindan). Reading it is good practice for real, everyday Japanese.</p>""" % TIDBAT)],
         words=("Valentine's words", [("バレンタインデー", "バレンタインデー", "barentain dē", "Valentine's Day"), ("ホワイトデー", "ホワイトデー", "howaito dē", "White Day"),
                                      ("チョコ", "チョコ", "choko", "chocolate (short for チョコレート)"), ("本命", "ほんめい", "honmei", "the one you really love"),
                                      ("義理", "ぎり", "giri", "obligation"), ("告白", "こくはく", "kokuhaku", "confessing your feelings"),
@@ -2603,12 +2609,253 @@ def birthday_page():
                  '<a href="/japanese-keyboard">Japanese keyboard</a>: type <code>otanjoubiomedetou</code>.']))
 
 
+# ---- Hinamatsuri ------------------------------------------------------------
+HINA_PAGE = "/hinamatsuri"
+SAKURA_PAGE = "/cherry-blossom-in-japanese"
+KODOMO_PAGE = "/childrens-day-japan"
+TANABATA_PAGE = "/tanabata"
+
+
+def _when(m, d):
+    x = _date(HOLIDAY_YEAR, m, d)
+    return "%s, %s" % (_fmt(x), WEEKDAYS[x.weekday()])
+
+
+def hinamatsuri_page():
+    y, when = HOLIDAY_YEAR, _when(3, 3)
+    holiday_page(dict(
+        path=HINA_PAGE, theme="hina", crumb="Hinamatsuri",
+        title="Hinamatsuri %d: Girls' Day in Japan, Hina Dolls & Words" % y,
+        desc=("Hinamatsuri, Girls' Day, is on %s %d. What the hina dolls mean, what families eat, why the dolls are put away fast, "
+              "how to write ひな祭り, with audio and a free tracing sheet." % (when, y)),
+        h1="Hinamatsuri: Girls' Day in Japan (March 3)", kicker="🎎 Tradition · %s, %d" % (when, y), big="ひな祭り",
+        answer=("What is Hinamatsuri?",
+                "Hinamatsuri (ひな祭り, the Doll Festival) is Girls' Day in Japan, on March 3. Families with daughters set out "
+                "<i>hina ningyō</i>, dolls of an emperor, an empress and their court, and wish for the girls' health and happiness. "
+                "It is also called 桃の節句 (momo no sekku), the Peach Festival. It is a tradition, not a day off."),
+        lede="What each doll is, the food of the day, the superstition about putting the dolls away, and the words to know.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("ひな祭り", "ひなまつり", "hinamatsuri", "the Doll Festival, Girls' Day", "ひな means a small doll; 祭り (まつり) means festival."),
+              ("桃の節句", "もものせっく", "momo no sekku", "the Peach Festival", "Peach trees bloom around this time on the old calendar."),
+              ("ひな人形", "ひなにんぎょう", "hina ningyō", "hina dolls", ""),
+              ("うれしいひなまつり", "うれしいひなまつり", "ureshii hinamatsuri", "Happy Doll Festival", "The title of the song every child sings on March 3.")]),
+        write=("How to write Hinamatsuri in hiragana and kanji",
+               "<p>Most people write ひな in hiragana. The old kanji, 雛, is hard to write and appears mostly on doll boxes and shop signs.</p>",
+               [("Hiragana", "ひなまつり", "hi-na-ma-tsu-ri."), ("Hiragana + kanji", "ひな祭り", "The usual spelling."),
+                ("Kanji", "雛祭り", "Formal or traditional."), ("Hiragana", "おひなさま", "The dolls, said with affection.")]),
+        sections=[("dolls", "The hina dolls, step by step", """      <p>A full set stands on up to seven red-carpeted steps, 七段飾り (しちだんかざり, shichidan kazari). Many families now use a smaller set with only the top pair.</p>
+      <table class="facts"><tbody>
+        <tr><th scope="row">Top step</th><td><span class="jp" lang="ja">お内裏様・お雛様</span> (odairi-sama, ohina-sama): the emperor and the empress.</td></tr>
+        <tr><th scope="row">Second step</th><td><span class="jp" lang="ja">三人官女</span> (sannin kanjo): three court ladies who serve sake.</td></tr>
+        <tr><th scope="row">Third step</th><td><span class="jp" lang="ja">五人囃子</span> (gonin bayashi): five musicians with drums, a flute and a singer.</td></tr>
+        <tr><th scope="row">Lower steps</th><td>Ministers, guards, then tiny furniture, carriages and food trays.</td></tr>
+      </tbody></table>
+      <p>The dolls go up in February and come down right after March 3. An old saying warns that if they stay up too long, the daughter will marry late.</p>"""),
+                  ("food", "What families eat", """      <ul class="next-steps">
+        <li><strong><span class="jp" lang="ja">ちらし寿司</span> (chirashi-zushi):</strong> sushi rice topped with egg, shrimp and colorful vegetables.</li>
+        <li><strong><span class="jp" lang="ja">はまぐりのお吸い物</span> (hamaguri no osuimono):</strong> clam soup. A clam's two shells fit only each other, a wish for a good marriage.</li>
+        <li><strong><span class="jp" lang="ja">ひし餅</span> (hishi mochi):</strong> diamond-shaped rice cakes in pink, white and green.</li>
+        <li><strong><span class="jp" lang="ja">ひなあられ</span> (hina arare):</strong> small sweet rice crackers in spring colors.</li>
+        <li><strong><span class="jp" lang="ja">甘酒</span> (amazake):</strong> a sweet rice drink for children; adults may have 白酒 (shirozake).</li>
+      </ul>
+      <p>Boys have their own day on May 5: <a href="%s">Children's Day</a>.</p>""" % KODOMO_PAGE)],
+        words=("Hinamatsuri words", [("ひな祭り", "ひなまつり", "hinamatsuri", "Girls' Day"), ("ひな人形", "ひなにんぎょう", "hina ningyō", "hina dolls"),
+                                     ("お雛様", "おひなさま", "ohina-sama", "the empress doll; the dolls"), ("お内裏様", "おだいりさま", "odairi-sama", "the emperor doll"),
+                                     ("桃", "もも", "momo", "peach"), ("節句", "せっく", "sekku", "seasonal festival"),
+                                     ("ちらし寿司", "ちらしずし", "chirashi-zushi", "scattered sushi"), ("ひし餅", "ひしもち", "hishi mochi", "diamond rice cake"),
+                                     ("女の子", "おんなのこ", "onna no ko", "girl")]),
+        sheet=("sheet-hina", "Hinamatsuri words in hiragana", "hiragana",
+               [("ひなまつり", "hinamatsuri"), ("おひなさま", "ohinasama"), ("もものせっく", "momo no sekku"), ("ちらしずし", "chirashizushi"), ("ひなあられ", "hina arare")]),
+        faq=[("When is Hinamatsuri %d?" % y, "%s, %d. Hinamatsuri is always on March 3." % (when, y)),
+             ("Is Hinamatsuri a holiday in Japan?", "No. Schools and offices are open. Families celebrate at home, and kindergartens often hold a small party."),
+             ("What are hina dolls?", "ひな人形 (hina ningyō) are dolls of an emperor and empress of the Heian court, with court ladies, musicians and ministers on the steps below them."),
+             ("Why are hina dolls put away quickly?", "An old superstition says that if the dolls stay out after March 3, the daughter will marry late. Most families put them away within a few days."),
+             ("What do you eat on Hinamatsuri?", "Chirashi-zushi, clam soup, diamond-shaped hishi mochi, hina arare rice crackers and sweet amazake."),
+             ("Is there a Boys' Day in Japan?", "Yes: May 5, now called Children's Day (こどもの日). See <a href=\"%s\">Children's Day in Japan</a>." % KODOMO_PAGE)],
+        promo="Learn to write ひな祭り and the kanji around it",
+        related=['<a href="%s">Japanese holidays %d</a>: every holiday of the year.' % (HOL_PAGE, y),
+                 '<a href="%s">Cherry blossom in Japanese</a>: what comes after Hinamatsuri.' % SAKURA_PAGE,
+                 '<a href="/">Hiragana chart</a>: ひなまつり is five hiragana, each with audio and stroke order.']))
+
+
+# ---- Cherry blossom -----------------------------------------------------------
+SAKURA_DATES = [("Naha (Okinawa)", "mid-January"), ("Fukuoka", "March 22"), ("Tokyo", "March 24"), ("Nagoya", "March 24"),
+                ("Hiroshima", "March 25"), ("Kyoto", "March 26"), ("Osaka", "March 27"), ("Kanazawa", "April 3"),
+                ("Sendai", "April 8"), ("Aomori", "April 22"), ("Sapporo", "May 1")]
+
+
+def sakura_page():
+    y = HOLIDAY_YEAR
+    rows = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (E(c), E(d)) for c, d in SAKURA_DATES)
+    holiday_page(dict(
+        path=SAKURA_PAGE, theme="sakura", crumb="Cherry blossom in Japanese",
+        title="Cherry Blossom in Japanese: Sakura (桜) in Hiragana, Kanji & Hanami Words",
+        desc=("Cherry blossom in Japanese is 桜 (さくら, sakura). How to write it in hiragana, katakana and kanji, hanami words and phrases with audio, "
+              "when the cherry blossoms bloom in %d, and a free tracing sheet." % y),
+        h1="Cherry Blossom in Japanese: Sakura", kicker="🌸 Phrase guide · season %d" % y, big="桜・さくら",
+        answer=("What is cherry blossom in Japanese?",
+                "Cherry blossom in Japanese is 桜 (さくら, <b>sakura</b>). Cherry blossom viewing, the spring picnics under the trees, "
+                "is お花見 (おはなみ, <b>ohanami</b>). In Tokyo the blossoms usually open in the last week of March."),
+        lede="How to write sakura, the words for every stage of the bloom, what to say at a hanami picnic, and when the blossoms open city by city.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("桜", "さくら", "sakura", "cherry blossom, cherry tree", ""),
+              ("お花見", "おはなみ", "ohanami", "cherry blossom viewing", "Literally flower viewing. In spring, 花 (hana) means cherry blossoms."),
+              ("満開", "まんかい", "mankai", "full bloom", ""),
+              ("桜がきれいですね", "さくらがきれいですね", "sakura ga kirei desu ne", "The cherry blossoms are beautiful, aren't they?", "The classic thing to say under the trees."),
+              ("お花見しよう", "おはなみしよう", "ohanami shiyō", "Let's go cherry blossom viewing!", "Casual, between friends.")]),
+        write=("How to write sakura in hiragana, katakana and kanji",
+               "<p>Sakura is written three ways, and each one feels different.</p>",
+               [("Kanji", "桜", "The usual spelling: 10 strokes, with 木 (tree) on the left."), ("Hiragana", "さくら", "Soft and friendly: shop signs, sweets, children's books."),
+                ("Katakana", "サクラ", "Used for the plant in science, and for effect."), ("Hiragana", "おはなみ", "Ohanami, cherry blossom viewing."),
+                ("Kanji + hiragana", "お花見", "花 flower, 見 look.")]),
+        sections=[("season", "When do cherry blossoms bloom in Japan?", """      <p>The blossom opens first in the south and moves north for about four months. The weather news calls it 桜前線 (さくらぜんせん, sakura zensen), the cherry blossom front, and the first forecasts for %d come out in January. These are the usual first-bloom dates (30-year averages); full bloom comes about a week later, and the petals fall a week after that.</p>
+      <table class="facts"><thead><tr><th>City</th><th>Usual first bloom</th></tr></thead><tbody>%s</tbody></table>""" % (y, rows)),
+                  ("hanami", "What people do at hanami", """      <ul class="next-steps">
+        <li><strong>Picnics under the trees.</strong> Friends, families and coworkers spread blue tarps in parks such as Ueno in Tokyo. At busy parks, a junior coworker may be sent in the morning to save a spot, 場所取り (ばしょとり, basho tori).</li>
+        <li><strong>Night viewing.</strong> 夜桜 (よざくら, yozakura) are cherry blossoms lit up at night.</li>
+        <li><strong>Sakura food.</strong> 桜餅 (さくらもち, sakura mochi), pink rice cakes wrapped in a salted cherry leaf, and 花見団子 (はなみだんご, hanami dango), pink, white and green dumplings on a stick.</li>
+        <li><strong>A proverb.</strong> 花より団子 (はなよりだんご, hana yori dango), dumplings rather than flowers: preferring the snacks to the view.</li>
+      </ul>
+      <p>The plum blossom, 梅 (うめ, ume), comes first, in February. Sakura is also a popular girl's name.</p>""")],
+        words=("Cherry blossom words", [("桜", "さくら", "sakura", "cherry blossom"), ("花見", "はなみ", "hanami", "flower viewing"),
+                                        ("開花", "かいか", "kaika", "first bloom"), ("満開", "まんかい", "mankai", "full bloom"),
+                                        ("花吹雪", "はなふぶき", "hanafubuki", "a blizzard of falling petals"), ("夜桜", "よざくら", "yozakura", "cherry blossoms at night"),
+                                        ("葉桜", "はざくら", "hazakura", "a cherry tree in leaf after the petals fall"), ("桜前線", "さくらぜんせん", "sakura zensen", "cherry blossom front"),
+                                        ("梅", "うめ", "ume", "plum blossom"), ("春", "はる", "haru", "spring")]),
+        sheet=("sheet-sakura", "Cherry blossom words in hiragana", "hiragana",
+               [("さくら", "sakura"), ("おはなみ", "ohanami"), ("まんかい", "mankai"), ("よざくら", "yozakura"), ("はなふぶき", "hanafubuki")]),
+        faq=[("What is cherry blossom in Japanese?", "桜 (さくら, sakura). Cherry blossom viewing is お花見 (おはなみ, ohanami)."),
+             ("How do you write sakura in kanji?", "桜, a single kanji with 木 (tree) on the left. In hiragana it is さくら, in katakana サクラ."),
+             ("When is cherry blossom season in Japan in %d?" % y, "Usually from late March in Tokyo, Kyoto and Osaka to early May in Sapporo. Forecasts for %d are published from January and update every week until the blossoms open." % y),
+             ("What does hanami mean?", "花見 (はなみ, hanami) means flower viewing: picnics and walks under the cherry blossoms in spring. With お in front, お花見 (ohanami), it sounds friendlier."),
+             ("What is the difference between sakura and ume?", "Ume (梅) is the plum blossom, which blooms first, in February. Sakura (桜) blooms in late March and April."),
+             ("How do you say the cherry blossoms are beautiful in Japanese?", "桜がきれいですね (sakura ga kirei desu ne).")],
+        promo="Learn to write 桜 and 花 yourself",
+        related=['<a href="%s">Japanese holidays %d</a>: hanami season runs into Golden Week.' % (HOL_PAGE, y),
+                 '<a href="%s">Hinamatsuri</a>, on March 3.' % HINA_PAGE,
+                 '<a href="/japanese-keyboard">Japanese keyboard</a>: type <code>sakura</code> to write さくら.']))
+
+
+# ---- Children's Day -----------------------------------------------------------
+def kodomo_page():
+    y, when = HOLIDAY_YEAR, _when(5, 5)
+    holiday_page(dict(
+        path=KODOMO_PAGE, theme="kodomo", crumb="Children's Day in Japan",
+        title="Children's Day in Japan (May 5): Koinobori, Kabuto & Japanese Words",
+        desc=("Children's Day, こどもの日 (kodomo no hi), is a national holiday on May 5. What koinobori carp streamers mean, "
+              "the samurai helmet, kashiwa mochi, how to write it in hiragana and kanji, and a free tracing sheet."),
+        h1="Children's Day in Japan: Kodomo no Hi (May 5)", kicker="🎏 National holiday · %s, %d" % (when, y), big="こどもの日",
+        answer=("What is Children's Day in Japan?",
+                "Children's Day, こどもの日 (<b>kodomo no hi</b>), is a national holiday on May 5 and the last day of Golden Week. "
+                "Families fly <i>koinobori</i>, carp-shaped streamers, display a samurai helmet, and wish for their children to grow up healthy and strong. "
+                "It used to be the boys' festival, 端午の節句 (tango no sekku)."),
+        lede="What the carp streamers mean, the helmet and dolls, the food of the day, and the words to know.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("こどもの日", "こどものひ", "kodomo no hi", "Children's Day", ""),
+              ("こいのぼり", "こいのぼり", "koinobori", "carp streamers", "鯉 (こい, koi) is carp; のぼり is a banner."),
+              ("端午の節句", "たんごのせっく", "tango no sekku", "the Boys' Festival", "The old name for May 5."),
+              ("ゴールデンウィーク", "ゴールデンウィーク", "gōruden wīku", "Golden Week", "A Japanese word made from English.")]),
+        write=("How to write it in hiragana and kanji",
+               "<p>The holiday's official name is written in hiragana, こどもの日, so children can read it.</p>",
+               [("Hiragana + kanji", "こどもの日", "The official spelling."), ("Kanji", "子供の日", "Also seen: 子供 means child."),
+                ("Hiragana", "こいのぼり", "ko-i-no-bo-ri."), ("Kanji", "鯉のぼり", "鯉 is carp.")]),
+        sections=[("koinobori", "What koinobori mean", """      <p>A Chinese legend tells of a carp that swam up a waterfall and turned into a dragon, so the carp stands for strength and success. Families fly one carp for each member, from a tall pole:</p>
+      <table class="facts"><tbody>
+        <tr><th scope="row">Black</th><td><span class="jp" lang="ja">真鯉</span> (magoi): the father, at the top.</td></tr>
+        <tr><th scope="row">Red</th><td><span class="jp" lang="ja">緋鯉</span> (higoi): the mother.</td></tr>
+        <tr><th scope="row">Blue, green, orange</th><td>The children, smallest at the bottom.</td></tr>
+      </tbody></table>
+      <p>Above them flies a streamer of five colors, 吹き流し (ふきながし, fukinagashi), to keep bad luck away.</p>"""),
+                  ("customs", "Helmets, food and an iris bath", """      <ul class="next-steps">
+        <li><strong>Samurai helmet and dolls.</strong> Families display a 兜 (かぶと, kabuto), a helmet, or 五月人形 (ごがつにんぎょう, gogatsu ningyō), warrior dolls. Children fold paper helmets from newspaper.</li>
+        <li><strong><span class="jp" lang="ja">柏餅</span> (kashiwa mochi).</strong> A rice cake filled with sweet bean paste and wrapped in an oak leaf. Oak trees keep their old leaves until new ones grow, a wish for the family line to continue.</li>
+        <li><strong><span class="jp" lang="ja">ちまき</span> (chimaki).</strong> Sticky rice wrapped in bamboo leaves, more common in western Japan.</li>
+        <li><strong><span class="jp" lang="ja">菖蒲湯</span> (shōbu-yu).</strong> A bath with iris leaves, said to keep away illness. 菖蒲 (shōbu) sounds like the word for martial spirit.</li>
+      </ul>
+      <p>Girls have their own day on March 3: <a href="%s">Hinamatsuri</a>.</p>""" % HINA_PAGE)],
+        words=("Children's Day words", [("こどもの日", "こどものひ", "kodomo no hi", "Children's Day"), ("子供", "こども", "kodomo", "child"),
+                                        ("鯉", "こい", "koi", "carp"), ("こいのぼり", "こいのぼり", "koinobori", "carp streamers"),
+                                        ("兜", "かぶと", "kabuto", "samurai helmet"), ("柏餅", "かしわもち", "kashiwa mochi", "oak-leaf rice cake"),
+                                        ("菖蒲", "しょうぶ", "shōbu", "iris"), ("男の子", "おとこのこ", "otoko no ko", "boy"),
+                                        ("連休", "れんきゅう", "renkyū", "days off in a row")]),
+        sheet=("sheet-kodomo", "Children's Day words in hiragana", "hiragana",
+               [("こどものひ", "kodomo no hi"), ("こいのぼり", "koinobori"), ("かぶと", "kabuto"), ("かしわもち", "kashiwa mochi"), ("しょうぶゆ", "shōbuyu")]),
+        faq=[("When is Children's Day in Japan?", "May 5 every year. In %d it is a %s. It is a national holiday and the last day of Golden Week." % (y, WEEKDAYS[_date(y, 5, 5).weekday()])),
+             ("What is Children's Day called in Japanese?", "こどもの日 (kodomo no hi). Its older name is 端午の節句 (tango no sekku)."),
+             ("Why do Japanese families fly carp streamers?", "In a legend, a carp swam up a waterfall and became a dragon. Koinobori wish for children to grow up strong and successful."),
+             ("Is Children's Day only for boys?", "It began as the boys' festival, but since 1948 it has been a holiday for all children. Girls also have Hinamatsuri on March 3."),
+             ("What is kashiwa mochi?", "柏餅 (かしわもち), a rice cake with sweet red bean filling, wrapped in an oak leaf, eaten on May 5."),
+             ("What is Golden Week?", "Four national holidays from April 29 to May 5. See <a href=\"%s#kodomo\">Japanese holidays</a>." % HOL_PAGE)],
+        promo="Learn to write 子 and the kanji children learn first",
+        related=['<a href="%s">Japanese holidays %d</a>: all of Golden Week.' % (HOL_PAGE, y),
+                 '<a href="%s">Hinamatsuri</a>: Girls&#39; Day on March 3.' % HINA_PAGE,
+                 '<a href="/">Hiragana chart</a>: こどものひ is six hiragana, each with audio and stroke order.']))
+
+
+# ---- Tanabata -----------------------------------------------------------------
+def tanabata_page():
+    y, when = HOLIDAY_YEAR, _when(7, 7)
+    holiday_page(dict(
+        path=TANABATA_PAGE, theme="tanabata", crumb="Tanabata",
+        title="Tanabata %d: Japan's Star Festival, the Story & How to Write a Wish" % y,
+        desc=("Tanabata, the Star Festival, is on %s %d. The story of Orihime and Hikoboshi, how to write a wish in Japanese "
+              "with ますように, the words of the day with audio, and a free tracing sheet." % (when, y)),
+        h1="Tanabata: Japan's Star Festival (July 7)", kicker="🎋 Tradition · %s, %d" % (when, y), big="七夕",
+        answer=("What is Tanabata?",
+                "Tanabata (七夕, たなばた) is the Star Festival on July 7. A legend says two lovers in the sky, Orihime and Hikoboshi, "
+                "are kept apart by the Milky Way and may meet only on this night. People write wishes on strips of colored paper, "
+                "<i>tanzaku</i>, and hang them on bamboo. It is a tradition, not a day off."),
+        lede="The story, how to write your own wish in Japanese, the words of the day, and a tracing sheet.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("七夕", "たなばた", "tanabata", "the Star Festival", "A special reading: 七 is seven and 夕 is evening."),
+              ("願い事", "ねがいごと", "negaigoto", "a wish", ""),
+              ("織姫", "おりひめ", "orihime", "Orihime, the weaver princess", "The star Vega."),
+              ("彦星", "ひこぼし", "hikoboshi", "Hikoboshi, the cowherd", "The star Altair."),
+              ("天の川", "あまのがわ", "amanogawa", "the Milky Way", "Literally river of heaven.")]),
+        write=("How to write Tanabata in hiragana and kanji",
+               "<p>七夕 cannot be read from its kanji: 七 is usually しち or なな and 夕 is ゆう. The whole word is read たなばた, a reading you learn as one piece.</p>",
+               [("Hiragana", "たなばた", "ta-na-ba-ta."), ("Kanji", "七夕", "Seventh evening: the night of July 7."),
+                ("Hiragana", "ねがいごと", "A wish."), ("Hiragana", "たんざく", "The paper strip for your wish.")]),
+        sections=[("wish", "How to write a Tanabata wish in Japanese", """      <p>Wishes end in <b>〜ますように</b> (masu yō ni), "may it be that…". Put a verb in its ます form in front, then write it on a tanzaku from top to bottom.</p>
+      <table class="facts"><tbody>
+        <tr><th scope="row"><span class="jp" lang="ja">日本語が上手になりますように</span></th><td>nihongo ga jōzu ni narimasu yō ni: May my Japanese get better.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">試験に合格できますように</span></th><td>shiken ni gōkaku dekimasu yō ni: May I pass my exam.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">日本に行けますように</span></th><td>nihon ni ikemasu yō ni: May I go to Japan.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">家族がみんな元気でいられますように</span></th><td>kazoku ga minna genki de iraremasu yō ni: May my whole family stay well.</td></tr>
+      </tbody></table>
+      <p>Studying for the JLPT? Write the first one, then practice the kanji in it with the <a href="/n5-kanji-workbook">N5</a> and <a href="/n4-kanji-workbook">N4</a> workbooks.</p>"""),
+                  ("story", "The story of Orihime and Hikoboshi", """      <p>Orihime, the daughter of the King of Heaven, wove beautiful cloth by the Milky Way. Her father let her marry Hikoboshi, a cowherd from the other bank. The two were so happy that she stopped weaving and he let his cows wander, so the angry king separated them on opposite sides of the river of stars. He allows them to meet once a year, on the seventh day of the seventh month. If it rains, the river is too high to cross, and a flock of magpies may make a bridge with their wings.</p>
+      <p>In the sky, Orihime is the star Vega and Hikoboshi is Altair. Look for them high in the east on a clear July night.</p>
+      <p>Some places hold Tanabata a month later, in August. The biggest festival, in Sendai, fills the city with huge paper streamers from August 6 to 8.</p>""")],
+        words=("Tanabata words", [("七夕", "たなばた", "tanabata", "the Star Festival"), ("短冊", "たんざく", "tanzaku", "wish paper"),
+                                  ("願い事", "ねがいごと", "negaigoto", "a wish"), ("笹", "ささ", "sasa", "bamboo grass"),
+                                  ("天の川", "あまのがわ", "amanogawa", "the Milky Way"), ("星", "ほし", "hoshi", "star"),
+                                  ("織姫", "おりひめ", "orihime", "the weaver princess"), ("彦星", "ひこぼし", "hikoboshi", "the cowherd"),
+                                  ("夜空", "よぞら", "yozora", "the night sky")]),
+        sheet=("sheet-tanabata", "Tanabata words in hiragana", "hiragana",
+               [("たなばた", "tanabata"), ("ねがいごと", "negaigoto"), ("おりひめ", "orihime"), ("ひこぼし", "hikoboshi"), ("あまのがわ", "amanogawa")]),
+        faq=[("When is Tanabata %d?" % y, "%s, %d. Most of Japan celebrates on July 7; some places, including Sendai, celebrate in August." % (when, y)),
+             ("What is the story of Tanabata?", "Orihime (Vega) and Hikoboshi (Altair) fell in love and neglected their work, so the King of Heaven separated them across the Milky Way. They may meet only once a year, on July 7."),
+             ("How do you write a Tanabata wish in Japanese?", "End it with 〜ますように (masu yō ni). For example: 日本語が上手になりますように (nihongo ga jōzu ni narimasu yō ni), May my Japanese get better."),
+             ("Why is 七夕 read tanabata?", "It is a special reading for the whole word, not built from the readings of 七 and 夕. You learn it as one word."),
+             ("Is Tanabata a holiday in Japan?", "No. Schools and offices are open. Children write wishes at school, and towns hold festivals, often on the nearest weekend."),
+             ("What is a tanzaku?", "短冊 (たんざく, tanzaku) is a long, narrow strip of colored paper. You write your wish on it and tie it to a bamboo branch.")],
+        promo="Write your wish in kanji: learn them stroke by stroke",
+        related=['<a href="%s">Japanese holidays %d</a>: every holiday and festival.' % (HOL_PAGE, y),
+                 '<a href="%s">I love you in Japanese</a>: for the two stars.' % LOVE_PAGE,
+                 '<a href="/japanese-keyboard">Japanese keyboard</a>: type <code>tanabata</code> to write たなばた.']))
+
+
 def holiday_pages():
     holidays_hub()
     setsubun_page()
     valentine_page()
     love_page()
     birthday_page()
+    hinamatsuri_page()
+    sakura_page()
+    kodomo_page()
+    tanabata_page()
 
 
 # --------------------------------------------------------------------------

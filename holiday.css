@@ -4,6 +4,10 @@
 .hol-valentine { --hol: #c2185b; --hol2: #e0457b; --hol-soft: #fdeef3; }
 .hol-love { --hol: #b3263e; --hol2: #d94a63; --hol-soft: #fcefef; }
 .hol-birthday { --hol: #0f766e; --hol2: #d97706; --hol-soft: #fdf6e3; }
+.hol-hina { --hol: #b8325e; --hol2: #2e7d5b; --hol-soft: #fcf0f4; }
+.hol-sakura { --hol: #c0457a; --hol2: #f08fb0; --hol-soft: #fdf0f5; }
+.hol-kodomo { --hol: #1d5fa8; --hol2: #d9412b; --hol-soft: #eef4fb; }
+.hol-tanabata { --hol: #1b2a5c; --hol2: #4b3f9e; --hol-soft: #eef0fa; }
 .hol-hero { color: #fff; padding: 28px 0 40px; background: linear-gradient(135deg, var(--hol), var(--hol2)); }
 .hol-hero .crumb, .hol-hero .crumb a { color: rgba(255,255,255,.85); }
 .hol-kicker { margin: 6px 0 0; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; opacity: .9; }
