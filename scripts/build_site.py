@@ -2564,7 +2564,8 @@ def love_page():
         <tr><th scope="row"><span class="jp" lang="ja">ありがとう</span> (arigatō)</th><td>Thank you: a kind answer if you do not feel the same.</td></tr>
       </tbody></table>"""),
                   ("family", "Saying it to family and friends", """      <p>Japanese has no everyday phrase like the English "love you" at the end of a call. To show love to family or friends, people say 大好き (daisuki): お母さん、大好き (okāsan, daisuki), I love you, Mom. Saying 愛してる to a friend would sound strange.</p>
-      <p>Love itself is 愛 (あい, ai), and romantic love is 恋 (こい, koi). A boyfriend or girlfriend is 恋人 (こいびと, koibito), or 彼氏 (かれし, kareshi) and 彼女 (かのじょ, kanojo).</p>""")],
+      <p>Love itself is 愛 (あい, ai), and romantic love is 恋 (こい, koi). A boyfriend or girlfriend is 恋人 (こいびと, koibito), or 彼氏 (かれし, kareshi) and 彼女 (かのじょ, kanojo).</p>"""),
+                  ("letter", "Write it in a love letter", """      <p>A love letter is ラブレター (rabu retā). Japanese letters often end a confession with 好きです (suki desu) rather than 愛してる, and sign off with your name only. For real examples written for Japanese readers, see the <a href="https://tidbat.com/ja/love-letter/">Japanese love letter ideas (ラブレター) on our sister site Tidbat</a>: reading them is good practice once you know the phrases above.</p>""")],
         words=("Love words in Japanese", [("愛", "あい", "ai", "love"), ("恋", "こい", "koi", "romantic love"), ("好き", "すき", "suki", "like, love"),
                                          ("大好き", "だいすき", "daisuki", "really like, love"), ("恋人", "こいびと", "koibito", "partner"),
                                          ("彼氏", "かれし", "kareshi", "boyfriend"), ("彼女", "かのじょ", "kanojo", "girlfriend"),

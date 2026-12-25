@@ -39,3 +39,42 @@
 38,tanjoubi-omedetou.mp3,誕生日おめでとう,たんじょうびおめでとう,tanjōbi omedetō,Happy birthday (casual),/happy-birthday-in-japanese
 39,omedetou.mp3,おめでとう！,おめでとう,omedetō!,Congratulations! / Happy birthday!,/happy-birthday-in-japanese
 40,happii-baasudee.mp3,ハッピーバースデー,ハッピーバースデー,happī bāsudē,Happy birthday (from English),/happy-birthday-in-japanese
+41,akemashite-omedetou-gozaimasu.mp3,あけましておめでとうございます,あけましておめでとうございます,akemashite omedetō gozaimasu,Happy New Year (polite),/happy-new-year-in-japanese
+42,kotoshi-mo-yoroshiku-onegai-shimasu.mp3,今年もよろしくお願いします,ことしもよろしくおねがいします,kotoshi mo yoroshiku onegai shimasu,I look forward to this year with you,/happy-new-year-in-japanese
+43,kinga-shinnen.mp3,謹賀新年,きんがしんねん,kinga shinnen,"Happy New Year (formal, on cards)",/happy-new-year-in-japanese
+44,oshougatsu.mp3,お正月,おしょうがつ,oshōgatsu,the New Year holidays,/happy-new-year-in-japanese
+45,akeome.mp3,あけおめ,あけおめ,akeome,"Happy New Year (slang, friends)",/happy-new-year-in-japanese
+46,seijin-no-hi.mp3,成人の日,せいじんのひ,seijin no hi,Coming of Age Day,/coming-of-age-day
+47,seijin-omedetou.mp3,成人おめでとう,せいじんおめでとう,seijin omedetō,Congratulations on coming of age,/coming-of-age-day
+48,seijinshiki.mp3,成人式,せいじんしき,seijinshiki,coming-of-age ceremony,/coming-of-age-day
+49,hatachi.mp3,二十歳,はたち,hatachi,twenty years old,/coming-of-age-day
+50,furisode.mp3,振袖,ふりそで,furisode,long-sleeved kimono,/coming-of-age-day
+51,howaito-dee.mp3,ホワイトデー,ホワイトデー,howaito dē,White Day,/white-day
+52,okaeshi.mp3,お返し,おかえし,okaeshi,a return gift,/white-day
+53,sanbai-gaeshi.mp3,三倍返し,さんばいがえし,sanbai gaeshi,paying back three times,/white-day
+54,arigatou.mp3,ありがとう,ありがとう,arigatō,thank you,/white-day
+55,itsumo-arigatou.mp3,いつもありがとう,いつもありがとう,itsumo arigatō,thanks for everything,/white-day
+56,shouwa-no-hi.mp3,昭和の日,しょうわのひ,shōwa no hi,Shōwa Day,/golden-week
+57,kenpou-kinenbi.mp3,憲法記念日,けんぽうきねんび,kenpō kinenbi,Constitution Memorial Day,/golden-week
+58,midori-no-hi.mp3,みどりの日,みどりのひ,midori no hi,Greenery Day,/golden-week
+59,renkyuu.mp3,連休,れんきゅう,renkyū,days off in a row,/golden-week
+60,obon.mp3,お盆,おぼん,obon,Obon,/obon
+61,bon-odori.mp3,盆踊り,ぼんおどり,bon odori,Bon dance,/obon
+62,ohakamairi.mp3,お墓参り,おはかまいり,ohakamairi,visiting family graves,/obon
+63,mukaebi.mp3,迎え火,むかえび,mukaebi,welcoming fire,/obon
+64,okuribi.mp3,送り火,おくりび,okuribi,send-off fire,/obon
+65,otsukimi.mp3,お月見,おつきみ,otsukimi,moon viewing,/tsukimi
+66,juugoya.mp3,十五夜,じゅうごや,jūgoya,the full moon night,/tsukimi
+67,tsukimi-dango.mp3,月見団子,つきみだんご,tsukimi dango,moon-viewing dumplings,/tsukimi
+68,tsuki-ga-kirei-desu-ne.mp3,月がきれいですね,つきがきれいですね,tsuki ga kirei desu ne,"The moon is beautiful, isn't it?",/tsukimi
+69,chuushuu-no-meigetsu.mp3,中秋の名月,ちゅうしゅうのめいげつ,chūshū no meigetsu,the harvest moon,/tsukimi
+70,torikku-oa-toriito.mp3,トリック・オア・トリート,トリックオアトリート,torikku oa torīto,Trick or treat,/halloween-in-japan
+71,okashi-o-kurenai-to-itazura-suru-zo.mp3,お菓子をくれないといたずらするぞ,おかしをくれないといたずらするぞ,okashi o kurenai to itazura suru zo,Give me sweets or I'll play a trick!,/halloween-in-japan
+72,kasou.mp3,仮装,かそう,kasō,"costume, dressing up",/halloween-in-japan
+73,obake.mp3,おばけ,おばけ,obake,"ghost, monster",/halloween-in-japan
+74,shichi-go-san.mp3,七五三,しちごさん,shichi-go-san,Shichi-Go-San (7-5-3),/shichi-go-san
+75,shichi-go-san-omedetou.mp3,七五三おめでとう,しちごさんおめでとう,shichi-go-san omedetō,Happy Shichi-Go-San,/shichi-go-san
+76,chitose-ame.mp3,千歳飴,ちとせあめ,chitose ame,thousand-year candy,/shichi-go-san
+77,kimono.mp3,着物,きもの,kimono,kimono,/shichi-go-san
+78,jinja.mp3,神社,じんじゃ,jinja,Shinto shrine,/shichi-go-san
+,yoi-otoshi-o.mp3,良いお年を,よいおとしを,yoi otoshi o,Have a good New Year (said before Jan 1),/happy-new-year-in-japanese (existing recording)
