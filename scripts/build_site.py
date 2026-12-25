@@ -1532,6 +1532,21 @@ def n4_promo(lead, placement):
         % (placement, N4_PAGE, lead, N4_PAGE, BOOK_ICON))
 
 
+def kanji_books_promo(lead, placement):
+    """One card with both kanji workbooks, N5 then N4, each linking to its product page."""
+    books = [(N5_PAGE, "N5", "N5 Kanji Workbook", "80 beginner kanji · 83 pages", N5_PRICE),
+             (N4_PAGE, "N4", "N4 Kanji Workbook", "165 kanji, after N5 · 168 pages", N4_PRICE)]
+    items = "".join(
+        '<a class="kb-item" href="%s" data-book="%s"><img src="%s/cover.webp" width="64" height="91" loading="lazy" alt="%s cover">'
+        '<span><b>%s</b><small>%s</small><span class="kb-see">%sSee it · $%s</span></span></a>'
+        % (page, code.lower(), page, name, name, info, BOOK_ICON, price) for page, code, name, info, price in books)
+    return ('<aside class="workbook-promo kanji-books no-print" data-placement="%s"><div>'
+            '<p class="workbook-promo-title">%s</p>'
+            '<p>Printable PDF workbooks (A4 and US Letter): colour-coded stroke order, readings in kana and romaji, '
+            'example words, and boxes to trace and write.</p>'
+            '<div class="kb-list">%s</div></div></aside>' % (placement, lead, items))
+
+
 def n4_workbook_page():
     path = N4_PAGE
     title = "N4 Kanji Workbook PDF: 165 Kanji Stroke Order Practice Sheets"
@@ -2107,7 +2122,7 @@ PROMO_PAGES = {
 }
 # Pages that get the N5 kanji workbook card: rel -> (insert before this text, card title)
 KANJI_PROMO_PAGES = {
-    "kanji-translator": ('<section class="section" id="translator-faq">', "Learn to write the kanji you look up"),
+    "kanji-translator": ('<section class="section guide" id="how-to-translate">', "Learn to write the kanji you look up"),
 }
 
 # Google tag for GA4, exactly as generated in Google's setup ("Manual install",
@@ -2167,7 +2182,7 @@ def apply_ads():
                 raise SystemExit("no anchor for the kanji workbook card in %s" % path)
             line = t.rfind("\n", 0, i)
             t = (t[:line] + "\n    <!-- promo:kanjibook -->\n    %s\n    <!-- /promo:kanjibook -->"
-                 % kanji_promo(KANJI_PROMO_PAGES[rel][1], "translator") + t[line:])
+                 % kanji_books_promo(KANJI_PROMO_PAGES[rel][1], "translator") + t[line:])
         if GOOGLE_TAG_ID:
             t = t.replace("<head>", "<head>\n  <!-- analytics:googletag -->\n  %s\n  <!-- /analytics:googletag -->"
                           % (GOOGLE_TAG % GOOGLE_TAG_ID).replace("\n", "\n  "), 1)
