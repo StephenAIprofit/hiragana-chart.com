@@ -35,11 +35,12 @@
 /* Workbooks: the shop menu stands out from the free tools */
 .nav-links .nav-shop button.nav-btn { color: #fff; background: #c45c26; font-weight: 600; border-radius: 999px; padding: 6px 14px; margin-left: 4px; }
 .nav-links .nav-shop button.nav-btn:hover, .nav-shop.open button.nav-btn { background: #a34b1e; }
-.nav-shop .dropdown-menu a small { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
+.dropdown-menu a small { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
 @media (max-width: 767px) { .nav-links .nav-shop button.nav-btn { margin: 6px 0 0; } }
 .nav-links a, .nav-links button.nav-btn, .brand span { white-space: nowrap; }
 @media (min-width: 768px) and (max-width: 959px) {
   .nav { gap: 8px; }
   .nav-links a, .nav-links button.nav-btn { padding: 6px 6px; font-size: 0.92rem; }
   .nav-links .nav-shop button.nav-btn { padding: 6px 10px; }
+  .nav-links > a[href="/"] { display: none; } /* the logo links home */
 }
