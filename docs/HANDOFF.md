@@ -33,7 +33,7 @@ Read this first when starting a new Claude session on this repository.
 
 - /japanese-holidays (hub), /setsubun, /valentines-day-in-japan, /i-love-you-in-japanese, /happy-birthday-in-japanese are built by `holiday_pages()` in `build_site.py`, styled by `holiday.css`, with `holiday.js` for the Listen buttons and sheet printing.
 - Listen buttons play recordings from `audio/phrases/` (64 kbps mono MP3, loudness-normalized). `docs/phrase-audio-list.csv` maps each Japanese phrase to its file; the build adds `data-audio` when the file exists, otherwise the button falls back to the browser's Japanese voice. For a new phrase: add a row, record it, drop the MP3 in, rebuild.
-- **Every December:** set `HOLIDAY_YEAR` to the next year, add the next year to `SETSUBUN_DAY`, check the equinox days against the Cabinet Office holiday list (published each February for the following year), rebuild. Titles, dates and weekdays update from that one number.
+- **Every December:** set `HOLIDAY_YEAR` to the next year, add the next year to `SETSUBUN_DAY` and `TSUKIMI_DAY` (the harvest moon date), check the equinox days against the Cabinet Office holiday list (published each February for the following year), rebuild. Titles, dates and weekdays update from that one number.
 - Publish seasonal pages 6–8 weeks before the search peak. /christmas-in-japanese went live 12/9 and reached position ~10 only as the peak passed.
 - Put the exact search phrase in the title (Christmas page: "merry christmas in japanese" sat at position ~58 because the title lacked it). Pages rank best for "... in hiragana / katakana" queries, so every page has a "how to write it" section.
 

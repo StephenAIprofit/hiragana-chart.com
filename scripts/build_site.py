@@ -243,16 +243,24 @@ NAV = """<nav class="nav-links" aria-label="Site">
       </div>
       <div class="dropdown">
         <button class="nav-btn" type="button">Holidays ▾</button>
-        <div class="dropdown-menu">
+        <div class="dropdown-menu menu-2col">
           <a href="/japanese-holidays">All Japanese holidays</a>
           <span class="dropdown-label">Through the year</span>
+          <a href="/happy-new-year-in-japanese">New Year<small>January 1</small></a>
+          <a href="/coming-of-age-day">Coming of Age Day<small>2nd Monday of January</small></a>
           <a href="/setsubun">Setsubun<small>February 3</small></a>
           <a href="/valentines-day-in-japan">Valentine's Day<small>February 14</small></a>
           <a href="/hinamatsuri">Hinamatsuri<small>March 3</small></a>
+          <a href="/white-day">White Day<small>March 14</small></a>
           <a href="/cherry-blossom-in-japanese">Cherry blossom<small>late March to April</small></a>
+          <a href="/golden-week">Golden Week<small>April 29 to May 5</small></a>
           <a href="/childrens-day-japan">Children's Day<small>May 5</small></a>
           <a href="/tanabata">Tanabata<small>July 7</small></a>
-          <a href="/christmas-in-japanese">Christmas &amp; New Year<small>December 25, January 1</small></a>
+          <a href="/obon">Obon<small>mid-August</small></a>
+          <a href="/tsukimi">Tsukimi<small>September or October</small></a>
+          <a href="/halloween-in-japan">Halloween<small>October 31</small></a>
+          <a href="/shichi-go-san">Shichi-Go-San<small>November 15</small></a>
+          <a href="/christmas-in-japanese">Christmas<small>December 25</small></a>
           <span class="dropdown-label">Phrases</span>
           <a href="/i-love-you-in-japanese">I love you in Japanese</a>
           <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a>
@@ -281,6 +289,7 @@ FOOTER = """<footer>
       <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a> · <a href="/n4-kanji-workbook">N4 kanji workbook</a></p>
       <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
       <p><a href="/japanese-holidays">Japanese holidays</a> · <a href="/setsubun">Setsubun</a> · <a href="/valentines-day-in-japan">Valentine's Day in Japan</a> · <a href="/i-love-you-in-japanese">I love you in Japanese</a> · <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a> · <a href="/hinamatsuri">Hinamatsuri</a> · <a href="/cherry-blossom-in-japanese">Cherry blossom in Japanese</a> · <a href="/childrens-day-japan">Children's Day</a> · <a href="/tanabata">Tanabata</a></p>
+      <p><a href="/happy-new-year-in-japanese">Happy New Year in Japanese</a> · <a href="/coming-of-age-day">Coming of Age Day</a> · <a href="/white-day">White Day</a> · <a href="/golden-week">Golden Week</a> · <a href="/obon">Obon</a> · <a href="/tsukimi">Tsukimi</a> · <a href="/halloween-in-japan">Halloween in Japan</a> · <a href="/shichi-go-san">Shichi-Go-San</a></p>
       <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></p>
     </div>
   </footer>"""
@@ -1732,7 +1741,8 @@ def tracing_sheet(sid, label, script, words, theme):
       </figure>""".format(sid=sid, label=E(label), script=script.capitalize(), theme=theme,
                           orn={"xmas": "❄ ❄ ❄", "ny": "🎍", "setsubun": "👹 🫘", "valentine": "💝",
                                "love": "♥ ♥", "birthday": "🎂", "hina": "🎎", "sakura": "🌸 🌸",
-                               "kodomo": "🎏", "tanabata": "🎋 ✨"}.get(theme, "✿"),
+                               "kodomo": "🎏", "tanabata": "🎋 ✨", "seijin": "👘", "whiteday": "🤍",
+                               "gw": "🎏", "obon": "🏮", "tsukimi": "🌕", "halloween": "🎃 👻", "shichigosan": "⛩"}.get(theme, "✿"),
                           rows="\n".join("            " + r for r in rows))
 
 
@@ -1784,7 +1794,7 @@ SUNRISE_SVG = """<svg class="ny-sun" viewBox="0 0 320 200" role="img" aria-label
 
 def christmas_page():
     path = XMAS_PAGE
-    title = "Christmas in Japanese: Merry Christmas, Words, Customs, Tracing Sheets"
+    title = "Merry Christmas in Japanese (メリークリスマス): Words, Customs & Tracing Sheets"
     desc = ("How to say Merry Christmas in Japanese (メリークリスマス), 26 Christmas and New Year words with romaji, "
             "how Japan celebrates, and free printable kana tracing sheets.")
     sheet_chars = "".join(sorted(set("".join(w for _, _, _, ws in XMAS_SHEETS for w in ws))))
@@ -1868,7 +1878,7 @@ def christmas_page():
           {sun}
         </div>
         {ny_cards}
-        <p class="ny-type">To type any of these, use the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>akemashiteomedetou</code> for hiragana, or <code>MERI-KURISUMASU</code> in capitals for katakana.</p>
+        <p class="ny-type">To type any of these, use the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>akemashiteomedetou</code> for hiragana, or <code>MERI-KURISUMASU</code> in capitals for katakana. When to say each New Year greeting, and what to write on a card, is on <a href="/happy-new-year-in-japanese">Happy New Year in Japanese</a>.</p>
         <p class="ny-type">January is also when Japan writes down its goals for the year: <span class="jp" lang="ja">ことしのもくひょう</span> (kotoshi no mokuhyō). Set your 2027 Japanese goals as a bingo card: <a href="{bingo_kana}" target="_blank" rel="noopener">open a ready-made kana goal card</a> and change any square, or see <a href="/japanese-study-goals-2027">two study goal cards for 2027</a>. Every other holiday of the year, from Setsubun to Obon, is on <a href="/japanese-holidays">Japanese holidays 2027</a>.</p>
         <p class="ny-type" id="workbooks">Starting Japanese this year? Learn to write it with a printable workbook: the <a href="/kana-workbook">Kana Workbook</a> for all 214 hiragana and katakana, then the <a href="/n5-kanji-workbook">N5</a> and <a href="/n4-kanji-workbook">N4</a> kanji workbooks.</p>
       </div>
@@ -1991,7 +2001,7 @@ def sitemap():
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/n4-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
-            ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-holidays", "weekly", "0.8"), ("/setsubun", "weekly", "0.8"), ("/valentines-day-in-japan", "weekly", "0.8"), ("/i-love-you-in-japanese", "monthly", "0.8"), ("/happy-birthday-in-japanese", "monthly", "0.8"), ("/hinamatsuri", "weekly", "0.8"), ("/cherry-blossom-in-japanese", "weekly", "0.8"), ("/childrens-day-japan", "monthly", "0.8"), ("/tanabata", "monthly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
+            ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-holidays", "weekly", "0.8"), ("/setsubun", "weekly", "0.8"), ("/valentines-day-in-japan", "weekly", "0.8"), ("/i-love-you-in-japanese", "monthly", "0.8"), ("/happy-birthday-in-japanese", "monthly", "0.8"), ("/hinamatsuri", "weekly", "0.8"), ("/cherry-blossom-in-japanese", "weekly", "0.8"), ("/childrens-day-japan", "monthly", "0.8"), ("/tanabata", "monthly", "0.8"), ("/happy-new-year-in-japanese", "weekly", "0.8"), ("/coming-of-age-day", "weekly", "0.8"), ("/white-day", "weekly", "0.8"), ("/golden-week", "monthly", "0.8"), ("/obon", "monthly", "0.8"), ("/tsukimi", "monthly", "0.8"), ("/halloween-in-japan", "monthly", "0.8"), ("/shichi-go-san", "monthly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
             ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3"),
             ("/terms", "yearly", "0.3"), ("/refund-policy", "yearly", "0.3")]
@@ -2237,10 +2247,11 @@ HOL_INFO = {
                  "The biggest holiday of the year. Most offices close from about December 29 to January 3. Families eat <i>osechi</i> (New Year food in layered boxes), visit a shrine for <i>hatsumōde</i>, the first prayer of the year, and children receive <i>otoshidama</i>, New Year money.",
                  ("あけましておめでとう", "akemashite omedetō", "Happy New Year"),
                  [("お正月", "おしょうがつ", "oshōgatsu", "the New Year holidays"), ("初詣", "はつもうで", "hatsumōde", "first shrine visit")],
-                 ("/christmas-in-japanese#new-year", "New Year words and a free tracing sheet")),
+                 ("/happy-new-year-in-japanese", "Happy New Year in Japanese: what to say and when")),
     "seijin": ("Coming of Age Day", "成人の日", "せいじんのひ", "seijin no hi", "National holiday",
                "Cities hold ceremonies for young people turning 20, and many women wear long-sleeved <i>furisode</i> kimono. The legal age of adulthood became 18 in 2022, but most cities still hold the ceremony at 20.",
-               None, [("成人", "せいじん", "seijin", "adult"), ("振袖", "ふりそで", "furisode", "long-sleeved kimono")], None),
+               ("成人おめでとう", "seijin omedetō", "Congratulations on coming of age"), [("成人", "せいじん", "seijin", "adult"), ("振袖", "ふりそで", "furisode", "long-sleeved kimono")],
+               ("/coming-of-age-day", "Coming of Age Day guide and words")),
     "setsubun": ("Setsubun (bean-throwing day)", "節分", "せつぶん", "setsubun", "Tradition, not a day off",
                  "The day before spring begins on the old calendar. Families throw roasted soybeans to drive out <i>oni</i> (ogres) and invite good luck in, then eat one bean for each year of their age.",
                  ("鬼は外、福は内", "oni wa soto, fuku wa uchi", "Ogres out, good luck in!"),
@@ -2252,7 +2263,7 @@ HOL_INFO = {
     "valentine": ("Valentine's Day and White Day", "バレンタインデー", "バレンタインデー", "barentain dē", "Popular custom, not a day off",
                   "In Japan, women give chocolate to men on February 14: <i>honmei choko</i> for a partner or crush, <i>giri choko</i> for coworkers, <i>tomo choko</i> for friends. On White Day, March 14 (ホワイトデー), men give a gift back.",
                   None, [("本命チョコ", "ほんめいチョコ", "honmei choko", "chocolate for the one you love"), ("ホワイトデー", "ホワイトデー", "howaito dē", "White Day, March 14")],
-                  (VALENTINE_PAGE, "Valentine's Day in Japan: the rules and the words")),
+                  [(VALENTINE_PAGE, "Valentine's Day in Japan: the rules and the words"), ("/white-day", "White Day: return gifts and words")]),
     "tennou": ("The Emperor's Birthday", "天皇誕生日", "てんのうたんじょうび", "tennō tanjōbi", "National holiday",
                "The birthday of Emperor Naruhito. The Imperial Palace in Tokyo opens its grounds for the Emperor's public birthday greeting.",
                None, [("天皇", "てんのう", "tennō", "emperor"), ("誕生日", "たんじょうび", "tanjōbi", "birthday")],
@@ -2269,11 +2280,14 @@ HOL_INFO = {
                None, [("桜", "さくら", "sakura", "cherry blossom"), ("満開", "まんかい", "mankai", "full bloom")],
                ("/cherry-blossom-in-japanese", "Cherry blossom in Japanese: sakura words and bloom dates")),
     "showa": ("Shōwa Day", "昭和の日", "しょうわのひ", "shōwa no hi", "National holiday",
-              "The birthday of Emperor Shōwa (Hirohito) and the first day of Golden Week.", None, [], None),
+              "The birthday of Emperor Shōwa (Hirohito) and the first day of Golden Week.", None, [],
+              ("/golden-week", "Golden Week day by day")),
     "kenpou": ("Constitution Memorial Day", "憲法記念日", "けんぽうきねんび", "kenpō kinenbi", "National holiday",
-               "Marks the day Japan's postwar constitution took effect in 1947.", None, [], None),
+               "Marks the day Japan's postwar constitution took effect in 1947.", None, [],
+               ("/golden-week", "Golden Week day by day")),
     "midori": ("Greenery Day", "みどりの日", "みどりのひ", "midori no hi", "National holiday",
-               "A day to enjoy nature. Many parks and gardens are free to enter.", None, [], None),
+               "A day to enjoy nature. Many parks and gardens are free to enter.", None, [],
+               ("/golden-week", "Golden Week day by day")),
     "kodomo": ("Children's Day", "こどもの日", "こどものひ", "kodomo no hi", "National holiday",
                "The last day of Golden Week. Families fly carp streamers, <i>koinobori</i>, so their children grow up strong like carp swimming upstream, display a samurai helmet, and eat <i>kashiwa mochi</i>.",
                ("こどものひ", "kodomo no hi", "Children's Day"),
@@ -2289,7 +2303,8 @@ HOL_INFO = {
              "Japan's newest national holiday, first held in 2016.", None, [("山", "やま", "yama", "mountain")], None),
     "obon": ("Obon", "お盆", "おぼん", "obon", "Tradition, not a day off",
              "In mid-August, people return to their hometowns to welcome the spirits of their ancestors. Towns hold <i>bon odori</i> dances, and on the last night fires and floating lanterns send the spirits back. It is not a national holiday, but many companies close, and trains and highways are at their busiest.",
-             None, [("盆踊り", "ぼんおどり", "bon odori", "Obon dance"), ("帰省", "きせい", "kisei", "going back to your hometown")], None),
+             ("お盆", "obon", "Obon"), [("盆踊り", "ぼんおどり", "bon odori", "Obon dance"), ("帰省", "きせい", "kisei", "going back to your hometown")],
+             ("/obon", "Obon guide: the days, the dances and the words")),
     "keirou": ("Respect for the Aged Day", "敬老の日", "けいろうのひ", "keirō no hi", "National holiday",
                "A day to honor older people. Towns send gifts to residents who turn 100.", None, [], None),
     "shuubun": ("Autumnal Equinox Day", "秋分の日", "しゅうぶんのひ", "shūbun no hi", "National holiday",
@@ -2298,14 +2313,20 @@ HOL_INFO = {
     "sports": ("Sports Day", "スポーツの日", "スポーツの日", "supōtsu no hi", "National holiday",
                "Started as Health and Sports Day to remember the opening of the 1964 Tokyo Olympics. Many schools hold their sports festival, <i>undōkai</i>, around this time.",
                None, [("運動会", "うんどうかい", "undōkai", "school sports day")], None),
+    "tsukimi": ("Tsukimi (moon viewing)", "お月見", "おつきみ", "otsukimi", "Tradition, not a day off",
+                "On 十五夜 (jūgoya), the night of the harvest moon, families set out round rice dumplings and pampas grass by a window and look at the moon, where Japanese folklore sees a rabbit pounding rice cakes.",
+                ("月がきれいですね", "tsuki ga kirei desu ne", "The moon is beautiful, isn't it?"), [("月見団子", "つきみだんご", "tsukimi dango", "moon-viewing dumplings")],
+                ("/tsukimi", "Tsukimi guide: the date, the dumplings and the words")),
     "halloween": ("Halloween", "ハロウィン", "ハロウィン", "harowin", "Popular custom, not a day off",
                   "Not a traditional holiday, but costume parties are popular, and crowds in costume fill Tokyo's Shibuya district.",
-                  ("ハッピーハロウィン", "happī harowin", "Happy Halloween"), [], None),
+                  ("ハッピーハロウィン", "happī harowin", "Happy Halloween"), [],
+                  ("/halloween-in-japan", "Halloween in Japan: Shibuya, trick or treat and words")),
     "bunka": ("Culture Day", "文化の日", "ぶんかのひ", "bunka no hi", "National holiday",
               "A day for the arts and learning. The Order of Culture is awarded at the Imperial Palace.", None, [], None),
     "shichigosan": ("Shichi-Go-San", "七五三", "しちごさん", "shichi-go-san", "Tradition, not a day off",
                     "The name means seven-five-three. Girls aged 3 and 7 and boys aged 5 (and 3 in some areas) visit a shrine in kimono, usually on a weekend near November 15, and get long sticks of <i>chitose ame</i>, thousand-year candy.",
-                    None, [("千歳飴", "ちとせあめ", "chitose ame", "thousand-year candy")], None),
+                    ("七五三おめでとう", "shichi-go-san omedetō", "Happy Shichi-Go-San"), [("千歳飴", "ちとせあめ", "chitose ame", "thousand-year candy")],
+                    ("/shichi-go-san", "Shichi-Go-San guide and words")),
     "kinrou": ("Labor Thanksgiving Day", "勤労感謝の日", "きんろうかんしゃのひ", "kinrō kansha no hi", "National holiday",
                "A day to thank workers, with roots in the old harvest festival, <i>niinamesai</i>.", None, [], None),
     "christmas": ("Christmas", "クリスマス", "クリスマス", "kurisumasu", "Popular custom, not a day off",
@@ -2315,7 +2336,7 @@ HOL_INFO = {
     "oomisoka": ("New Year's Eve", "大晦日", "おおみそか", "ōmisoka", "Tradition, not a day off",
                  "Families eat <i>toshikoshi soba</i>, year-crossing noodles, and temple bells ring 108 times at midnight, <i>joya no kane</i>. Before the year ends, people part with よいおとしを (yoi otoshi o), Have a good New Year.",
                  ("よいおとしを", "yoi otoshi o", "Have a good New Year"), [("年越しそば", "としこしそば", "toshikoshi soba", "year-crossing soba")],
-                 ("/christmas-in-japanese#new-year", "New Year words and a free tracing sheet")),
+                 ("/happy-new-year-in-japanese", "Happy New Year in Japanese: what to say and when")),
     "furikae": ("Substitute holiday", "振替休日", "ふりかえきゅうじつ", "furikae kyūjitsu", "National holiday",
                 "When a national holiday falls on a Sunday, the next weekday is a day off instead.", None, [], None),
     "kokumin": ("Citizens' Holiday", "国民の休日", "こくみんのきゅうじつ", "kokumin no kyūjitsu", "National holiday",
@@ -2326,7 +2347,7 @@ HOL_INFO = {
 def hub_events(y):
     ev = [(d, k) for d, k in national_holidays(y)]
     ev += [(_date(y, 2, SETSUBUN_DAY[y]), "setsubun"), (_date(y, 2, 14), "valentine"), (_date(y, 3, 3), "hinamatsuri"),
-           (_date(y, 7, 7), "tanabata"), (_date(y, 8, 13), "obon"), (_date(y, 10, 31), "halloween"),
+           (_date(y, 7, 7), "tanabata"), (_date(y, 8, 13), "obon"), (_date(y, *TSUKIMI_DAY[y]), "tsukimi"), (_date(y, 10, 31), "halloween"),
            (_date(y, 11, 15), "shichigosan"), (_date(y, 12, 25), "christmas"), (_date(y, 12, 31), "oomisoka")]
     return sorted(ev)
 
@@ -2349,7 +2370,8 @@ def hub_section(k, d=None):
     if words:
         bits.append(hol_word_cards(words))
     if link:
-        bits.append('<p class="hs-more"><a href="%s">%s →</a></p>' % (link[0], E(link[1])))
+        links = link if isinstance(link, list) else [link]
+        bits.append('<p class="hs-more">%s</p>' % " · ".join('<a href="%s">%s →</a>' % (u, E(t)) for u, t in links))
     bits.append("</article>")
     return "\n        ".join(bits)
 
@@ -2394,7 +2416,7 @@ def holidays_hub():
         body = "\n        ".join(hub_section(k, d) for d, k in items)
         if sid == "spring":
             body += ('\n        <p class="hs-gw">April 29 to May 5 is <b>Golden Week</b> (ゴールデンウィーク, gōruden wīku): '
-                     'Shōwa Day, Constitution Memorial Day, Greenery Day and Children&#39;s Day in one week.</p>')
+                     'Shōwa Day, Constitution Memorial Day, Greenery Day and Children&#39;s Day in one week. <a href="/golden-week">Golden Week day by day →</a></p>')
         secs.append((sid, h2, '      <div class="hs-list">\n        %s\n      </div>' % body))
     cal = ('      <p>National holidays are days off for schools, banks and most offices. Festivals and customs are marked "not a day off".</p>\n'
            '      <div class="table-scroll"><table class="facts hol-cal"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>Japanese</th><th>Romaji</th><th></th></tr></thead>'
@@ -2419,7 +2441,7 @@ def holidays_hub():
         words=words, faq=HUB_FAQ, promo="Learn to read the holiday names yourself",
         related=['<a href="/">Hiragana chart</a>: every name on this page is written in hiragana, with audio and stroke order.',
                  '<a href="/kanji-to-hiragana">Kanji to hiragana converter</a>: paste any holiday name to see how it is read.',
-                 'Full guides with free tracing sheets: <a href="%s">Setsubun</a>, <a href="%s">Valentine&#39;s Day</a>, <a href="/hinamatsuri">Hinamatsuri</a>, <a href="/cherry-blossom-in-japanese">cherry blossoms</a>, <a href="/childrens-day-japan">Children&#39;s Day</a>, <a href="/tanabata">Tanabata</a> and <a href="/christmas-in-japanese">Christmas</a>.' % (SETSUBUN_PAGE, VALENTINE_PAGE)]))
+                 'Full guides with free tracing sheets: <a href="%s">Setsubun</a>, <a href="%s">Valentine&#39;s Day</a>, <a href="/hinamatsuri">Hinamatsuri</a>, <a href="/cherry-blossom-in-japanese">cherry blossoms</a>, <a href="/childrens-day-japan">Children&#39;s Day</a>, <a href="/tanabata">Tanabata</a>, <a href="/obon">Obon</a>, <a href="/tsukimi">Tsukimi</a>, <a href="/halloween-in-japan">Halloween</a>, <a href="/shichi-go-san">Shichi-Go-San</a>, <a href="/christmas-in-japanese">Christmas</a> and <a href="/happy-new-year-in-japanese">New Year</a>.' % (SETSUBUN_PAGE, VALENTINE_PAGE)]))
 
 
 # ---- Setsubun -------------------------------------------------------------
@@ -2877,6 +2899,457 @@ def tanabata_page():
                  '<a href="/japanese-keyboard">Japanese keyboard</a>: type <code>tanabata</code> to write たなばた.']))
 
 
+# ---- Batch 3 ------------------------------------------------------------------
+NEWYEAR_PAGE = "/happy-new-year-in-japanese"
+SEIJIN_PAGE = "/coming-of-age-day"
+WHITEDAY_PAGE = "/white-day"
+GW_PAGE = "/golden-week"
+OBON_PAGE = "/obon"
+TSUKIMI_PAGE = "/tsukimi"
+HALLOWEEN_PAGE = "/halloween-in-japan"
+SHICHIGOSAN_PAGE = "/shichi-go-san"
+TSUKIMI_DAY = {2027: (9, 15), 2028: (10, 3), 2029: (9, 22)}  # 十五夜, the 15th night of the 8th lunar month
+
+
+def _wd(d):
+    return "%s, %s" % (_fmt(d), WEEKDAYS[d.weekday()])
+
+
+def newyear_page():
+    y = HOLIDAY_YEAR
+    holiday_page(dict(
+        path=NEWYEAR_PAGE, theme="ny", crumb="Happy New Year in Japanese",
+        title="Happy New Year in Japanese: Akemashite Omedetou & New Year Customs",
+        desc=("Happy New Year in Japanese is あけましておめでとうございます (akemashite omedetō gozaimasu). When to say it, the casual and card versions, "
+              "what to say before January 1, New Year customs, with audio and a free tracing sheet."),
+        h1="Happy New Year in Japanese", kicker="🎍 Phrase guide · January 1, %d" % y, big="あけましておめでとう",
+        answer=("How do you say Happy New Year in Japanese?",
+                "Happy New Year in Japanese is あけましておめでとうございます (<b>akemashite omedetō gozaimasu</b>). With friends, drop ございます: "
+                "あけましておめでとう. Say it only from January 1. Before that, people say 良いお年を (<b>yoi otoshi o</b>), Have a good New Year."),
+        lede="The polite and casual ways to say it, the line that always follows, what to write on a card, and what Japanese families do at New Year.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one. The first two are said on or after January 1.</p>",
+             [("あけましておめでとうございます", "あけましておめでとうございます", "akemashite omedetō gozaimasu", "Happy New Year (polite)", "To teachers, coworkers, neighbors and anyone older."),
+              ("あけましておめでとう", "あけましておめでとう", "akemashite omedetō", "Happy New Year (casual)", "Friends and family."),
+              ("今年もよろしくお願いします", "ことしもよろしくおねがいします", "kotoshi mo yoroshiku onegai shimasu", "I look forward to this year with you", "Said right after the greeting. It has no real English match."),
+              ("あけおめ", "あけおめ", "akeome", "Happy New Year (slang)", "Text messages between friends: あけおめ、ことよろ!"),
+              ("良いお年を", "よいおとしを", "yoi otoshi o", "Have a good New Year", "Before January 1: the last time you see someone in December."),
+              ("謹賀新年", "きんがしんねん", "kinga shinnen", "Happy New Year (formal)", "Written on New Year cards, not said aloud.")]),
+        write=("How to write Happy New Year in hiragana and kanji",
+               "<p>あけまして means the year has opened, and おめでとう means congratulations. People write it in hiragana, or with kanji as 明けましておめでとう.</p>",
+               [("Hiragana", "あけましておめでとう", "a-ke-ma-shi-te o-me-de-to-u. The う makes a long ō."),
+                ("Kanji + hiragana", "明けましておめでとう", "明 means bright, open."),
+                ("Hiragana", "ことしもよろしく", "kotoshi mo yoroshiku: this year too, please."),
+                ("Kanji", "謹賀新年", "On cards: 謹 respectfully, 賀 celebrate, 新年 New Year."),
+                ("Hiragana", "おしょうがつ", "oshōgatsu, the New Year holidays.")]),
+        sections=[("when", "When to say each one", """      <table class="facts"><tbody>
+        <tr><th scope="row">Until December 31</th><td><span class="jp" lang="ja">良いお年を</span> (yoi otoshi o): Have a good New Year. Never あけましておめでとう yet, because the year has not opened.</td></tr>
+        <tr><th scope="row">January 1 to about January 7</th><td><span class="jp" lang="ja">あけましておめでとうございます</span>, then <span class="jp" lang="ja">今年もよろしくお願いします</span>. Say it the first time you see each person this year.</td></tr>
+        <tr><th scope="row">After about January 15</th><td>Stop the greeting and say <span class="jp" lang="ja">今年もよろしくお願いします</span> alone, if at all.</td></tr>
+        <tr><th scope="row">If there was a death in the family</th><td>People skip おめでとう for that year and send a mourning card, 喪中はがき (mochū hagaki), in November instead.</td></tr>
+      </tbody></table>"""),
+                  ("customs", "What Japanese families do at New Year", """      <ul class="next-steps">
+        <li><strong><span class="jp" lang="ja">大晦日</span> (ōmisoka), December 31:</strong> a big clean, <span class="jp" lang="ja">年越しそば</span> (toshikoshi soba) noodles for a long life, and temple bells struck 108 times at midnight.</li>
+        <li><strong><span class="jp" lang="ja">初詣</span> (hatsumōde):</strong> the first shrine or temple visit of the year, often in the first three days, with a paper fortune, おみくじ (omikuji).</li>
+        <li><strong><span class="jp" lang="ja">おせち料理</span> (osechi ryōri):</strong> New Year food packed in layered boxes, each dish a wish: black beans for health, herring roe for children.</li>
+        <li><strong><span class="jp" lang="ja">お年玉</span> (otoshidama):</strong> money in small envelopes for children.</li>
+        <li><strong><span class="jp" lang="ja">年賀状</span> (nengajō):</strong> New Year postcards that arrive on January 1, often with the year&#39;s zodiac animal.</li>
+        <li><strong><span class="jp" lang="ja">門松</span> (kadomatsu):</strong> pine and bamboo by the door to welcome the god of the new year.</li>
+      </ul>
+      <p>Offices and many shops close from about December 29 to January 3. More December words, and Christmas, are on <a href="/christmas-in-japanese">Merry Christmas in Japanese</a>.</p>"""),
+                  ("card", "What to write on a New Year card", """      <p>A typical 年賀状 (nengajō) has three parts. Copy them in this order:</p>
+      <ol>
+        <li><span class="jp" lang="ja">謹賀新年</span> or <span class="jp" lang="ja">あけましておめでとうございます</span></li>
+        <li><span class="jp" lang="ja">昨年はお世話になりました</span> (sakunen wa osewa ni narimashita): Thank you for everything last year.</li>
+        <li><span class="jp" lang="ja">今年もよろしくお願いします</span> (kotoshi mo yoroshiku onegai shimasu), then the date: <span class="jp" lang="ja">令和%d年 元旦</span> or %d年 元旦.</li>
+      </ol>""" % (y - 2018, y))],
+        words=("New Year words", [("お正月", "おしょうがつ", "oshōgatsu", "the New Year holidays"), ("元日", "がんじつ", "ganjitsu", "New Year's Day"),
+                                  ("初詣", "はつもうで", "hatsumōde", "first shrine visit"), ("おみくじ", "おみくじ", "omikuji", "paper fortune"),
+                                  ("お年玉", "おとしだま", "otoshidama", "New Year money"), ("年賀状", "ねんがじょう", "nengajō", "New Year card"),
+                                  ("おせち", "おせち", "osechi", "New Year food"), ("門松", "かどまつ", "kadomatsu", "pine and bamboo decoration"),
+                                  ("大晦日", "おおみそか", "ōmisoka", "New Year's Eve"), ("新年", "しんねん", "shinnen", "new year")]),
+        sheet=("sheet-newyear-phrases", "New Year phrases in hiragana", "hiragana",
+               [("あけまして", "akemashite"), ("おめでとう", "omedetō"), ("おしょうがつ", "oshōgatsu"), ("はつもうで", "hatsumōde"), ("おとしだま", "otoshidama")]),
+        faq=[("How do you say Happy New Year in Japanese?", "あけましておめでとうございます (akemashite omedetō gozaimasu). To friends: あけましておめでとう (akemashite omedetō)."),
+             ("Can you say akemashite omedetou before January 1?", "No. あけまして means the year has opened, so it is said only from January 1. In December, say 良いお年を (yoi otoshi o), Have a good New Year."),
+             ("What does kotoshi mo yoroshiku onegai shimasu mean?", "Roughly, Please be good to me again this year. It always follows the New Year greeting, to friends, family and coworkers."),
+             ("What is akeome?", "Slang for あけましておめでとう, used between friends, often in text messages with ことよろ (kotoyoro), short for 今年もよろしく."),
+             ("How do you write Happy New Year in kanji?", "明けましておめでとう, or 謹賀新年 (kinga shinnen) on New Year cards."),
+             ("How long do people say Happy New Year in Japan?", "The first time you meet each person after January 1, usually until about January 7, the end of the New Year period called 松の内 (matsu no uchi).")],
+        promo="Start the year writing kanji: 新, 年 and more",
+        related=['<a href="%s">Japanese holidays %d</a>: what comes after New Year.' % (HOL_PAGE, y),
+                 '<a href="/christmas-in-japanese">Merry Christmas in Japanese</a> and December words.',
+                 '<a href="/japanese-study-goals-2027">2027 study goals bingo</a>: a New Year plan for learning Japanese.']))
+
+
+def seijin_page():
+    y = HOLIDAY_YEAR
+    d = _nth_monday(y, 1, 2)
+    holiday_page(dict(
+        path=SEIJIN_PAGE, theme="seijin", crumb="Coming of Age Day",
+        title="Coming of Age Day %d in Japan (Seijin no Hi): Date, Furisode & Words" % y,
+        desc=("Coming of Age Day, 成人の日 (seijin no hi), is a national holiday on %s %d. The ceremony for 20-year-olds, furisode kimono, "
+              "what to say, how to write it in hiragana and kanji, with audio and a free tracing sheet." % (_wd(d), y)),
+        h1="Coming of Age Day in Japan: Seijin no Hi", kicker="👘 National holiday · %s, %d" % (_wd(d), y), big="成人の日",
+        answer=("What is Coming of Age Day in Japan?",
+                "Coming of Age Day, 成人の日 (<b>seijin no hi</b>), is a national holiday on the second Monday of January, %s in %d. "
+                "Towns hold a ceremony, 成人式 (seijinshiki), for young people turning 20 that school year. Many women wear a long-sleeved "
+                "<i>furisode</i> kimono, and many men a suit or <i>hakama</i>." % (_fmt(d), y)),
+        lede="Why the age is 20 even though adulthood is now 18, what happens at the ceremony, and what to say to someone coming of age.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("成人の日", "せいじんのひ", "seijin no hi", "Coming of Age Day", "成人 (せいじん) means adult."),
+              ("成人おめでとう", "せいじんおめでとう", "seijin omedetō", "Congratulations on coming of age", "Add ございます to be polite."),
+              ("成人式", "せいじんしき", "seijinshiki", "coming-of-age ceremony", ""),
+              ("二十歳", "はたち", "hatachi", "twenty years old", "A special reading: not にじゅっさい."),
+              ("振袖", "ふりそで", "furisode", "long-sleeved kimono", "Worn by young, unmarried women.")]),
+        write=("How to write it in hiragana and kanji",
+               "<p>二十歳 has a reading of its own, はたち, which you learn as one word, like 七夕 (たなばた).</p>",
+               [("Hiragana", "せいじんのひ", "se-i-ji-n no hi."), ("Kanji", "成人の日", "成 become, 人 person, 日 day."),
+                ("Hiragana", "はたち", "Twenty years old."), ("Kanji", "二十歳", "Also read にじゅっさい in counting, but はたち for this age."),
+                ("Hiragana", "ふりそで", "Furisode kimono.")]),
+        sections=[("ceremony", "What happens at the ceremony", """      <ul class="next-steps">
+        <li><strong>The ceremony.</strong> Cities hold it in a hall on the holiday or the day before: speeches from the mayor, sometimes a guest, and gifts.</li>
+        <li><strong>The clothes.</strong> A furisode can cost more than a car to buy, so most families rent one, and book a hair and makeup appointment at dawn. Photos at a studio are often taken months earlier.</li>
+        <li><strong>The reunion.</strong> For most people the real event is seeing middle school friends again, with parties that night.</li>
+        <li><strong>The shrine visit.</strong> Many go to a shrine afterwards to pray for their adult life.</li>
+      </ul>"""),
+                  ("age", "Adults at 18, ceremony at 20", """      <p>Japan lowered the age of adulthood from 20 to 18 in April 2022. Most cities still invite 20-year-olds, now often calling the event 二十歳のつどい (hatachi no tsudoi), the gathering of 20-year-olds, because 18-year-olds are busy with university entrance exams in January. Drinking and smoking are still allowed only from 20.</p>""")],
+        words=("Coming of Age Day words", [("成人", "せいじん", "seijin", "adult"), ("成人式", "せいじんしき", "seijinshiki", "ceremony"),
+                                          ("二十歳", "はたち", "hatachi", "20 years old"), ("大人", "おとな", "otona", "grown-up"),
+                                          ("振袖", "ふりそで", "furisode", "long-sleeved kimono"), ("袴", "はかま", "hakama", "pleated trousers"),
+                                          ("着物", "きもの", "kimono", "kimono"), ("同級生", "どうきゅうせい", "dōkyūsei", "classmate")]),
+        sheet=("sheet-seijin", "Coming of Age words in hiragana", "hiragana",
+               [("せいじんのひ", "seijin no hi"), ("せいじんしき", "seijinshiki"), ("はたち", "hatachi"), ("おとな", "otona"), ("ふりそで", "furisode")]),
+        faq=[("When is Coming of Age Day %d?" % y, "%s, %d. It is always the second Monday of January, and a national holiday." % (_wd(d), y)),
+             ("What is Coming of Age Day called in Japanese?", "成人の日 (せいじんのひ, seijin no hi). The ceremony is 成人式 (seijinshiki)."),
+             ("What age is Coming of Age Day in Japan?", "20. Adulthood became 18 in 2022, but most cities still hold the ceremony for people turning 20 that school year."),
+             ("Why is 二十歳 read hatachi?", "It is an old word for twenty years old, kept as a special reading. In counting, 20 years is にじゅっさい, but for this age people say はたち."),
+             ("What is a furisode?", "振袖 (ふりそで), a kimono with very long sleeves, worn by young unmarried women for the ceremony, weddings and New Year."),
+             ("How do you congratulate someone on Coming of Age Day?", "成人おめでとう (seijin omedetō), or politely ご成人おめでとうございます (go-seijin omedetō gozaimasu).")],
+        promo="Learn to write 成, 人 and the kanji adults use",
+        related=['<a href="%s">Japanese holidays %d</a>: every holiday of the year.' % (HOL_PAGE, y),
+                 '<a href="%s">Happy New Year in Japanese</a>, the week before.' % NEWYEAR_PAGE,
+                 '<a href="%s">Shichi-Go-San</a>: the celebration for children aged 3, 5 and 7.' % SHICHIGOSAN_PAGE]))
+
+
+def whiteday_page():
+    y = HOLIDAY_YEAR
+    holiday_page(dict(
+        path=WHITEDAY_PAGE, theme="whiteday", crumb="White Day",
+        title="White Day in Japan (March 14): Return Gifts, Meaning & Japanese Words",
+        desc=("White Day, ホワイトデー, is March 14 in Japan, when people return the Valentine's chocolate. What to give, what 三倍返し means, "
+              "how to say thank you, with audio and a free tracing sheet."),
+        h1="White Day in Japan: March 14", kicker="🤍 Custom · %s, %d" % (_when(3, 14), y), big="ホワイトデー",
+        answer=("What is White Day?",
+                "White Day, ホワイトデー (<b>howaito dē</b>), is March 14, one month after Valentine's Day. In Japan women give chocolate on "
+                "February 14, and on White Day the people who received it give a gift back, an お返し (<b>okaeshi</b>). "
+                "It began in Japan in the late 1970s and spread to Korea, China and Taiwan."),
+        lede="What people give, the joke about paying back three times, and how to say thank you in Japanese.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("ホワイトデー", "ホワイトデー", "howaito dē", "White Day", "From English, so it is written in katakana."),
+              ("お返し", "おかえし", "okaeshi", "a return gift", ""),
+              ("三倍返し", "さんばいがえし", "sanbai gaeshi", "paying back three times", "The half-joking rule for White Day."),
+              ("ありがとう", "ありがとう", "arigatō", "thank you", ""),
+              ("いつもありがとう", "いつもありがとう", "itsumo arigatō", "thanks for everything", "A favorite line for a White Day card.")]),
+        write=("How to write White Day in katakana",
+               "<p>Words from English are written in katakana. The ー makes the vowel before it long.</p>",
+               [("Katakana", "ホワイトデー", "ho-wa-i-to-de-e."), ("Katakana", "キャンディー", "kyandī, candy."),
+                ("Katakana", "クッキー", "kukkī, cookie. The small ッ doubles the k."), ("Hiragana", "おかえし", "okaeshi, a return gift."),
+                ("Hiragana", "ありがとう", "arigatō.")]),
+        sections=[("gifts", "What people give on White Day", """      <table class="facts"><tbody>
+        <tr><th scope="row">For a partner</th><td>Jewelry, a bag, flowers or a dinner: something worth more than the chocolate.</td></tr>
+        <tr><th scope="row">For coworkers</th><td>A box of sweets to share, in return for <i>giri choko</i>, chocolate given out of politeness.</td></tr>
+        <tr><th scope="row">For friends</th><td>Cookies, candy or macarons.</td></tr>
+      </tbody></table>
+      <p>Some sweets carry a message: candy (キャンディー) is said to mean I like you, cookies (クッキー) that you are a friend, and marshmallows (マシュマロ) a polite no. Most people do not take it seriously, but some shops print the list.</p>
+      <p>The rules for February 14 are on <a href="%s">Valentine&#39;s Day in Japan</a>.</p>""" % VALENTINE_PAGE),
+                  ("sanbai", "Sanbai gaeshi: pay back three times", """      <p>三倍返し (さんばいがえし, sanbai gaeshi) is the saying that a White Day gift should be worth three times the chocolate. It is mostly a joke, and many people now give back the same value. The words also appear in dramas meaning revenge three times over, as in the famous line 倍返しだ (baigaeshi da), I will pay you back double.</p>""")],
+        words=("White Day words", [("ホワイトデー", "ホワイトデー", "howaito dē", "White Day"), ("お返し", "おかえし", "okaeshi", "return gift"),
+                                   ("義理チョコ", "ぎりチョコ", "giri choko", "courtesy chocolate"), ("本命", "ほんめい", "honmei", "true love"),
+                                   ("お菓子", "おかし", "okashi", "sweets"), ("花束", "はなたば", "hanataba", "bouquet"),
+                                   ("感謝", "かんしゃ", "kansha", "gratitude"), ("気持ち", "きもち", "kimochi", "feelings")]),
+        sheet=("sheet-whiteday", "White Day words in katakana", "katakana",
+               [("ホワイトデー", "howaito dē"), ("キャンディー", "kyandī"), ("クッキー", "kukkī"), ("マシュマロ", "mashumaro"), ("チョコ", "choko")]),
+        faq=[("When is White Day?", "March 14, one month after Valentine's Day. In %d it is a %s." % (y, WEEKDAYS[_date(y, 3, 14).weekday()])),
+             ("What is White Day in Japan?", "The day people who received chocolate on Valentine's Day give a gift back, an お返し (okaeshi)."),
+             ("What do you give on White Day?", "Sweets for coworkers and friends; jewelry, flowers or a dinner for a partner."),
+             ("What does sanbai gaeshi mean?", "三倍返し, paying back three times: the half-joking rule that a White Day gift should be worth three times the chocolate."),
+             ("Is White Day only in Japan?", "It started in Japan in the late 1970s and is also popular in South Korea, China and Taiwan."),
+             ("How do you write White Day in Japanese?", "ホワイトデー, in katakana, because it comes from English.")],
+        promo="Learn katakana and kanji with printable workbooks",
+        related=['<a href="%s">Valentine&#39;s Day in Japan</a>, a month earlier.' % VALENTINE_PAGE,
+                 '<a href="%s">I love you in Japanese</a>.' % LOVE_PAGE,
+                 '<a href="/katakana-chart">Katakana chart</a>: every katakana, with audio.']))
+
+
+def gw_page():
+    y = HOLIDAY_YEAR
+    start, end = _date(y, 4, 29), _date(y, 5, 5)
+    days = []
+    d = start
+    while d <= end:
+        hol = {(4, 29): ("Shōwa Day", "昭和の日"), (5, 3): ("Constitution Memorial Day", "憲法記念日"),
+               (5, 4): ("Greenery Day", "みどりの日"), (5, 5): ("Children's Day", "こどもの日")}.get((d.month, d.day))
+        off = hol or d.weekday() >= 5
+        days.append('<tr%s><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            ' class="off"' if off else "", _fmt(d), WEEKDAYS[d.weekday()],
+            ('%s <span class="jp" lang="ja">%s</span>' % (E(hol[0]), hol[1])) if hol else ("Weekend" if d.weekday() >= 5 else "Working day")))
+        d += _td(days=1)
+    holiday_page(dict(
+        path=GW_PAGE, theme="gw", crumb="Golden Week",
+        title="Golden Week %d in Japan: Dates, Holidays & Japanese Words" % y,
+        desc=("Golden Week %d runs from April 29 to May 5: four national holidays in one week. The dates, what each holiday is, "
+              "travel tips, the Japanese words with audio, and a free tracing sheet." % y),
+        h1="Golden Week %d in Japan" % y, kicker="🎏 April 29 – May 5, %d" % y, big="ゴールデンウィーク",
+        answer=("What is Golden Week?",
+                "Golden Week, ゴールデンウィーク (<b>gōruden wīku</b>), is the week from April 29 to May 5 with four national holidays: Shōwa Day, "
+                "Constitution Memorial Day, Greenery Day and Children's Day. With the weekend, most people get several days off in a row, "
+                "and it is the busiest travel week of the year in Japan."),
+        lede="The %d calendar day by day, what each holiday is, and what it means for travel." % y,
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("ゴールデンウィーク", "ゴールデンウィーク", "gōruden wīku", "Golden Week", "A Japanese word made from English. Often shortened to GW."),
+              ("昭和の日", "しょうわのひ", "shōwa no hi", "Shōwa Day, April 29", ""),
+              ("憲法記念日", "けんぽうきねんび", "kenpō kinenbi", "Constitution Memorial Day, May 3", ""),
+              ("みどりの日", "みどりのひ", "midori no hi", "Greenery Day, May 4", ""),
+              ("こどもの日", "こどものひ", "kodomo no hi", "Children's Day, May 5", ""),
+              ("連休", "れんきゅう", "renkyū", "days off in a row", "")]),
+        write=("How to write Golden Week in katakana",
+               "<p>Golden Week is written in katakana because it is made from English words, though no English speaker made it.</p>",
+               [("Katakana", "ゴールデンウィーク", "go-o-ru-de-n wi-i-ku. The small ィ makes wi."), ("Hiragana", "れんきゅう", "renkyū."),
+                ("Kanji", "大型連休", "ōgata renkyū, a long holiday: the name used by the public broadcaster NHK.")]),
+        sections=[("calendar", "Golden Week %d, day by day" % y, """      <div class="table-scroll"><table class="hol-cal"><thead><tr><th>Date</th><th>Day</th><th>What it is</th></tr></thead><tbody>%s</tbody></table></div>
+      <p>Days in bold are days off for most offices and schools. Many companies also close on the working days in between, for a break of up to a week.</p>""" % "".join(days)),
+                  ("holidays", "The four holidays", """      <ul class="next-steps">
+        <li><strong>Shōwa Day, <span class="jp" lang="ja">昭和の日</span>, April 29:</strong> the birthday of Emperor Shōwa (Hirohito), a day to reflect on his era.</li>
+        <li><strong>Constitution Memorial Day, <span class="jp" lang="ja">憲法記念日</span>, May 3:</strong> Japan&#39;s postwar constitution took effect on this day in 1947.</li>
+        <li><strong>Greenery Day, <span class="jp" lang="ja">みどりの日</span>, May 4:</strong> a day to enjoy nature; many parks and gardens are free.</li>
+        <li><strong>Children&#39;s Day, <span class="jp" lang="ja">こどもの日</span>, May 5:</strong> carp streamers and samurai helmets. See <a href="%s">Children&#39;s Day in Japan</a>.</li>
+      </ul>""" % KODOMO_PAGE),
+                  ("travel", "Visiting Japan in Golden Week", """      <p>Trains, flights and hotels are full and expensive, and popular sights are crowded, especially May 3 to 5. The return rush on the last day is called U ターン (yū tān), U-turn. If you can, visit the week before or after; the weather in early May is warm and dry, and the late cherry blossoms may still be out in the north (see <a href="%s">cherry blossom dates</a>).</p>""" % SAKURA_PAGE)],
+        words=("Golden Week words", [("連休", "れんきゅう", "renkyū", "days off in a row"), ("祝日", "しゅくじつ", "shukujitsu", "national holiday"),
+                                     ("旅行", "りょこう", "ryokō", "trip"), ("帰省", "きせい", "kisei", "going home"),
+                                     ("渋滞", "じゅうたい", "jūtai", "traffic jam"), ("混雑", "こんざつ", "konzatsu", "crowds"),
+                                     ("休み", "やすみ", "yasumi", "day off"), ("新緑", "しんりょく", "shinryoku", "fresh green leaves")]),
+        sheet=("sheet-gw", "Golden Week words in hiragana", "hiragana",
+               [("れんきゅう", "renkyū"), ("やすみ", "yasumi"), ("りょこう", "ryokō"), ("しゅくじつ", "shukujitsu"), ("みどりのひ", "midori no hi")]),
+        faq=[("When is Golden Week %d?" % y, "April 29 to May 5, %d. The national holidays are April 29, May 3, May 4 and May 5." % y),
+             ("What is Golden Week in Japanese?", "ゴールデンウィーク (gōruden wīku), a word made in Japan from English. It is often written GW."),
+             ("Why is it called Golden Week?", "A film company in the 1950s noticed that cinemas were fullest in this week and named it after golden time, the best hours for radio."),
+             ("Is everything closed during Golden Week?", "No. Shops, restaurants and sights stay open and are busy. Offices, banks and schools close on the holidays."),
+             ("Is Golden Week a good time to visit Japan?", "The weather is good, but travel is crowded and expensive. The weeks just before or after are easier."),
+             ("What are the four holidays of Golden Week?", "Shōwa Day (April 29), Constitution Memorial Day (May 3), Greenery Day (May 4) and Children's Day (May 5).")],
+        promo="Read holiday names in kanji: learn them stroke by stroke",
+        related=['<a href="%s">Japanese holidays %d</a>: all the national holidays.' % (HOL_PAGE, y),
+                 '<a href="%s">Children&#39;s Day</a>, the last day of Golden Week.' % KODOMO_PAGE,
+                 '<a href="%s">Cherry blossom in Japanese</a>.' % SAKURA_PAGE]))
+
+
+def obon_page():
+    y = HOLIDAY_YEAR
+    holiday_page(dict(
+        path=OBON_PAGE, theme="obon", crumb="Obon",
+        title="Obon %d in Japan: Dates, Meaning, Bon Odori & Japanese Words" % y,
+        desc=("Obon (お盆) is around August 13–16, %d, when Japanese families welcome the spirits of their ancestors. The customs, bon odori dances, "
+              "the fires, how to write it in hiragana and kanji, with audio and a free tracing sheet." % y),
+        h1="Obon in Japan: Festival of the Ancestors", kicker="🏮 Tradition · August 13–16, %d" % y, big="お盆",
+        answer=("What is Obon?",
+                "Obon, お盆 (<b>obon</b>), is a Buddhist time in mid-August when families believe the spirits of their ancestors come home. "
+                "People return to their hometowns, clean the family grave, dance <i>bon odori</i>, and send the spirits off with fire and lanterns. "
+                "It is not a national holiday, but many companies close for the week."),
+        lede="What happens on each day, the dances and fires, and the words to know.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("お盆", "おぼん", "obon", "Obon", "The same word as a serving tray, お盆."),
+              ("盆踊り", "ぼんおどり", "bon odori", "Bon dance", ""),
+              ("お墓参り", "おはかまいり", "ohakamairi", "visiting the family grave", ""),
+              ("迎え火", "むかえび", "mukaebi", "welcoming fire", "Lit on the first evening to guide the spirits home."),
+              ("送り火", "おくりび", "okuribi", "send-off fire", "Lit on the last evening to send them back.")]),
+        write=("How to write Obon in hiragana and kanji",
+               "<p>The お in front is polite, as in お茶 (ocha), tea. 盆 alone appears in words like 盆踊り.</p>",
+               [("Hiragana", "おぼん", "o-bo-n."), ("Kanji", "お盆", "盆 is the kanji for tray, and for the festival."),
+                ("Hiragana", "ぼんおどり", "bon odori."), ("Kanji", "盆踊り", "踊り means dance.")]),
+        sections=[("days", "What happens during Obon", """      <table class="facts"><tbody>
+        <tr><th scope="row">August 13</th><td><span class="jp" lang="ja">迎え火</span> (mukaebi): a small fire by the door guides the spirits home. Families clean the grave and set out food, fruit, and a cucumber horse and an eggplant cow, so the spirits arrive fast and leave slowly.</td></tr>
+        <tr><th scope="row">August 14–15</th><td>Families gather, a monk may visit to chant, and towns hold <span class="jp" lang="ja">盆踊り</span> dances in the evening.</td></tr>
+        <tr><th scope="row">August 16</th><td><span class="jp" lang="ja">送り火</span> (okuribi): fires send the spirits back. In Kyoto, five giant fires light the mountains, <span class="jp" lang="ja">五山送り火</span> (gozan no okuribi); elsewhere, lanterns float down rivers, <span class="jp" lang="ja">灯籠流し</span> (tōrō nagashi).</td></tr>
+      </tbody></table>
+      <p>Tokyo and some other areas hold Obon a month earlier, around July 15.</p>"""),
+                  ("dance", "Bon odori", """      <p>Bon odori is a circle dance around a wooden tower, a やぐら (yagura), with taiko drums and folk songs. Anyone can join: watch the person in front and copy. People wear a light cotton kimono, a ゆかた (yukata). Famous ones include Awa Odori in Tokushima and Gujō Odori in Gifu, which goes on all night.</p>
+      <p>Obon is also when trains and roads are at their busiest, as people go home: 帰省ラッシュ (kisei rasshu).</p>""")],
+        words=("Obon words", [("お盆", "おぼん", "obon", "Obon"), ("先祖", "せんぞ", "senzo", "ancestors"),
+                             ("お墓", "おはか", "ohaka", "grave"), ("盆踊り", "ぼんおどり", "bon odori", "Bon dance"),
+                             ("ゆかた", "ゆかた", "yukata", "summer kimono"), ("提灯", "ちょうちん", "chōchin", "paper lantern"),
+                             ("帰省", "きせい", "kisei", "going home"), ("太鼓", "たいこ", "taiko", "drum"), ("夏", "なつ", "natsu", "summer")]),
+        sheet=("sheet-obon", "Obon words in hiragana", "hiragana",
+               [("おぼん", "obon"), ("ぼんおどり", "bon odori"), ("おはかまいり", "ohakamairi"), ("ゆかた", "yukata"), ("ちょうちん", "chōchin")]),
+        faq=[("When is Obon %d?" % y, "Around August 13–16, %d, in most of Japan. Tokyo and a few other areas hold it around July 13–16." % y),
+             ("Is Obon a national holiday in Japan?", "No, but many companies close for several days, and Mountain Day on August 11 is nearby."),
+             ("What do people do during Obon?", "Go back to their hometown, clean and visit the family grave, light welcoming and send-off fires, and join bon odori dances."),
+             ("What is bon odori?", "盆踊り, a circle dance around a tower with drums and folk songs, held on summer evenings. Anyone can join."),
+             ("Why do people put cucumbers and eggplants out at Obon?", "With chopsticks for legs, the cucumber is a fast horse for the spirits to come home on, and the eggplant a slow cow to take them back."),
+             ("How do you write Obon in Japanese?", "お盆 (おぼん). 盆 is also the word for a tray.")],
+        promo="Learn to write the kanji of Obon, stroke by stroke",
+        related=['<a href="%s">Japanese holidays %d</a>.' % (HOL_PAGE, y),
+                 '<a href="%s">Tanabata</a>, the summer festival before Obon.' % TANABATA_PAGE,
+                 '<a href="%s">Tsukimi</a>, moon viewing in September.' % TSUKIMI_PAGE]))
+
+
+def tsukimi_page():
+    y = HOLIDAY_YEAR
+    m, dd = TSUKIMI_DAY[y]
+    when = _when(m, dd)
+    holiday_page(dict(
+        path=TSUKIMI_PAGE, theme="tsukimi", crumb="Tsukimi",
+        title="Tsukimi %d: Moon Viewing in Japan, Tsukimi Dango & Japanese Words" % y,
+        desc=("Tsukimi, お月見, is moon viewing on the night of the harvest moon, %s %d. The customs, tsukimi dango, "
+              "why 月がきれいですね means I love you, with audio and a free tracing sheet." % (when, y)),
+        h1="Tsukimi: Moon Viewing in Japan", kicker="🌕 Tradition · %s, %d" % (when, y), big="お月見",
+        answer=("What is Tsukimi?",
+                "Tsukimi, お月見 (<b>otsukimi</b>), is moon viewing on 十五夜 (<b>jūgoya</b>), the night of the harvest moon, %s in %d. "
+                "Families set out round rice dumplings and pampas grass by a window, and look at the full moon. It is a tradition, not a day off." % (when, y)),
+        lede="What families do, what the rabbit in the moon is, and the famous line that means I love you.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("お月見", "おつきみ", "otsukimi", "moon viewing", "月 (つき) moon, 見 (み) look."),
+              ("十五夜", "じゅうごや", "jūgoya", "the fifteenth night", "The full moon of the eighth month on the old calendar."),
+              ("月見団子", "つきみだんご", "tsukimi dango", "moon-viewing dumplings", ""),
+              ("中秋の名月", "ちゅうしゅうのめいげつ", "chūshū no meigetsu", "the harvest moon", "Literally the famous moon of mid-autumn."),
+              ("月がきれいですね", "つきがきれいですね", "tsuki ga kirei desu ne", "The moon is beautiful, isn't it?", "Also a famous way to say I love you.")]),
+        write=("How to write Tsukimi in hiragana and kanji",
+               "<p>月 is one of the first kanji learners meet: it also means month, as in 一月 (ichigatsu), January.</p>",
+               [("Hiragana", "おつきみ", "o-tsu-ki-mi."), ("Kanji", "お月見", "月 moon, 見 look."),
+                ("Hiragana", "じゅうごや", "jūgoya: じゅう is long, ご, や."), ("Kanji", "十五夜", "十五 fifteen, 夜 night."),
+                ("Hiragana", "うさぎ", "usagi, rabbit.")]),
+        sections=[("customs", "How Japan celebrates Tsukimi", """      <ul class="next-steps">
+        <li><strong>Dumplings.</strong> 月見団子 (tsukimi dango), white rice dumplings stacked in a pyramid of 15, one for each night of the moon.</li>
+        <li><strong>Pampas grass.</strong> すすき (susuki) stands in a vase, in place of rice plants, to pray for a good harvest.</li>
+        <li><strong>Autumn food.</strong> Sweet potatoes, chestnuts and taro, which is why the moon is also called 芋名月 (imo meigetsu), potato moon.</li>
+        <li><strong>Tsukimi burgers.</strong> Each autumn, fast-food chains sell a 月見バーガー with a fried egg as the moon.</li>
+      </ul>
+      <p>In Japan, the shapes on the moon are a rabbit, うさぎ (usagi), pounding rice cakes. The full moon is not always on 十五夜 itself; it can be a day or two later.</p>"""),
+                  ("love", "Tsuki ga kirei desu ne: I love you", """      <p>A popular story says the writer Natsume Sōseki told a student not to translate I love you as 我君を愛す, because no Japanese person would say that, but as 月がきれいですね (tsuki ga kirei desu ne), The moon is beautiful, isn&#39;t it? There is no proof he said it, but everyone in Japan knows the line, and the classic reply is 死んでもいいわ (shinde mo ii wa), I could die happy. More ways to say it are on <a href="%s">I love you in Japanese</a>.</p>""" % LOVE_PAGE)],
+        words=("Tsukimi words", [("月", "つき", "tsuki", "moon"), ("満月", "まんげつ", "mangetsu", "full moon"),
+                                 ("お月見", "おつきみ", "otsukimi", "moon viewing"), ("団子", "だんご", "dango", "dumpling"),
+                                 ("すすき", "すすき", "susuki", "pampas grass"), ("うさぎ", "うさぎ", "usagi", "rabbit"),
+                                 ("秋", "あき", "aki", "autumn"), ("夜空", "よぞら", "yozora", "night sky")]),
+        sheet=("sheet-tsukimi", "Tsukimi words in hiragana", "hiragana",
+               [("おつきみ", "otsukimi"), ("じゅうごや", "jūgoya"), ("まんげつ", "mangetsu"), ("だんご", "dango"), ("うさぎ", "usagi")]),
+        faq=[("When is Tsukimi %d?" % y, "%s, %d: 十五夜, the 15th night of the 8th month on the old lunar calendar. The date changes every year, from mid-September to early October." % (when, y)),
+             ("What is Tsukimi in Japanese?", "お月見 (おつきみ, otsukimi), moon viewing. The night is 十五夜 (jūgoya)."),
+             ("What do you eat for Tsukimi?", "月見団子 (tsukimi dango), round white rice dumplings, plus autumn foods like sweet potatoes, chestnuts and taro."),
+             ("What does tsuki ga kirei desu ne mean?", "Literally The moon is beautiful, isn't it? It is also a famous, indirect way to say I love you."),
+             ("Why is there a rabbit on the moon in Japan?", "In Japanese folklore, the dark shapes on the moon are a rabbit pounding rice cakes, もちつき (mochitsuki)."),
+             ("Is Tsukimi a holiday in Japan?", "No. It is an evening custom at home. Some temples and gardens hold moon-viewing events.")],
+        promo="Learn to write 月 and the first kanji",
+        related=['<a href="%s">I love you in Japanese</a>.' % LOVE_PAGE,
+                 '<a href="%s">Japanese holidays %d</a>.' % (HOL_PAGE, y),
+                 '<a href="%s">Tanabata</a>, the other night-sky festival.' % TANABATA_PAGE]))
+
+
+def halloween_page():
+    y = HOLIDAY_YEAR
+    holiday_page(dict(
+        path=HALLOWEEN_PAGE, theme="halloween", crumb="Halloween in Japan",
+        title="Halloween in Japan: Shibuya, Trick or Treat & Happy Halloween in Japanese",
+        desc=("How Japan celebrates Halloween: costumes, Shibuya crowds, limited-edition sweets. How to say Happy Halloween and trick or treat in Japanese, "
+              "with audio and a free katakana tracing sheet."),
+        h1="Halloween in Japan", kicker="🎃 October 31, %d" % y, big="ハロウィン",
+        answer=("How is Halloween celebrated in Japan?",
+                "Halloween, ハロウィン (<b>harowin</b>), arrived in Japan in the late 1990s through Tokyo Disneyland and has become a costume event "
+                "for adults. People dress up, 仮装 (<b>kasō</b>), for parties and theme parks, and shops sell pumpkin sweets. "
+                "Children rarely go trick-or-treating door to door. Happy Halloween is ハッピーハロウィン (<b>happī harowin</b>)."),
+        lede="What happens in Japan on October 31, the words in katakana, and Japanese ghosts and monsters.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("ハッピーハロウィン", "ハッピーハロウィン", "happī harowin", "Happy Halloween", ""),
+              ("トリック・オア・トリート", "トリックオアトリート", "torikku oa torīto", "Trick or treat", "The English words in katakana."),
+              ("お菓子をくれないといたずらするぞ", "おかしをくれないといたずらするぞ", "okashi o kurenai to itazura suru zo", "Give me sweets or I'll play a trick!", "The Japanese version of trick or treat."),
+              ("仮装", "かそう", "kasō", "costume, dressing up", ""),
+              ("おばけ", "おばけ", "obake", "ghost, monster", "")]),
+        write=("How to write Halloween in katakana",
+               "<p>Halloween is written ハロウィン, or sometimes ハロウィーン with a long ー. The small ィ turns ウ into wi.</p>",
+               [("Katakana", "ハロウィン", "ha-ro-wi-n."), ("Katakana", "カボチャ", "kabocha, pumpkin, usually in katakana."),
+                ("Katakana", "ゾンビ", "zonbi, zombie."), ("Hiragana", "おばけ", "obake, ghost."), ("Kanji", "仮装", "kasō, dressing up.")]),
+        sections=[("japan", "Halloween in Japan", """      <ul class="next-steps">
+        <li><strong>Costumes.</strong> Anime characters, zombies and maids, worn to parties, clubs and theme parks such as Tokyo Disneyland and Universal Studios Japan.</li>
+        <li><strong>Shibuya.</strong> For years huge crowds in costume filled the streets around Shibuya crossing. Since 2023 the city has banned drinking outdoors and asks visitors not to come, so the crowds have moved to events elsewhere.</li>
+        <li><strong>Sweets.</strong> Limited-edition pumpkin flavors in convenience stores, and orange and purple packaging everywhere from September.</li>
+        <li><strong>Kids.</strong> Some neighborhoods and shopping streets organize a trick-or-treat walk with shops handing out sweets.</li>
+      </ul>"""),
+                  ("yokai", "Japanese ghosts and monsters", """      <p>Japan has its own monsters, 妖怪 (ようかい, yōkai), and they make popular costumes:</p>
+      <table class="facts"><tbody>
+        <tr><th scope="row"><span class="jp" lang="ja">幽霊</span> (yūrei)</th><td>A ghost in a white kimono with long black hair and no feet.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">河童</span> (kappa)</th><td>A river creature with a dish of water on its head.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">鬼</span> (oni)</th><td>An ogre with horns, the one driven out at <a href="%s">Setsubun</a>.</td></tr>
+        <tr><th scope="row"><span class="jp" lang="ja">からかさおばけ</span></th><td>An old paper umbrella with one eye and one leg.</td></tr>
+      </tbody></table>""" % SETSUBUN_PAGE)],
+        words=("Halloween words", [("ハロウィン", "ハロウィン", "harowin", "Halloween"), ("仮装", "かそう", "kasō", "costume"),
+                                   ("お菓子", "おかし", "okashi", "sweets"), ("いたずら", "いたずら", "itazura", "trick, prank"),
+                                   ("おばけ", "おばけ", "obake", "ghost"), ("カボチャ", "カボチャ", "kabocha", "pumpkin"),
+                                   ("魔女", "まじょ", "majo", "witch"), ("妖怪", "ようかい", "yōkai", "Japanese monster")]),
+        sheet=("sheet-halloween", "Halloween words in katakana", "katakana",
+               [("ハロウィン", "harowin"), ("カボチャ", "kabocha"), ("ゾンビ", "zonbi"), ("モンスター", "monsutā"), ("キャンディー", "kyandī")]),
+        faq=[("How do you say Happy Halloween in Japanese?", "ハッピーハロウィン (happī harowin)."),
+             ("How do you say trick or treat in Japanese?", "トリック・オア・トリート (torikku oa torīto), or in Japanese, お菓子をくれないといたずらするぞ (okashi o kurenai to itazura suru zo), Give me sweets or I'll play a trick."),
+             ("Do Japanese kids go trick-or-treating?", "Rarely door to door. Some neighborhoods and shopping streets organize trick-or-treat events instead."),
+             ("Is Halloween big in Japan?", "Yes, as a costume event for young adults, at parties and theme parks. It is not a holiday."),
+             ("How do you write Halloween in Japanese?", "ハロウィン in katakana, sometimes ハロウィーン."),
+             ("What happens in Shibuya on Halloween?", "Crowds in costume used to fill the streets. Since 2023 Shibuya bans drinking outdoors around Halloween and asks people to celebrate elsewhere.")],
+        promo="Master katakana: printable workbook",
+        related=['<a href="/katakana-chart">Katakana chart</a>: every katakana, with audio.',
+                 '<a href="%s">Setsubun</a>, the day Japan drives out the ogres.' % SETSUBUN_PAGE,
+                 '<a href="%s">Japanese holidays %d</a>.' % (HOL_PAGE, y)]))
+
+
+def shichigosan_page():
+    y = HOLIDAY_YEAR
+    holiday_page(dict(
+        path=SHICHIGOSAN_PAGE, theme="shichigosan", crumb="Shichi-Go-San",
+        title="Shichi-Go-San %d: Japan's 7-5-3 Festival, Chitose Ame & Words" % y,
+        desc=("Shichi-Go-San (七五三) is around November 15, when children aged 3, 5 and 7 visit a shrine in kimono. Who celebrates, why, "
+              "chitose ame candy, how to write it, with audio and a free tracing sheet."),
+        h1="Shichi-Go-San: Japan's 7-5-3 Festival", kicker="⛩ Tradition · %s, %d" % (_when(11, 15), y), big="七五三",
+        answer=("What is Shichi-Go-San?",
+                "Shichi-Go-San, 七五三 (<b>shichi-go-san</b>), means seven-five-three. Around November 15, girls aged 3 and 7 and boys aged 5 "
+                "(and 3 in some regions) dress in kimono and visit a shrine to give thanks for growing up healthy. "
+                "They come home with <i>chitose ame</i>, long red-and-white thousand-year candy. It is a tradition, not a day off."),
+        lede="Who celebrates at which age, what the day looks like, and the words to know.",
+        say=("How to say it", "<p>Tap 🔊 to hear each one.</p>",
+             [("七五三", "しちごさん", "shichi-go-san", "Shichi-Go-San, 7-5-3", "Here 七 is read しち, not なな."),
+              ("七五三おめでとう", "しちごさんおめでとう", "shichi-go-san omedetō", "Happy Shichi-Go-San", "What relatives and neighbors say."),
+              ("千歳飴", "ちとせあめ", "chitose ame", "thousand-year candy", ""),
+              ("着物", "きもの", "kimono", "kimono", ""),
+              ("神社", "じんじゃ", "jinja", "Shinto shrine", "")]),
+        write=("How to write Shichi-Go-San in hiragana and kanji",
+               "<p>Three number kanji, read the Chinese way: 七 しち, 五 ご, 三 さん.</p>",
+               [("Kanji", "七五三", "Seven, five, three."), ("Hiragana", "しちごさん", "shi-chi-go-sa-n."),
+                ("Hiragana", "ちとせあめ", "chi-to-se a-me."), ("Kanji", "千歳飴", "千 thousand, 歳 years, 飴 candy.")]),
+        sections=[("ages", "Who celebrates at which age", """      <table class="facts"><tbody>
+        <tr><th scope="row">Age 3, girls (and boys in some areas)</th><td>In the past, children had their heads shaved until 3, then let their hair grow.</td></tr>
+        <tr><th scope="row">Age 5, boys</th><td>The first time wearing <i>hakama</i>, pleated trousers.</td></tr>
+        <tr><th scope="row">Age 7, girls</th><td>The first time tying a real <i>obi</i>, the wide kimono sash, instead of cords.</td></tr>
+      </tbody></table>
+      <p>Odd numbers are lucky in Japan, and in the past many children did not live to seven, so these ages were worth a celebration. Many families count the age the traditional way, 数え年 (kazoedoshi), in which a baby is one at birth.</p>"""),
+                  ("day", "The day itself", """      <ul class="next-steps">
+        <li><strong>Photos.</strong> Studio photos are often taken weeks earlier, when rentals are cheaper.</li>
+        <li><strong>The shrine visit.</strong> Families go on a weekend near November 15, when a priest blesses the children.</li>
+        <li><strong>Chitose ame.</strong> Long sticks of candy, a wish for a long life, in a bag printed with cranes and turtles, symbols of long life.</li>
+        <li><strong>A family meal.</strong> Often with grandparents, who may have bought the kimono.</li>
+      </ul>""")],
+        words=("Shichi-Go-San words", [("七五三", "しちごさん", "shichi-go-san", "7-5-3"), ("千歳飴", "ちとせあめ", "chitose ame", "thousand-year candy"),
+                                       ("着物", "きもの", "kimono", "kimono"), ("袴", "はかま", "hakama", "pleated trousers"),
+                                       ("帯", "おび", "obi", "sash"), ("神社", "じんじゃ", "jinja", "shrine"),
+                                       ("お参り", "おまいり", "omairi", "shrine visit"), ("成長", "せいちょう", "seichō", "growing up")]),
+        sheet=("sheet-shichigosan", "Shichi-Go-San words in hiragana", "hiragana",
+               [("しちごさん", "shichi-go-san"), ("ちとせあめ", "chitose ame"), ("きもの", "kimono"), ("じんじゃ", "jinja"), ("おまいり", "omairi")]),
+        faq=[("When is Shichi-Go-San %d?" % y, "November 15, %d is a %s. Most families visit a shrine on a weekend in October or November." % (y, WEEKDAYS[_date(y, 11, 15).weekday()])),
+             ("What does Shichi-Go-San mean?", "Seven-five-three, the ages of the children who celebrate."),
+             ("Who celebrates Shichi-Go-San?", "Girls aged 3 and 7, boys aged 5, and in some regions boys aged 3."),
+             ("What is chitose ame?", "千歳飴 (ちとせあめ), thousand-year candy: long red and white sticks given to children for a long life."),
+             ("Is Shichi-Go-San a holiday?", "No. Schools and offices are open; families celebrate on a weekend."),
+             ("Why is 七 read shichi in shichi-go-san?", "Number kanji have Chinese readings (しち, ご, さん) and Japanese ones (なな, いつ, みっ). The festival name uses the Chinese ones.")],
+        promo="Learn number kanji and more with the N5 workbook",
+        related=['<a href="%s">Children&#39;s Day</a> and <a href="%s">Hinamatsuri</a>, the other children&#39;s festivals.' % (KODOMO_PAGE, HINA_PAGE),
+                 '<a href="%s">Coming of Age Day</a>, at 20.' % SEIJIN_PAGE,
+                 '<a href="%s">Japanese holidays %d</a>.' % (HOL_PAGE, y)]))
+
+
 def holiday_pages():
     holidays_hub()
     setsubun_page()
@@ -2887,6 +3360,14 @@ def holiday_pages():
     sakura_page()
     kodomo_page()
     tanabata_page()
+    newyear_page()
+    seijin_page()
+    whiteday_page()
+    gw_page()
+    obon_page()
+    tsukimi_page()
+    halloween_page()
+    shichigosan_page()
 
 
 # --------------------------------------------------------------------------
@@ -2897,14 +3378,14 @@ def holiday_pages():
 #   Dec 20-31 よいおとしを · Jan 1-7 あけましておめでとう · any other day: removed.
 # Set SEASON to None and rebuild to take it out of the HTML.
 SEASON = ('<p class="season-banner ny no-print" id="season-banner"><span class="jp">よいおとしを</span> '
-          '<a class="sb-main" href="/christmas-in-japanese#new-year">New Year in Japanese: words, customs, free tracing sheets</a>'
+          '<a class="sb-main" href="/happy-new-year-in-japanese">Happy New Year in Japanese: what to say, customs, free tracing sheet</a>'
           '<span class="season-gift"><a href="/christmas-in-japanese#workbooks">🎍 Start the new year right<span class="sg-more">: kana &amp; kanji workbooks</span></a></span></p>'
           '<script>(function () {'
           'var b = document.getElementById("season-banner"), d = new Date(), m = d.getMonth(), day = d.getDate();'
           'if (!((m === 11 && day >= 20) || (m === 0 && day <= 7))) { b.remove(); return; }'
           'var jan = m === 0, year = jan ? d.getFullYear() : d.getFullYear() + 1;'
           'if (jan) { b.querySelector(".jp").textContent = "あけましておめでとう";'
-          'b.querySelector(".sb-main").textContent = "Happy New Year! New Year in Japanese: words, customs, free tracing sheets"; }'
+          'b.querySelector(".sb-main").textContent = "Happy New Year in Japanese: what to say and when"; }'
           'b.querySelector(".season-gift a").innerHTML = "🎍 Start " + year + " right<span class=\\"sg-more\\">: kana &amp; kanji workbooks</span>";'
           '})();</script>')
 SEASON_PAGES = {".", "katakana-chart", "quiz", "katakana-quiz", "hiragana", "katakana", "yoon-chart",

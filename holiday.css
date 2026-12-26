@@ -8,6 +8,14 @@
 .hol-sakura { --hol: #c0457a; --hol2: #f08fb0; --hol-soft: #fdf0f5; }
 .hol-kodomo { --hol: #1d5fa8; --hol2: #d9412b; --hol-soft: #eef4fb; }
 .hol-tanabata { --hol: #1b2a5c; --hol2: #4b3f9e; --hol-soft: #eef0fa; }
+.hol-ny { --hol: #a3221b; --hol2: #c9962b; --hol-soft: #fbf3e4; }
+.hol-seijin { --hol: #8e2a5c; --hol2: #c25b3f; --hol-soft: #f9eef3; }
+.hol-whiteday { --hol: #3f6c8f; --hol2: #8fb3cc; --hol-soft: #eef4f8; }
+.hol-gw { --hol: #2f7a3e; --hol2: #e0a21b; --hol-soft: #eef6ef; }
+.hol-obon { --hol: #5b2c6f; --hol2: #c8641e; --hol-soft: #f5eff7; }
+.hol-tsukimi { --hol: #1f2f4f; --hol2: #8a6d1d; --hol-soft: #f3f1e8; }
+.hol-halloween { --hol: #4a2366; --hol2: #e06a10; --hol-soft: #f6eefb; }
+.hol-shichigosan { --hol: #b8322b; --hol2: #d18a2e; --hol-soft: #fcf1ec; }
 .hol-hero { color: #fff; padding: 28px 0 40px; background: linear-gradient(135deg, var(--hol), var(--hol2)); }
 .hol-hero .crumb, .hol-hero .crumb a { color: rgba(255,255,255,.85); }
 .hol-kicker { margin: 6px 0 0; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; opacity: .9; }
