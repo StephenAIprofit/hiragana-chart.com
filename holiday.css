@@ -135,7 +135,7 @@
 .hol-body .workbook-promo, .hol-body .kanji-books { margin: 8px 0 16px; }
 @media (min-width: 900px) {
   .hol-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
-  .hol-pair-end { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .hol-pair-end { display: block; }
   .hol-pair .sheet-grid.one { max-width: none; }
   .hs-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .hs-list .hs-gw { grid-column: 1 / -1; }
@@ -156,9 +156,10 @@
 .hol-body table.wt td:last-child, .hol-body table.facts td { font-size: .94rem; line-height: 1.45; }
 
 /* Phrase cards: one height, long ones run two columns wide instead of growing taller */
-.phrases { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-rows: minmax(204px, auto); grid-auto-flow: row dense; }
+.phrases { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(204px, auto); grid-auto-flow: row; }
+.ph-c3 { grid-column: span 2; } .ph-c2 { grid-column: span 3; } .ph-c1 { grid-column: 1 / -1; }
 .ph { gap: 0; }
-.ph-wide { grid-column: span 2; }
+
 .ph-mean { display: flex; flex-direction: column; }
 .ph-jp { padding-right: 0; font-size: 1.3rem; }
 .ph-kana { font-size: .86rem; margin-top: 1px; }
@@ -188,7 +189,7 @@
 @media (max-width: 560px) {
   /* phones: one row per phrase, Japanese and Listen on the left, meaning on the right */
   .phrases { grid-template-columns: 1fr; grid-auto-rows: minmax(136px, auto); gap: 8px; }
-  .ph, .ph-wide { grid-column: auto; display: grid; grid-template-columns: 44% 1fr; grid-template-rows: auto auto 1fr; column-gap: 12px; align-items: start; padding: 10px 12px; }
+  .ph, .ph-c1, .ph-c2, .ph-c3 { grid-column: 1 / -1; display: grid; grid-template-columns: 44% 1fr; grid-template-rows: auto auto 1fr; column-gap: 12px; align-items: start; padding: 10px 12px; }
   .ph .ph-jp { grid-column: 1; grid-row: 1; font-size: 1.15rem; }
   .ph .ph-kana { grid-column: 1; grid-row: 2; }
   .ph .say { grid-column: 1; grid-row: 3; transform: none; margin-top: 8px; align-self: end; justify-self: start; }
@@ -196,3 +197,9 @@
   .ph .ph-rom { margin-top: 2px; }
   .wg-form .jp { font-size: 1.15rem; }
 }
+
+/* Tracing sheet centred on its own row, questions below it */
+.hol-pair-end { display: block; }
+.hol-pair-end #sheet { text-align: center; }
+.hol-pair-end #sheet > p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.hol-pair-end #sheet .sheet-grid, .hol-pair-end #sheet .sheet-grid.one { max-width: 560px; margin: 0 auto; text-align: left; }
