@@ -14,7 +14,7 @@ Read this first when starting a new Claude session on this repository.
   - Microsoft Clarity: `zm2odeuif2`.
   - Google tag: `GTM-W5CMHQBH`, Google's own snippet, placed right after `<head>`.
   - Workbook promo cards.
-- `scripts/indexnow.py` pings IndexNow. The key file is `92df07167f3a1127f9208ef0e9ebefe3.txt`.
+- `scripts/indexnow.py` pings IndexNow with the pages whose content changed in the last commit (menu or footer changes alone are skipped; `--since`, `--url`, `--dry-run`). Never send the whole sitemap. The key file is `92df07167f3a1127f9208ef0e9ebefe3.txt`.
 - `vercel.json` sets cleanUrls, trailingSlash false, and the redirect `/quiz?script=katakana`.
 
 ## Working rules

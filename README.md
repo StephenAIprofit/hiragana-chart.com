@@ -136,11 +136,14 @@ Do not edit `index.html`, `katakana-chart/`, `yoon-chart/`, `japanese-keyboard/i
 
 ## IndexNow (Bing)
 
-The key file is at the site root (`92df07167f3a1127f9208ef0e9ebefe3.txt`). After a deploy that adds or changes pages:
+The key file is at the site root (`92df07167f3a1127f9208ef0e9ebefe3.txt`). After a pull request is merged and deployed, on an up-to-date main:
 
 ```bash
-python3 scripts/indexnow.py
+python3 scripts/indexnow.py --dry-run   # list what would be sent
+python3 scripts/indexnow.py             # send it
 ```
+
+It sends only pages whose own content changed in the last commit (title, description or `<main>`), not pages where only the shared menu or footer changed: Bing asks for changed URLs only. Use `--since <commit>` to cover several merges at once, and `--url /path` to add a page by hand.
 
 ## Deploy
 
