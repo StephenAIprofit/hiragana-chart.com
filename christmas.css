@@ -82,6 +82,9 @@ a.bauble-ball:hover { animation-play-state: paused; box-shadow: 0 0 0 4px #fff, 
 .xm-green { color: #fff; background: radial-gradient(#ffffff26 1px, transparent 1.6px) 0 0 / 26px 26px, linear-gradient(170deg, var(--pine), #17503a); }
 .xm-green h2 { color: #fff; }
 .xm-green .xm-eyebrow { color: var(--gold); }
+.xm-green .xm-intro { color: #e8f1ea; }
+.xm-green .xm-intro a { color: var(--gold); text-decoration-color: rgba(255,255,255,.5); }
+.xm-green .xm-intro a:hover { color: #fff; }
 
 /* Customs timeline */
 .customs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
