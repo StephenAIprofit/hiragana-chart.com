@@ -99,20 +99,20 @@
   .tb { width: 28px; height: 28px; font-size: 21px; }
 }
 @media print {
-  body.print-sheet header, body.print-sheet footer, body.print-sheet .hol-hero,
-  body.print-sheet .hol-body > *:not(.hol-pair-end), body.print-sheet .hol-pair-end > *:not(#sheet), body.print-sheet #sheet > h2, body.print-sheet #sheet > p,
-  body.print-sheet .sheet-card figcaption { display: none !important; }
-  body.print-sheet { background: #fff; }
-  body.print-sheet .sheet-card { background: none; padding: 0; }
-  body.print-sheet .sheet { padding: 0; overflow: visible; }
-  body.print-sheet .tb { width: 12.5mm; height: 12.5mm; font-size: 9.5mm; }
-  body.print-sheet .ts-word { margin: 2mm 0 4mm; break-inside: avoid; }
+  body.hol-has-sheet header, body.hol-has-sheet footer, body.hol-has-sheet .hol-hero,
+  body.hol-has-sheet .hol-body > *:not(.hol-pair-end), body.hol-has-sheet .hol-pair-end > *:not(#sheet), body.hol-has-sheet #sheet > h2, body.hol-has-sheet #sheet > p,
+  body.hol-has-sheet .sheet-card figcaption { display: none !important; }
+  body.hol-has-sheet { background: #fff; }
+  body.hol-has-sheet .sheet-card { background: none; padding: 0; }
+  body.hol-has-sheet .sheet { padding: 0; overflow: visible; }
+  body.hol-has-sheet .tb { width: 12.5mm; height: 12.5mm; font-size: 9.5mm; }
+  body.hol-has-sheet .ts-word { margin: 2mm 0 4mm; break-inside: avoid; }
   /* centre the sheet on the page */
-  body.print-sheet .hol-pair-end { display: block; }
-  body.print-sheet .wrap, body.print-sheet .sheet-grid.one, body.print-sheet .sheet-card { max-width: none; width: 100%; margin: 0 auto; }
-  body.print-sheet .ts-head, body.print-sheet .ts-name { text-align: center; justify-content: center; }
-  body.print-sheet .ts-site { margin-left: 8mm; }
-  body.print-sheet .sheet-words { justify-content: center; column-gap: 12mm; }
+  body.hol-has-sheet .hol-pair-end { display: block; }
+  body.hol-has-sheet .wrap, body.hol-has-sheet .sheet-grid.one, body.hol-has-sheet .sheet-card { max-width: none; width: 100%; margin: 0 auto; }
+  body.hol-has-sheet .ts-head, body.hol-has-sheet .ts-name { text-align: center; justify-content: center; }
+  body.hol-has-sheet .ts-site { margin-left: 8mm; }
+  body.hol-has-sheet .sheet-words { justify-content: center; column-gap: 12mm; }
 }
 
 /* Compact layout */
@@ -140,3 +140,17 @@
   .hs-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .hs-list .hs-gw { grid-column: 1 / -1; }
 }
+
+/* One visual system for tables and cards: white panels, soft theme-coloured headers */
+.hol-body table { border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.hol-body th, .hol-body td { border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.hol-body tr:last-child > th, .hol-body tr:last-child > td { border-bottom: 0; }
+.hol-body table thead th { background: var(--hol-soft); color: var(--hol); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.hol-body table.facts tbody th { text-transform: none; letter-spacing: 0; background: var(--hol-soft); color: var(--ink); font-size: .9rem; font-weight: 600; width: 32%; }
+.hol-body table.facts .jp { font-size: 1.08rem; }
+.hol-body table.wt tbody th { background: #fff; width: 1%; white-space: nowrap; color: var(--hol); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.hol-body .wt td.wt-jp { font-size: 1.3rem; width: 38%; }
+.hol-body .wt-tip { margin: 6px 0 0; font-size: .8rem; color: var(--muted); }
+.hol-body .hol-cal tbody th, .hol-body .hol-cal td { font-size: .9rem; }
+.hol-body .section > table + p, .hol-body .section > .table-scroll + p { margin-top: 10px; }
+.hol-body table.wt td:last-child, .hol-body table.facts td { font-size: .94rem; line-height: 1.45; }
