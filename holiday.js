@@ -44,5 +44,6 @@
       window.print();
     });
   });
-  window.addEventListener("afterprint", function () { document.body.classList.remove("print-sheet"); });
+  // No afterprint cleanup: Android fires it before the page is captured. Printing a page
+  // with a sheet always prints just the sheet (holiday.css), so nothing needs undoing.
 })();

@@ -1653,8 +1653,8 @@ NEWYEAR_WORDS = [
 XMAS_SHEETS = [
     ("sheet-christmas", "Christmas words in katakana", "katakana",
      ["メリークリスマス", "サンタクロース", "プレゼント", "トナカイ", "ケーキ"]),
-    ("sheet-newyear", "Winter and New Year words in hiragana", "hiragana",
-     ["あけましておめでとう", "よいおとしを", "おしょうがつ", "ゆき", "ふゆ"]),
+    ("sheet-winter", "Winter words in hiragana", "hiragana",
+     ["ゆき", "ふゆ", "ほし", "くつした", "ふゆやすみ"]),
 ]
 XMAS_FAQ = [
     ("What is Christmas in Japanese?",
@@ -1667,8 +1667,8 @@ XMAS_FAQ = [
      "No. December 25 is an ordinary working day. Christmas is a seasonal celebration rather than a religious one, and the national holidays come at New Year."),
     ("What do people in Japan eat at Christmas?",
      "Fried chicken, very often from KFC, and a Christmas cake: a sponge cake with whipped cream and strawberries. Both are usually ordered in advance and eaten on Christmas Eve."),
-    ("How do you say Happy New Year in Japanese?",
-     "あけましておめでとうございます (akemashite omedetō gozaimasu), from January 1. Before the new year starts, say よいおとしを (yoi otoshi o), \"have a good year-end\"."),
+    ("What happens in Japan after Christmas?",
+     "On December 26 the decorations change to New Year ones. New Year is the big family holiday: see <a href=\"/happy-new-year-in-japanese\">Happy New Year in Japanese</a>."),
     ("Are the tracing sheets free?",
      "Yes. Press the print button above a sheet: only that sheet prints, on one A4 page. On US Letter paper, choose Fit to page."),
 ]
@@ -1796,8 +1796,8 @@ SUNRISE_SVG = """<svg class="ny-sun" viewBox="0 0 320 200" role="img" aria-label
 def christmas_page():
     path = XMAS_PAGE
     title = "Merry Christmas in Japanese (メリークリスマス): Words, Customs & Tracing Sheets"
-    desc = ("How to say Merry Christmas in Japanese (メリークリスマス), 26 Christmas and New Year words with romaji, "
-            "how Japan celebrates, and free printable kana tracing sheets.")
+    desc = ("How to say Merry Christmas in Japanese (メリークリスマス), 15 Christmas and winter words with romaji, "
+            "how Japan celebrates Christmas Eve, and two free printable kana tracing sheets.")
     sheet_chars = "".join(sorted(set("".join(w for _, _, _, ws in XMAS_SHEETS for w in ws))))
     from urllib.parse import quote
     extra = ('<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap&text=%s" rel="stylesheet">\n'
@@ -1807,7 +1807,7 @@ def christmas_page():
                "author": {"@type": "Organization", "name": "Hiragana Chart", "url": SITE + "/"}},
               faq_ld(XMAS_FAQ), breadcrumb([("Hiragana Chart", "/"), ("Christmas in Japanese", path)])]
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in XMAS_FAQ)
-    themes = {"sheet-christmas": "xmas", "sheet-newyear": "ny"}
+    themes = {"sheet-christmas": "xmas", "sheet-winter": "xmas"}
     sheets = "\n".join(tracing_sheet(*s, theme=themes[s[0]]) for s in XMAS_SHEETS)
     customs = "\n".join('        <li class="custom"><span class="custom-when">%s</span><span class="custom-icon" aria-hidden="true">%s</span>'
                         '<h3>%s</h3><p>%s</p></li>' % c for c in CUSTOMS)
@@ -1827,8 +1827,8 @@ def christmas_page():
             <h2>What is Christmas in Japanese?</h2>
             <p>Christmas in Japanese is <span class="jp" lang="ja">クリスマス</span> (<strong>kurisumasu</strong>). It is written in katakana because the word comes from English, and Merry Christmas is <span class="jp" lang="ja">メリークリスマス</span> (merī kurisumasu).</p>
           </div>
-          <p class="xm-lede">Say <strong>merī kurisumasu</strong>, learn the 26 words you will see in Japan from Christmas Eve to New Year, find out why everyone eats fried chicken, and print two free kana tracing sheets.</p>
-          <p class="actions no-print"><a class="xm-btn gold" href="#sheets">Free tracing sheets</a> <a class="xm-btn ghost" href="#new-year">🎍 New Year words</a></p>
+          <p class="xm-lede">Say <strong>merī kurisumasu</strong>, learn 15 Christmas words you will see in Japan, find out why everyone eats fried chicken, and print two free kana tracing sheets.</p>
+          <p class="actions no-print"><a class="xm-btn gold" href="#sheets">Free tracing sheets</a> <a class="xm-btn ghost" href="#words">🎅 Christmas words</a></p>
         </div>
         {tree}
       </div>
@@ -1867,21 +1867,11 @@ def christmas_page():
       </div>
     </section>
 
-    <section class="xm-band ny-band" id="new-year">
+    <section class="xm-band xm-green xm-next" id="after">
       <div class="wrap">
-        <div class="ny-head">
-          <div>
-            <p class="ny-eyebrow">Then the real holiday · <span class="jp" lang="ja">おしょうがつ</span></p>
-            <p class="ny-kinga jp" lang="ja">あけましておめでとう</p>
-            <h2>New Year words: Japan's biggest holiday</h2>
-            <p>In Japan, New Year is the family holiday, the way Christmas is in the US. People clean the whole house, send New Year's cards timed to arrive on January 1, eat soba on New Year's Eve, and visit a shrine in the first days of the year. 2027 is the Year of the Sheep: <span class="jp" lang="ja">ひつじどし</span> (hitsuji-doshi).</p>
-          </div>
-          {sun}
-        </div>
-        {ny_cards}
-        <p class="ny-type">To type any of these, use the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>akemashiteomedetou</code> for hiragana, or <code>MERI-KURISUMASU</code> in capitals for katakana. When to say each New Year greeting, and what to write on a card, is on <a href="/happy-new-year-in-japanese">Happy New Year in Japanese</a>.</p>
-        <p class="ny-type">January is also when Japan writes down its goals for the year: <span class="jp" lang="ja">ことしのもくひょう</span> (kotoshi no mokuhyō). Set your 2027 Japanese goals as a bingo card: <a href="{bingo_kana}" target="_blank" rel="noopener">open a ready-made kana goal card</a> and change any square, or see <a href="/japanese-study-goals-2027">two study goal cards for 2027</a>. Every other holiday of the year, from Setsubun to Obon, is on <a href="/japanese-holidays">Japanese holidays 2027</a>.</p>
-        <p class="ny-type" id="workbooks">Starting Japanese this year? Learn to write it with a printable workbook: the <a href="/kana-workbook">Kana Workbook</a> for all 214 hiragana and katakana, then the <a href="/n5-kanji-workbook">N5</a> and <a href="/n4-kanji-workbook">N4</a> kanji workbooks.</p>
+        <p class="xm-eyebrow">After Christmas</p>
+        <h2>Then comes New Year</h2>
+        <p class="xm-intro">On December 26 the Christmas trees come down and pine-and-bamboo New Year decorations go up. New Year, おしょうがつ (oshōgatsu), is Japan&#39;s real family holiday. What to say and when, from よいおとしを to あけましておめでとう, is on <a href="/happy-new-year-in-japanese">Happy New Year in Japanese</a>, and every other holiday of the year is on <a href="/japanese-holidays">Japanese holidays</a>.</p>
       </div>
     </section>
 
@@ -1893,6 +1883,7 @@ def christmas_page():
         <div class="sheet-grid">
 {sheets}
         </div>
+        <p class="xm-small" id="workbooks">Want more practice? The <a href="/kana-workbook">Kana Workbook</a> covers all 214 hiragana and katakana, then the <a href="/n5-kanji-workbook">N5</a> and <a href="/n4-kanji-workbook">N4</a> kanji workbooks take you into kanji. To type any of these words, use the <a href="/japanese-keyboard">Japanese keyboard</a>: type <code>MERI-KURISUMASU</code> in capitals for katakana.</p>
       </div>
     </section>
 
@@ -1911,15 +1902,12 @@ def christmas_page():
     document.querySelectorAll("button[data-sheet]").forEach(function (b) {{
       b.addEventListener("click", function () {{
         var id = b.dataset.sheet;
+        document.querySelectorAll(".sheet-card.printing").forEach(function (s) {{ s.classList.remove("printing"); }});
         document.body.classList.add("print-sheet");
         document.getElementById(id).closest(".sheet-card").classList.add("printing");
         try {{ if (window.gtag) gtag("event", "sheet_print", {{ sheet: id }}); }} catch (e) {{}}
         window.print();
       }});
-    }});
-    window.addEventListener("afterprint", function () {{
-      document.body.classList.remove("print-sheet");
-      document.querySelectorAll(".sheet-card.printing").forEach(function (s) {{ s.classList.remove("printing"); }});
     }});
   </script>
 </body>
@@ -2205,7 +2193,7 @@ def holiday_page(c):
         parts.append('<section class="section" id="%s">\n      <h2>%s</h2>\n%s\n    </section>' % (sid, h2, html_))
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in c["faq"])
     body = """
-<body data-script="hiragana" class="hol-page hol-%(theme)s">
+<body data-script="hiragana" class="hol-page hol-%(theme)s%(hassheet)s">
   %(header)s
   <main>
     <section class="hol-hero">
@@ -2231,7 +2219,7 @@ def holiday_page(c):
     </section>
     </div>
     %(related)s
-    %(promo)s
+    <div id="workbooks">%(promo)s</div>
     </div>
   </main>
   %(footer)s
@@ -2242,7 +2230,7 @@ def holiday_page(c):
 """ % dict(theme=c["theme"], header=HEADER, crumb=crumb, kicker=c["kicker"], big=c["big"], h1=E(c["h1"]),
            ah2=E(c["answer"][0]), answer=c["answer"][1], lede=c["lede"], parts="\n    ".join(p for p in parts if p),
            promo=kanji_books_promo(c.get("promo", "Learn to write Japanese, stroke by stroke"), "holiday-" + c["path"].strip("/")),
-           faq=faq, footer=FOOTER, sheet=sheet_html.strip(),
+           faq=faq, footer=FOOTER, sheet=sheet_html.strip(), hassheet=" hol-has-sheet" if sheet_html else "",
            related=('<section class="section hol-related" id="related">\n      <h2>Keep going</h2>\n      <ul class="next-steps">%s</ul>\n    </section>'
                     % "".join("<li>%s</li>" % r for r in c["related"])) if c.get("related") else "")
     write(c["path"].strip("/") + "/index.html",
@@ -3388,7 +3376,7 @@ def holiday_pages():
 # Set SEASON to None and rebuild to take it out of the HTML.
 SEASON = ('<p class="season-banner ny no-print" id="season-banner"><span class="jp">よいおとしを</span> '
           '<a class="sb-main" href="/happy-new-year-in-japanese">Happy New Year in Japanese: what to say, customs, free tracing sheet</a>'
-          '<span class="season-gift"><a href="/christmas-in-japanese#workbooks">🎍 Start the new year right<span class="sg-more">: kana &amp; kanji workbooks</span></a></span></p>'
+          '<span class="season-gift"><a href="/happy-new-year-in-japanese#workbooks">🎍 Start the new year right<span class="sg-more">: kana &amp; kanji workbooks</span></a></span></p>'
           '<script>(function () {'
           'var b = document.getElementById("season-banner"), d = new Date(), m = d.getMonth(), day = d.getDate();'
           'if (!((m === 11 && day >= 20) || (m === 0 && day <= 7))) { b.remove(); return; }'
@@ -3510,7 +3498,7 @@ BINGO_KANA = ("My 2027 Japanese Goals", 1, [
     ("Watch an anime with Japanese subtitles", None),
     ("Order food in Japanese", None),
     ("Study 10 minutes a day for 30 days", None),
-    ("Send a New Year card in Japanese", "/christmas-in-japanese#new-year"),
+    ("Send a New Year card in Japanese", "/happy-new-year-in-japanese#card"),
     ("Learn 5 everyday greetings", None),
     ("Read a menu in katakana", "/katakana-quiz"),
     ("Beat my Hiragana Game best score", "/games/hiragana-game"),

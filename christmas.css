@@ -201,4 +201,10 @@ a.bauble-ball:hover { animation-play-state: paused; box-shadow: 0 0 0 4px #fff, 
   body.print-sheet .tb { width: 12.5mm; height: 12.5mm; font-size: 9.5mm; }
   body.print-sheet .ts-word { margin: 2mm 0 4mm; break-inside: avoid; }
   body.print-sheet .ts-label { font-size: 11pt; }
+  /* centre the chosen sheet on the page */
+  body.print-sheet #sheets .wrap, body.print-sheet .sheet-card.printing { max-width: none; width: 100%; margin: 0 auto; }
+  body.print-sheet .ts-head, body.print-sheet .ts-name { text-align: center; justify-content: center; }
+  body.print-sheet .ts-site { margin-left: 8mm; }
+  body.print-sheet .sheet-words { justify-content: center; column-gap: 12mm; }
+  body.print-sheet #after, body.print-sheet #workbooks { display: none !important; }
 }
