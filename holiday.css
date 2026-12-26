@@ -154,3 +154,45 @@
 .hol-body .hol-cal tbody th, .hol-body .hol-cal td { font-size: .9rem; }
 .hol-body .section > table + p, .hol-body .section > .table-scroll + p { margin-top: 10px; }
 .hol-body table.wt td:last-child, .hol-body table.facts td { font-size: .94rem; line-height: 1.45; }
+
+/* Phrase cards: one height, long ones run two columns wide instead of growing taller */
+.phrases { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-rows: minmax(204px, auto); grid-auto-flow: row dense; }
+.ph { gap: 0; }
+.ph-wide { grid-column: span 2; }
+.ph-mean { display: flex; flex-direction: column; }
+.ph-jp { padding-right: 0; font-size: 1.3rem; }
+.ph-kana { font-size: .86rem; margin-top: 1px; }
+.ph-rom { margin-top: 6px; font-size: .95rem; }
+.ph-en { font-size: .95rem; line-height: 1.35; }
+.ph-note { font-size: .82rem; }
+.ph .say { position: static; margin-top: auto; align-self: flex-start; }
+.ph-note + .say, .ph-en + .say { margin-top: auto; }
+.ph > .say { transform: translateY(6px); }
+.ph { padding-bottom: 16px; }
+
+/* How to write it: one card per word */
+.wgs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wg { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--hol); border-radius: 10px; padding: 10px 14px; }
+.wg-head { margin: 0 0 6px; font-size: .9rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.wg-say { font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.wg-head .jp { font-size: 1rem; }
+.wg-rom { color: var(--hol); font-weight: 700; }
+.wg-en { color: var(--muted); }
+.wg-forms { display: flex; flex-wrap: wrap; gap: 6px; }
+.wg-form { display: inline-flex; flex-direction: column; padding: 4px 12px 6px; background: var(--hol-soft); border-radius: 8px; }
+.wg-form small { font-size: .62rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--hol); }
+.wg-form .jp { font-size: 1.35rem; line-height: 1.35; }
+.wg-form a { color: var(--ink); text-decoration: none; }
+.wg-form a:hover { color: var(--hol); text-decoration: underline dotted; }
+.wg-note { margin: 6px 0 0; font-size: .85rem; color: var(--muted); line-height: 1.45; }
+@media (max-width: 560px) {
+  /* phones: one row per phrase, Japanese and Listen on the left, meaning on the right */
+  .phrases { grid-template-columns: 1fr; grid-auto-rows: minmax(136px, auto); gap: 8px; }
+  .ph, .ph-wide { grid-column: auto; display: grid; grid-template-columns: 44% 1fr; grid-template-rows: auto auto 1fr; column-gap: 12px; align-items: start; padding: 10px 12px; }
+  .ph .ph-jp { grid-column: 1; grid-row: 1; font-size: 1.15rem; }
+  .ph .ph-kana { grid-column: 1; grid-row: 2; }
+  .ph .say { grid-column: 1; grid-row: 3; transform: none; margin-top: 8px; align-self: end; justify-self: start; }
+  .ph .ph-mean { grid-column: 2; grid-row: 1 / span 3; }
+  .ph .ph-rom { margin-top: 2px; }
+  .wg-form .jp { font-size: 1.15rem; }
+}

@@ -2120,18 +2120,34 @@ def phrase_cards(phrases):
     cards = []
     for jp, kana, rom, en, note in phrases:
         sub = '<span class="ph-kana jp" lang="ja">%s</span>' % kana if kana != jp else ""
-        cards.append('<li class="ph"><span class="ph-jp jp" lang="ja">%s</span>%s<span class="ph-rom">%s</span>'
-                     '<span class="ph-en">%s</span>%s%s</li>'
-                     % (jp, sub, E(rom), en, '<span class="ph-note">%s</span>' % note if note else "", say_button(jp)))
+        wide = len(jp) > 10 or len(kana) > 11 or len(rom) > 22 or len(re.sub("<[^>]+>", "", en)) > 26 or len(note) > 62
+        cards.append('<li class="ph%s"><span class="ph-jp jp" lang="ja">%s</span>%s<span class="ph-mean"><span class="ph-rom">%s</span>'
+                     '<span class="ph-en">%s</span>%s</span>%s</li>'
+                     % (" ph-wide" if wide else "", jp, sub, E(rom), en, '<span class="ph-note">%s</span>' % note if note else "", say_button(jp)))
     return '<ul class="phrases">%s</ul>' % "".join(cards)
 
 
-def write_table(rows):
-    """rows: (script name, text, note). Kana link to their stroke order pages."""
-    trs = "".join('<tr><th scope="row">%s</th><td class="wt-jp jp" lang="ja">%s</td><td>%s</td></tr>'
-                  % (E(s), kana_links(t), n) for s, t, n in rows)
-    return ('<table class="facts wt"><thead><tr><th>Script</th><th>Written</th><th>Notes</th></tr></thead><tbody>%s</tbody></table>'
-            '<p class="wt-tip">Tap any hiragana or katakana character in the table to see its stroke order.</p>' % trs)
+def script_label(t):
+    """Name the scripts a spelling uses, e.g. Kanji + hiragana."""
+    has = []
+    if any("\u4e00" <= ch <= "\u9fff" or ch == "\u3005" for ch in t): has.append("Kanji")
+    if any("\u3041" <= ch <= "\u309f" for ch in t): has.append("hiragana" if has else "Hiragana")
+    if any("\u30a1" <= ch <= "\u30fa" for ch in t): has.append("katakana" if has else "Katakana")
+    return " + ".join(has)
+
+
+def write_table(groups):
+    """groups: (reading in kana, romaji, english, [spellings], note). One card per word, so every
+    spelling sits next to the reading it shares. Kana link to their stroke order pages."""
+    cards = []
+    for read, rom, en, forms, note in groups:
+        fs = "".join('<span class="wg-form"><small>%s</small><span class="jp" lang="ja">%s</span></span>'
+                     % (script_label(f), kana_links(f)) for f in forms)
+        cards.append('<li class="wg"><p class="wg-head"><span class="wg-say">Said</span> <span class="jp" lang="ja">%s</span>'
+                     ' <span class="wg-rom">%s</span> <span class="wg-en">%s</span></p><div class="wg-forms">%s</div>%s</li>'
+                     % (read, E(rom), E(en), fs, '<p class="wg-note">%s</p>' % note if note else ""))
+    return ('<ul class="wgs">%s</ul><p class="wt-tip">Each card is one word: the spellings are different ways to write the same sounds. '
+            'Tap any kana to see its stroke order.</p>' % "".join(cards))
 
 
 def hol_word_cards(words):
@@ -2470,11 +2486,9 @@ def setsubun_page():
               ("節分", "せつぶん", "setsubun", "Setsubun", "Literally division of the seasons.")]),
         write=("How to write it in hiragana and kanji",
                "<p>Why is は read <b>wa</b> here? When は is the topic particle, it is pronounced wa, even though the character is ha. It is the same は as in こんにちは (konnichiwa). The kana spelling stays は, so in hiragana the chant is written おにはそと.</p>",
-               [("Hiragana", "おにはそと、ふくはうち", "What children write. Each character is on the <a href=\"/\">hiragana chart</a>."),
-                ("Kanji", "鬼は外、福は内", "How adults write it: 鬼 ogre, 外 outside, 福 luck, 内 inside."),
-                ("Hiragana", "せつぶん", "Setsubun, said se-tsu-bu-n."),
-                ("Kanji", "節分", "節 season, joint; 分 divide."),
-                ("Katakana", "オニ", "Sometimes used for the ogre on posters and packets of beans.")]),
+               [("おにはそと、ふくはうち", "oni wa soto, fuku wa uchi", "Ogres out, luck in!", ["おにはそと、ふくはうち", "鬼は外、福は内"], "Children write it in hiragana (every character is on the <a href=\"/\">hiragana chart</a>), adults in kanji: 鬼 ogre, 外 outside, 福 luck, 内 inside."),
+                ("せつぶん", "setsubun", "Setsubun", ["せつぶん", "節分"], "節 season, joint; 分 divide."),
+                ("おに", "oni", "ogre", ["おに", "鬼", "オニ"], "オニ in katakana is common on posters and packets of beans.")]),
         sections=[("customs", "What people do on Setsubun", """      <ol class="wb-steps">
         <li><strong>Mamemaki, throwing beans.</strong> Roasted soybeans called 福豆 (ふくまめ, fukumame) are thrown out of the house and inside it. At home, a parent often wears an ogre mask. Big temples and shrines hold events where celebrities throw beans to the crowd.</li>
         <li><strong>Eating your age in beans.</strong> Afterwards, eat one bean for each year of your age (年の数, としのかず, toshi no kazu), or one more in some regions, for good health in the year ahead.</li>
@@ -2570,12 +2584,9 @@ def love_page():
               ("恋してる", "こいしてる", "koishiteru", "I'm in love", "Mostly in songs and stories.")]),
         write=("How to write I love you in hiragana, katakana and kanji",
                "<p>Japanese normally writes 愛してる with one kanji, 愛 (あい, ai, love), followed by hiragana. 好 is made of 女 (woman) and 子 (child).</p>",
-               [("Hiragana", "あいしてる", "a-i-shi-te-ru. Five sounds, each on the <a href=\"/\">hiragana chart</a>."),
-                ("Kanji + hiragana", "愛してる", "The usual spelling."),
-                ("Katakana", "アイシテル", "Used for effect, in song titles and manga."),
-                ("Hiragana", "だいすき", "da-i-su-ki. In speech the u is almost silent: dai-ski."),
-                ("Kanji + hiragana", "大好き", "大 big, 好 like."),
-                ("Hiragana", "すきです", "su-ki-de-su. Said like ski-dess.")]),
+               [("あいしてる", "aishiteru", "I love you", ["あいしてる", "愛してる", "アイシテル"], "愛してる is the usual spelling. Katakana is for effect, in song titles and manga."),
+                ("だいすき", "daisuki", "I really like you", ["だいすき", "大好き"], "大 big, 好 like. The u is almost silent: dai-ski."),
+                ("すきです", "suki desu", "I like you", ["すきです", "好きです"], "Said like ski-dess.")]),
         sections=[("reply", "How to answer I love you", """      <table class="facts"><tbody>
         <tr><th scope="row"><span class="jp" lang="ja">私も</span> (watashi mo)</th><td>Me too. Anyone can say it.</td></tr>
         <tr><th scope="row"><span class="jp" lang="ja">僕も</span> (boku mo)</th><td>Me too, said by men.</td></tr>
@@ -2623,10 +2634,9 @@ def birthday_page():
               ("ハッピーバースデー", "ハッピーバースデー", "happī bāsudē", "Happy birthday (from English)", "Common on cakes, cards and balloons.")]),
         write=("How to write Happy Birthday in hiragana and kanji",
                "<p>誕生日 (たんじょうび) means birthday: 誕 birth, 生 life, 日 day. The お in front makes it polite, and おめでとう means congratulations.</p>",
-               [("Hiragana", "おたんじょうびおめでとう", "o-ta-n-jo-u-bi o-me-de-to-u. じょ is one sound, jo."),
-                ("Kanji + hiragana", "お誕生日おめでとう", "How adults write it on a card."),
-                ("Katakana", "ハッピーバースデー", "The English phrase in katakana."),
-                ("Hiragana", "たんじょうび", "Birthday on its own.")]),
+               [("おたんじょうびおめでとう", "otanjōbi omedetō", "Happy birthday", ["おたんじょうびおめでとう", "お誕生日おめでとう"], "じょ is one sound, jo. Adults write the kanji version on cards."),
+                ("たんじょうび", "tanjōbi", "birthday", ["たんじょうび", "誕生日"], "誕 birth, 生 life, 日 day."),
+                ("ハッピーバースデー", "happī bāsudē", "Happy birthday (from English)", ["ハッピーバースデー"], "The English phrase in katakana: ー makes the vowel before it long.")]),
         sections=[("song", "The birthday song in Japan", """      <p>Japan sings the English song, to the same tune, with Japanese sounds: ハッピーバースデートゥーユー (happī bāsudē tū yū). For the third line, put in the person's name with ちゃん (chan) or くん (kun) for a child, or さん (san). Then everyone says おめでとう！ and claps as the candles, ろうそく (rōsoku), are blown out.</p>
       <p>A birthday cake is usually a white strawberry shortcake, いちごのショートケーキ (ichigo no shōtokēki).</p>"""),
                   ("card", "Messages for a birthday card", """      <table class="facts"><tbody>
@@ -2690,8 +2700,8 @@ def hinamatsuri_page():
               ("うれしいひなまつり", "うれしいひなまつり", "ureshii hinamatsuri", "Happy Doll Festival", "The title of the song every child sings on March 3.")]),
         write=("How to write Hinamatsuri in hiragana and kanji",
                "<p>Most people write ひな in hiragana. The old kanji, 雛, is hard to write and appears mostly on doll boxes and shop signs.</p>",
-               [("Hiragana", "ひなまつり", "hi-na-ma-tsu-ri."), ("Hiragana + kanji", "ひな祭り", "The usual spelling."),
-                ("Kanji", "雛祭り", "Formal or traditional."), ("Hiragana", "おひなさま", "The dolls, said with affection.")]),
+               [("ひなまつり", "hinamatsuri", "Girls' Day, the doll festival", ["ひなまつり", "ひな祭り", "雛祭り"], "ひな祭り is the usual spelling, 雛祭り the formal one. 祭り means festival."),
+                ("おひなさま", "ohinasama", "the hina dolls", ["おひなさま", "お雛様"], "Said with affection.")]),
         sections=[("dolls", "The hina dolls, step by step", """      <p>A full set stands on up to seven red-carpeted steps, 七段飾り (しちだんかざり, shichidan kazari). Many families now use a smaller set with only the top pair.</p>
       <table class="facts"><tbody>
         <tr><th scope="row">Top step</th><td><span class="jp" lang="ja">お内裏様・お雛様</span> (odairi-sama, ohina-sama): the emperor and the empress.</td></tr>
@@ -2754,9 +2764,8 @@ def sakura_page():
               ("お花見しよう", "おはなみしよう", "ohanami shiyō", "Let's go cherry blossom viewing!", "Casual, between friends.")]),
         write=("How to write sakura in hiragana, katakana and kanji",
                "<p>Sakura is written three ways, and each one feels different.</p>",
-               [("Kanji", "桜", "The usual spelling: 10 strokes, with 木 (tree) on the left."), ("Hiragana", "さくら", "Soft and friendly: shop signs, sweets, children's books."),
-                ("Katakana", "サクラ", "Used for the plant in science, and for effect."), ("Hiragana", "おはなみ", "Ohanami, cherry blossom viewing."),
-                ("Kanji + hiragana", "お花見", "花 flower, 見 look.")]),
+               [("さくら", "sakura", "cherry blossom", ["桜", "さくら", "サクラ"], "桜 is the usual spelling: 10 strokes, with 木 (tree) on the left. さくら looks soft and friendly; サクラ is for the plant in science, and for effect."),
+                ("おはなみ", "ohanami", "cherry blossom viewing", ["おはなみ", "お花見"], "花 flower, 見 look.")]),
         sections=[("season", "When do cherry blossoms bloom in Japan?", """      <p>The blossom opens first in the south and moves north for about four months. The weather news calls it 桜前線 (さくらぜんせん, sakura zensen), the cherry blossom front, and the first forecasts for %d come out in January. These are the usual first-bloom dates (30-year averages); full bloom comes about a week later, and the petals fall a week after that.</p>
       <table class="facts"><thead><tr><th>City</th><th>Usual first bloom</th></tr></thead><tbody>%s</tbody></table>""" % (y, rows)),
                   ("hanami", "What people do at hanami", """      <ul class="next-steps">
@@ -2806,8 +2815,8 @@ def kodomo_page():
               ("ゴールデンウィーク", "ゴールデンウィーク", "gōruden wīku", "Golden Week", "A Japanese word made from English.")]),
         write=("How to write it in hiragana and kanji",
                "<p>The holiday's official name is written in hiragana, こどもの日, so children can read it.</p>",
-               [("Hiragana + kanji", "こどもの日", "The official spelling."), ("Kanji", "子供の日", "Also seen: 子供 means child."),
-                ("Hiragana", "こいのぼり", "ko-i-no-bo-ri."), ("Kanji", "鯉のぼり", "鯉 is carp.")]),
+               [("こどものひ", "kodomo no hi", "Children's Day", ["こどものひ", "こどもの日", "子供の日"], "こどもの日 is the official spelling. 子供 child, 日 day."),
+                ("こいのぼり", "koinobori", "carp streamers", ["こいのぼり", "鯉のぼり"], "鯉 is carp.")]),
         sections=[("koinobori", "What koinobori mean", """      <p>A Chinese legend tells of a carp that swam up a waterfall and turned into a dragon, so the carp stands for strength and success. Families fly one carp for each member, from a tall pole:</p>
       <table class="facts"><tbody>
         <tr><th scope="row">Black</th><td><span class="jp" lang="ja">真鯉</span> (magoi): the father, at the top.</td></tr>
@@ -2863,8 +2872,9 @@ def tanabata_page():
               ("天の川", "あまのがわ", "amanogawa", "the Milky Way", "Literally river of heaven.")]),
         write=("How to write Tanabata in hiragana and kanji",
                "<p>七夕 cannot be read from its kanji: 七 is usually しち or なな and 夕 is ゆう. The whole word is read たなばた, a reading you learn as one piece.</p>",
-               [("Hiragana", "たなばた", "ta-na-ba-ta."), ("Kanji", "七夕", "Seventh evening: the night of July 7."),
-                ("Hiragana", "ねがいごと", "A wish."), ("Hiragana", "たんざく", "The paper strip for your wish.")]),
+               [("たなばた", "tanabata", "the Star Festival", ["たなばた", "七夕"], "七夕 means seventh evening, the night of July 7. It cannot be read from its kanji: learn it as one word."),
+                ("ねがいごと", "negaigoto", "a wish", ["ねがいごと", "願い事"], "願い wish, 事 thing."),
+                ("たんざく", "tanzaku", "the paper strip for your wish", ["たんざく", "短冊"], "")]),
         sections=[("wish", "How to write a Tanabata wish in Japanese", """      <p>Wishes end in <b>〜ますように</b> (masu yō ni), "may it be that…". Put a verb in its ます form in front, then write it on a tanzaku from top to bottom.</p>
       <table class="facts"><tbody>
         <tr><th scope="row"><span class="jp" lang="ja">日本語が上手になりますように</span></th><td>nihongo ga jōzu ni narimasu yō ni: May my Japanese get better.</td></tr>
@@ -2933,11 +2943,10 @@ def newyear_page():
               ("謹賀新年", "きんがしんねん", "kinga shinnen", "Happy New Year (formal)", "Written on New Year cards, not said aloud.")]),
         write=("How to write Happy New Year in hiragana and kanji",
                "<p>あけまして means the year has opened, and おめでとう means congratulations. People write it in hiragana, or with kanji as 明けましておめでとう.</p>",
-               [("Hiragana", "あけましておめでとう", "a-ke-ma-shi-te o-me-de-to-u. The う makes a long ō."),
-                ("Kanji + hiragana", "明けましておめでとう", "明 means bright, open."),
-                ("Hiragana", "ことしもよろしく", "kotoshi mo yoroshiku: this year too, please."),
-                ("Kanji", "謹賀新年", "On cards: 謹 respectfully, 賀 celebrate, 新年 New Year."),
-                ("Hiragana", "おしょうがつ", "oshōgatsu, the New Year holidays.")]),
+               [("あけましておめでとう", "akemashite omedetō", "Happy New Year", ["あけましておめでとう", "明けましておめでとう"], "The う makes a long ō. 明 means bright, open."),
+                ("ことしもよろしく", "kotoshi mo yoroshiku", "this year too, please", ["ことしもよろしく", "今年もよろしく"], "今年 this year."),
+                ("きんがしんねん", "kinga shinnen", "Happy New Year (formal, on cards)", ["謹賀新年"], "謹 respectfully, 賀 celebrate, 新年 New Year."),
+                ("おしょうがつ", "oshōgatsu", "the New Year holidays", ["おしょうがつ", "お正月"], "")]),
         sections=[("when", "When to say each one", """      <table class="facts"><tbody>
         <tr><th scope="row">Until December 31</th><td><span class="jp" lang="ja">良いお年を</span> (yoi otoshi o): Have a good New Year. Never あけましておめでとう yet, because the year has not opened.</td></tr>
         <tr><th scope="row">January 1 to about January 7</th><td><span class="jp" lang="ja">あけましておめでとうございます</span>, then <span class="jp" lang="ja">今年もよろしくお願いします</span>. Say it the first time you see each person this year.</td></tr>
@@ -3000,9 +3009,9 @@ def seijin_page():
               ("振袖", "ふりそで", "furisode", "long-sleeved kimono", "Worn by young, unmarried women.")]),
         write=("How to write it in hiragana and kanji",
                "<p>二十歳 has a reading of its own, はたち, which you learn as one word, like 七夕 (たなばた).</p>",
-               [("Hiragana", "せいじんのひ", "se-i-ji-n no hi."), ("Kanji", "成人の日", "成 become, 人 person, 日 day."),
-                ("Hiragana", "はたち", "Twenty years old."), ("Kanji", "二十歳", "Also read にじゅっさい in counting, but はたち for this age."),
-                ("Hiragana", "ふりそで", "Furisode kimono.")]),
+               [("せいじんのひ", "seijin no hi", "Coming of Age Day", ["せいじんのひ", "成人の日"], "成 become, 人 person, 日 day."),
+                ("はたち", "hatachi", "twenty years old", ["はたち", "二十歳"], "A special reading for this age. When counting, 二十歳 is read にじゅっさい."),
+                ("ふりそで", "furisode", "long-sleeved kimono", ["ふりそで", "振袖"], "")]),
         sections=[("ceremony", "What happens at the ceremony", """      <ul class="next-steps">
         <li><strong>The ceremony.</strong> Cities hold it in a hall on the holiday or the day before: speeches from the mayor, sometimes a guest, and gifts.</li>
         <li><strong>The clothes.</strong> A furisode can cost more than a car to buy, so most families rent one, and book a hair and makeup appointment at dawn. Photos at a studio are often taken months earlier.</li>
@@ -3049,9 +3058,11 @@ def whiteday_page():
               ("いつもありがとう", "いつもありがとう", "itsumo arigatō", "thanks for everything", "A favorite line for a White Day card.")]),
         write=("How to write White Day in katakana",
                "<p>Words from English are written in katakana. The ー makes the vowel before it long.</p>",
-               [("Katakana", "ホワイトデー", "ho-wa-i-to-de-e."), ("Katakana", "キャンディー", "kyandī, candy."),
-                ("Katakana", "クッキー", "kukkī, cookie. The small ッ doubles the k."), ("Hiragana", "おかえし", "okaeshi, a return gift."),
-                ("Hiragana", "ありがとう", "arigatō.")]),
+               [("ホワイトデー", "howaito dē", "White Day", ["ホワイトデー"], "ho-wa-i-to-de-e."),
+                ("キャンディー", "kyandī", "candy", ["キャンディー"], "キャ is one sound, kya."),
+                ("クッキー", "kukkī", "cookie", ["クッキー"], "The small ッ doubles the k."),
+                ("おかえし", "okaeshi", "a return gift", ["おかえし", "お返し"], ""),
+                ("ありがとう", "arigatō", "thank you", ["ありがとう"], "")]),
         sections=[("gifts", "What people give on White Day", """      <table class="facts"><tbody>
         <tr><th scope="row">For a partner</th><td>Jewelry, a bag, flowers or a dinner: something worth more than the chocolate.</td></tr>
         <tr><th scope="row">For coworkers</th><td>A box of sweets to share, in return for <i>giri choko</i>, chocolate given out of politeness.</td></tr>
@@ -3111,8 +3122,9 @@ def gw_page():
               ("連休", "れんきゅう", "renkyū", "days off in a row", "")]),
         write=("How to write Golden Week in katakana",
                "<p>Golden Week is written in katakana because it is made from English words, though no English speaker made it.</p>",
-               [("Katakana", "ゴールデンウィーク", "go-o-ru-de-n wi-i-ku. The small ィ makes wi."), ("Hiragana", "れんきゅう", "renkyū."),
-                ("Kanji", "大型連休", "ōgata renkyū, a long holiday: the name used by the public broadcaster NHK.")]),
+               [("ゴールデンウィーク", "gōruden wīku", "Golden Week", ["ゴールデンウィーク"], "The small ィ after ウ makes wi."),
+                ("れんきゅう", "renkyū", "days off in a row", ["れんきゅう", "連休"], "連 in a row, 休 rest."),
+                ("おおがたれんきゅう", "ōgata renkyū", "a long holiday", ["おおがたれんきゅう", "大型連休"], "The name the public broadcaster NHK uses for Golden Week.")]),
         sections=[("calendar", "Golden Week %d, day by day" % y, """      <div class="table-scroll"><table class="hol-cal"><thead><tr><th>Date</th><th>Day</th><th>What it is</th></tr></thead><tbody>%s</tbody></table></div>
       <p>Days in bold are days off for most offices and schools. Many companies also close on the working days in between, for a break of up to a week.</p>""" % "".join(days)),
                   ("holidays", "The four holidays", """      <ul class="next-steps">
@@ -3161,8 +3173,8 @@ def obon_page():
               ("送り火", "おくりび", "okuribi", "send-off fire", "Lit on the last evening to send them back.")]),
         write=("How to write Obon in hiragana and kanji",
                "<p>The お in front is polite, as in お茶 (ocha), tea. 盆 alone appears in words like 盆踊り.</p>",
-               [("Hiragana", "おぼん", "o-bo-n."), ("Kanji", "お盆", "盆 is the kanji for tray, and for the festival."),
-                ("Hiragana", "ぼんおどり", "bon odori."), ("Kanji", "盆踊り", "踊り means dance.")]),
+               [("おぼん", "obon", "Obon", ["おぼん", "お盆"], "盆 is the kanji for tray, and for the festival."),
+                ("ぼんおどり", "bon odori", "Bon dance", ["ぼんおどり", "盆踊り"], "踊り means dance.")]),
         sections=[("days", "What happens during Obon", """      <table class="facts"><tbody>
         <tr><th scope="row">August 13</th><td><span class="jp" lang="ja">迎え火</span> (mukaebi): a small fire by the door guides the spirits home. Families clean the grave and set out food, fruit, and a cucumber horse and an eggplant cow, so the spirits arrive fast and leave slowly.</td></tr>
         <tr><th scope="row">August 14–15</th><td>Families gather, a monk may visit to chant, and towns hold <span class="jp" lang="ja">盆踊り</span> dances in the evening.</td></tr>
@@ -3211,9 +3223,9 @@ def tsukimi_page():
               ("月がきれいですね", "つきがきれいですね", "tsuki ga kirei desu ne", "The moon is beautiful, isn't it?", "Also a famous way to say I love you.")]),
         write=("How to write Tsukimi in hiragana and kanji",
                "<p>月 is one of the first kanji learners meet: it also means month, as in 一月 (ichigatsu), January.</p>",
-               [("Hiragana", "おつきみ", "o-tsu-ki-mi."), ("Kanji", "お月見", "月 moon, 見 look."),
-                ("Hiragana", "じゅうごや", "jūgoya: じゅう is long, ご, や."), ("Kanji", "十五夜", "十五 fifteen, 夜 night."),
-                ("Hiragana", "うさぎ", "usagi, rabbit.")]),
+               [("おつきみ", "otsukimi", "moon viewing", ["おつきみ", "お月見"], "月 moon, 見 look."),
+                ("じゅうごや", "jūgoya", "the fifteenth night", ["じゅうごや", "十五夜"], "十五 fifteen, 夜 night. じゅう has a long u."),
+                ("うさぎ", "usagi", "rabbit", ["うさぎ", "兎"], "Usually written in hiragana.")]),
         sections=[("customs", "How Japan celebrates Tsukimi", """      <ul class="next-steps">
         <li><strong>Dumplings.</strong> 月見団子 (tsukimi dango), white rice dumplings stacked in a pyramid of 15, one for each night of the moon.</li>
         <li><strong>Pampas grass.</strong> すすき (susuki) stands in a vase, in place of rice plants, to pray for a good harvest.</li>
@@ -3261,8 +3273,11 @@ def halloween_page():
               ("おばけ", "おばけ", "obake", "ghost, monster", "")]),
         write=("How to write Halloween in katakana",
                "<p>Halloween is written ハロウィン, or sometimes ハロウィーン with a long ー. The small ィ turns ウ into wi.</p>",
-               [("Katakana", "ハロウィン", "ha-ro-wi-n."), ("Katakana", "カボチャ", "kabocha, pumpkin, usually in katakana."),
-                ("Katakana", "ゾンビ", "zonbi, zombie."), ("Hiragana", "おばけ", "obake, ghost."), ("Kanji", "仮装", "kasō, dressing up.")]),
+               [("ハロウィン", "harowin", "Halloween", ["ハロウィン"], "ha-ro-wi-n."),
+                ("かぼちゃ", "kabocha", "pumpkin", ["カボチャ", "かぼちゃ"], "Usually written in katakana."),
+                ("ゾンビ", "zonbi", "zombie", ["ゾンビ"], ""),
+                ("おばけ", "obake", "ghost", ["おばけ", "お化け"], ""),
+                ("かそう", "kasō", "dressing up, costume", ["かそう", "仮装"], "")]),
         sections=[("japan", "Halloween in Japan", """      <ul class="next-steps">
         <li><strong>Costumes.</strong> Anime characters, zombies and maids, worn to parties, clubs and theme parks such as Tokyo Disneyland and Universal Studios Japan.</li>
         <li><strong>Shibuya.</strong> For years huge crowds in costume filled the streets around Shibuya crossing. Since 2023 the city has banned drinking outdoors and asks visitors not to come, so the crowds have moved to events elsewhere.</li>
@@ -3315,8 +3330,8 @@ def shichigosan_page():
               ("神社", "じんじゃ", "jinja", "Shinto shrine", "")]),
         write=("How to write Shichi-Go-San in hiragana and kanji",
                "<p>Three number kanji, read the Chinese way: 七 しち, 五 ご, 三 さん.</p>",
-               [("Kanji", "七五三", "Seven, five, three."), ("Hiragana", "しちごさん", "shi-chi-go-sa-n."),
-                ("Hiragana", "ちとせあめ", "chi-to-se a-me."), ("Kanji", "千歳飴", "千 thousand, 歳 years, 飴 candy.")]),
+               [("しちごさん", "shichi-go-san", "Seven-Five-Three", ["しちごさん", "七五三"], "Seven, five, three: the ages that are celebrated."),
+                ("ちとせあめ", "chitose ame", "thousand-year candy", ["ちとせあめ", "千歳飴"], "千 thousand, 歳 years, 飴 candy.")]),
         sections=[("ages", "Who celebrates at which age", """      <table class="facts"><tbody>
         <tr><th scope="row">Age 3, girls (and boys in some areas)</th><td>In the past, children had their heads shaved until 3, then let their hair grow.</td></tr>
         <tr><th scope="row">Age 5, boys</th><td>The first time wearing <i>hakama</i>, pleated trousers.</td></tr>
