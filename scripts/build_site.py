@@ -1620,9 +1620,9 @@ def n4_workbook_page():
 # Facts come from the book (products/n3-kanji-workbook). No reviews or sales
 # claims. Set N3_URL to the Creem checkout link; change N3_PRICE if it changes.
 # --------------------------------------------------------------------------
-N3_URL = "https://www.creem.io/payment/N3_PRODUCT_ID"
+N3_URL = "https://www.creem.io/payment/prod_5yGbjykLL8y5R5myIajc3K"
 N3_PAGE = "/n3-kanji-workbook"
-N3_PRICE = "29.90"
+N3_PRICE = "23.90"
 N3_BUY = N3_URL + "?utm_source=hiragana-chart&utm_medium=website&utm_campaign=n3-kanji-workbook"
 N3_PARTS = [
     ("People and family", "夫妻婦娘彼君祖老若皆達客師徒民婚"),
