@@ -44,3 +44,10 @@
   .nav-links .nav-shop button.nav-btn { padding: 6px 10px; }
   .nav-links > a[href="/"] { display: none; } /* the logo links home */
 }
+
+/* Holidays: long list, two columns on wider screens */
+@media (min-width: 768px) {
+  .dropdown-menu.menu-2col { column-count: 2; column-gap: 4px; min-width: 440px; }
+  .dropdown-menu.menu-2col > * { break-inside: avoid; }
+  .dropdown-menu.menu-2col > a:first-child { column-span: all; }
+}
