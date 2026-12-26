@@ -283,14 +283,15 @@ HEADER = """<header class="wrap nav">
     """ + NAV + """
   </header>"""
 
-FOOTER = """<footer>
+FOOTER = """<footer class="site-foot">
     <div class="wrap">
-      <p class="site-banner"><a href="/japanese-keyboard">Japanese Keyboard</a><a href="/kanji-translator">Hiragana to Kanji</a><a href="/quiz">Hiragana Quiz</a><a href="/katakana-quiz">Katakana Quiz</a><a href="/games/hiragana-game">Hiragana Game</a></p>
-      <p><a href="/">Hiragana chart</a> · <a href="/katakana-chart">Katakana chart</a> · <a href="/hiragana">Hiragana stroke order</a> · <a href="/katakana">Katakana stroke order</a> · <a href="/yoon-chart">Yoon chart</a> · <a href="/kana-workbook">Kana workbook</a> · <a href="/n5-kanji-workbook">N5 kanji workbook</a> · <a href="/n4-kanji-workbook">N4 kanji workbook</a></p>
-      <p><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a> · <a href="/confusable-kana">Confusable kana</a> · <a href="/dakuten-yoon-guide">Dakuten and Yoon</a> · <a href="/christmas-in-japanese">Christmas in Japanese</a></p>
-      <p><a href="/japanese-holidays">Japanese holidays</a> · <a href="/setsubun">Setsubun</a> · <a href="/valentines-day-in-japan">Valentine's Day in Japan</a> · <a href="/i-love-you-in-japanese">I love you in Japanese</a> · <a href="/happy-birthday-in-japanese">Happy birthday in Japanese</a> · <a href="/hinamatsuri">Hinamatsuri</a> · <a href="/cherry-blossom-in-japanese">Cherry blossom in Japanese</a> · <a href="/childrens-day-japan">Children's Day</a> · <a href="/tanabata">Tanabata</a></p>
-      <p><a href="/happy-new-year-in-japanese">Happy New Year in Japanese</a> · <a href="/coming-of-age-day">Coming of Age Day</a> · <a href="/white-day">White Day</a> · <a href="/golden-week">Golden Week</a> · <a href="/obon">Obon</a> · <a href="/tsukimi">Tsukimi</a> · <a href="/halloween-in-japan">Halloween in Japan</a> · <a href="/shichi-go-san">Shichi-Go-San</a></p>
-      <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></p>
+      <div class="foot-grid">
+        <div class="foot-col"><p class="foot-h">Learn kana</p><ul><li><a href="/">Hiragana chart</a></li><li><a href="/katakana-chart">Katakana chart</a></li><li><a href="/yoon-chart">Yoon chart</a></li><li><a href="/hiragana">Hiragana stroke order</a></li><li><a href="/katakana">Katakana stroke order</a></li><li><a href="/dakuten-yoon-guide">Dakuten and Yoon</a></li><li><a href="/confusable-kana">Confusable kana</a></li><li><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a></li></ul></div>
+        <div class="foot-col"><p class="foot-h">Practice</p><ul><li><a href="/quiz">Hiragana quiz</a></li><li><a href="/katakana-quiz">Katakana quiz</a></li><li><a href="/games">Kana games</a></li><li><a href="/japanese-keyboard">Japanese keyboard</a></li><li><a href="/kanji-translator">Hiragana to kanji</a></li><li><a href="/kanji-to-hiragana">Kanji to hiragana</a></li><li><a href="/japanese-study-goals-2027">2027 study goals</a></li></ul></div>
+        <div class="foot-col"><p class="foot-h">PDF workbooks</p><ul><li><a href="/kana-workbook">Kana workbook</a></li><li><a href="/n5-kanji-workbook">N5 kanji workbook</a></li><li><a href="/n4-kanji-workbook">N4 kanji workbook</a></li></ul></div>
+        <div class="foot-col foot-hol"><p class="foot-h">Holidays and phrases in Japanese</p><ul><li><a href="/japanese-holidays">All Japanese holidays</a></li><li><a href="/happy-new-year-in-japanese">Happy New Year</a></li><li><a href="/coming-of-age-day">Coming of Age Day</a></li><li><a href="/setsubun">Setsubun</a></li><li><a href="/valentines-day-in-japan">Valentine's Day</a></li><li><a href="/hinamatsuri">Hinamatsuri</a></li><li><a href="/white-day">White Day</a></li><li><a href="/cherry-blossom-in-japanese">Cherry blossom</a></li><li><a href="/golden-week">Golden Week</a></li><li><a href="/childrens-day-japan">Children's Day</a></li><li><a href="/tanabata">Tanabata</a></li><li><a href="/obon">Obon</a></li><li><a href="/tsukimi">Tsukimi</a></li><li><a href="/halloween-in-japan">Halloween</a></li><li><a href="/shichi-go-san">Shichi-Go-San</a></li><li><a href="/christmas-in-japanese">Merry Christmas</a></li><li><a href="/i-love-you-in-japanese">I love you</a></li><li><a href="/happy-birthday-in-japanese">Happy birthday</a></li></ul></div>
+      </div>
+      <p class="foot-legal"><span>Hiragana Chart · free kana charts, quizzes and games</span><span><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></span></p>
     </div>
   </footer>"""
 
@@ -1989,7 +1990,7 @@ def update_hand_written():
         if n != 1:
             raise SystemExit("nav block not found in %s" % p)
         t = t.replace("/quiz?script=katakana", "/katakana-quiz")
-        t = re.sub(r"<footer>.*?</footer>", lambda m: FOOTER, t, count=1, flags=re.S)
+        t = re.sub(r"<footer[^>]*>.*?</footer>", lambda m: FOOTER, t, count=1, flags=re.S)
         with open(p, "w", encoding="utf-8") as f:
             f.write(t)
 
@@ -2148,8 +2149,9 @@ def write_table(rows):
 def hol_word_cards(words):
     """words: (japanese, kana, romaji, english)"""
     return '<ul class="hwords">%s</ul>' % "".join(
-        '<li><span class="hw-jp jp" lang="ja">%s</span>%s<span class="hw-rom">%s</span><span class="hw-en">%s</span></li>'
-        % (j, '<span class="hw-kana jp" lang="ja">%s</span>' % k if k != j else "", E(r), E(en)) for j, k, r, en in words)
+        '<li>%s<span class="hw-jp jp" lang="ja">%s</span><span class="hw-meta"><span class="hw-rom">%s</span> <span class="hw-en">%s</span></span></li>'
+        % ('<span class="hw-kana jp" lang="ja">%s</span>' % k if k != j else '<span class="hw-kana" aria-hidden="true">&nbsp;</span>', j, E(r), E(en))
+        for j, k, r, en in words)
 
 
 def hol_sheet(sid, label, script, words, theme):
@@ -2188,18 +2190,19 @@ def holiday_page(c):
     if c.get("say"):
         parts.append('<section class="section" id="say">\n      <h2>%s</h2>\n      %s\n      %s\n    </section>'
                      % (c["say"][0], c["say"][1], phrase_cards(c["say"][2])))
+    pair = []
     if c.get("write"):
-        parts.append('<section class="section" id="write">\n      <h2>%s</h2>\n      %s\n      %s\n    </section>'
-                     % (c["write"][0], c["write"][1], write_table(c["write"][2])))
+        pair.append('<section class="section" id="write">\n      <h2>%s</h2>\n      %s\n      %s\n    </section>'
+                    % (c["write"][0], c["write"][1], write_table(c["write"][2])))
+    if c.get("words"):
+        pair.append('<section class="section" id="words">\n      <h2>%s</h2>\n      %s\n    </section>'
+                    % (c["words"][0], hol_word_cards(c["words"][1])))
+    if len(pair) == 2:
+        parts.append('<div class="hol-pair">\n    %s\n    </div>' % "\n    ".join(pair))
+    else:
+        parts += pair
     for sid, h2, html_ in c.get("sections", []):
         parts.append('<section class="section" id="%s">\n      <h2>%s</h2>\n%s\n    </section>' % (sid, h2, html_))
-    if c.get("words"):
-        parts.append('<section class="section" id="words">\n      <h2>%s</h2>\n      %s\n    </section>'
-                     % (c["words"][0], hol_word_cards(c["words"][1])))
-    parts.append(sheet_html)
-    if c.get("related"):
-        parts.append('<section class="section" id="related">\n      <h2>Keep going</h2>\n      <ul class="next-steps">%s</ul>\n    </section>'
-                     % "".join("<li>%s</li>" % r for r in c["related"]))
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in c["faq"])
     body = """
 <body data-script="hiragana" class="hol-page hol-%(theme)s">
@@ -2220,11 +2223,15 @@ def holiday_page(c):
     </section>
     <div class="wrap hol-body">
     %(parts)s
-    %(promo)s
+    <div class="hol-pair hol-pair-end">
+    %(sheet)s
     <section class="section" id="faq">
       <h2>Questions</h2>
 %(faq)s
     </section>
+    </div>
+    %(related)s
+    %(promo)s
     </div>
   </main>
   %(footer)s
@@ -2235,7 +2242,9 @@ def holiday_page(c):
 """ % dict(theme=c["theme"], header=HEADER, crumb=crumb, kicker=c["kicker"], big=c["big"], h1=E(c["h1"]),
            ah2=E(c["answer"][0]), answer=c["answer"][1], lede=c["lede"], parts="\n    ".join(p for p in parts if p),
            promo=kanji_books_promo(c.get("promo", "Learn to write Japanese, stroke by stroke"), "holiday-" + c["path"].strip("/")),
-           faq=faq, footer=FOOTER)
+           faq=faq, footer=FOOTER, sheet=sheet_html.strip(),
+           related=('<section class="section hol-related" id="related">\n      <h2>Keep going</h2>\n      <ul class="next-steps">%s</ul>\n    </section>'
+                    % "".join("<li>%s</li>" % r for r in c["related"])) if c.get("related") else "")
     write(c["path"].strip("/") + "/index.html",
           head(c["title"], c["desc"], c["path"], jsonld, og_alt=c["h1"], extra_meta=extra) + body)
 
