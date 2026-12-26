@@ -2115,15 +2115,42 @@ def say_button(kana):
         E(kana), ' data-audio="%s"' % audio if audio else "", E(kana))
 
 
+def phrase_rows(longs):
+    """Split phrases into rows that each fill the full width: short ones three to a row,
+    long ones two to a row. Returns a list of rows, each a list of indexes."""
+    shorts = [i for i, l in enumerate(longs) if not l]
+    lng = [i for i, l in enumerate(longs) if l]
+    rows = []
+    # a lone long phrase takes one short partner, so no card ever spans the whole row
+    if len(lng) % 2 and len(shorts) > 1:
+        lng.append(shorts.pop())
+    n = len(shorts)
+    sizes = [3] * (n // 3)
+    if n % 3 == 1 and sizes:
+        sizes[-1:] = [2, 2]
+    elif n % 3:
+        sizes.append(n % 3)
+    k = 0
+    for z in sizes:
+        rows.append(shorts[k:k + z]); k += z
+    lng.sort()
+    rows += [lng[i:i + 2] for i in range(0, len(lng), 2)]
+    return rows
+
+
 def phrase_cards(phrases):
-    """phrases: (japanese, kana, romaji, english, note)"""
+    """phrases: (japanese, kana, romaji, english, note). Short phrases go three to a row,
+    long ones two to a row, so every row has the same edges and every card the same height."""
+    longs = [len(jp) > 9 or len(kana) > 12 or len(rom) > 24 or len(re.sub("<[^>]+>", "", en)) > 34 or len(note) > 80
+             for jp, kana, rom, en, note in phrases]
     cards = []
-    for jp, kana, rom, en, note in phrases:
-        sub = '<span class="ph-kana jp" lang="ja">%s</span>' % kana if kana != jp else ""
-        wide = len(jp) > 10 or len(kana) > 11 or len(rom) > 22 or len(re.sub("<[^>]+>", "", en)) > 26 or len(note) > 62
-        cards.append('<li class="ph%s"><span class="ph-jp jp" lang="ja">%s</span>%s<span class="ph-mean"><span class="ph-rom">%s</span>'
-                     '<span class="ph-en">%s</span>%s</span>%s</li>'
-                     % (" ph-wide" if wide else "", jp, sub, E(rom), en, '<span class="ph-note">%s</span>' % note if note else "", say_button(jp)))
+    for row in phrase_rows(longs):
+        for i in row:
+            jp, kana, rom, en, note = phrases[i]
+            sub = '<span class="ph-kana jp" lang="ja">%s</span>' % kana if kana != jp else ""
+            cards.append('<li class="ph ph-c%d"><span class="ph-jp jp" lang="ja">%s</span>%s<span class="ph-mean"><span class="ph-rom">%s</span>'
+                         '<span class="ph-en">%s</span>%s</span>%s</li>'
+                         % (len(row), jp, sub, E(rom), en, '<span class="ph-note">%s</span>' % note if note else "", say_button(jp)))
     return '<ul class="phrases">%s</ul>' % "".join(cards)
 
 
