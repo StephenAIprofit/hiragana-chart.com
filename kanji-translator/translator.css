@@ -122,3 +122,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 22px 0
 .kb-see { display: inline-flex; align-items: center; gap: 5px; background: #c45c26; color: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: .9rem; }
 .kb-item:hover .kb-see { background: #a34b1e; }
 @media (max-width: 560px) { .kb-list { grid-template-columns: 1fr; } }
+
+.form-note { grid-column: 1 / -1; margin: 0 0 4px; padding: 10px 14px; border-radius: 10px; background: #fff7e6; border: 1px solid #f1d9a6; color: var(--ink, #222); line-height: 1.6; }
+.form-note .jp { font-weight: 700; }
