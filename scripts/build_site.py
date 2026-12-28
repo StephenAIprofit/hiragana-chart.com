@@ -4133,7 +4133,23 @@ def main():
     katakana_quiz()
     urls = sitemap()
     pages = apply_ads()
+    version_assets()
     print("Built %d URLs in sitemap.xml; site-wide blocks applied to %d pages" % (len(urls), pages))
+
+
+def version_assets():
+    """Add ?v=<content hash> to the translator's script and stylesheet, so browsers load
+    the new file as soon as it changes instead of a cached old copy."""
+    import hashlib
+    path = os.path.join(ROOT, "kanji-translator/index.html")
+    with open(path, encoding="utf-8") as f:
+        page = f.read()
+    for asset in ("/kanji-translator/translator.js", "/kanji-translator/translator.css"):
+        with open(os.path.join(ROOT, asset.lstrip("/")), "rb") as f:
+            v = hashlib.sha1(f.read()).hexdigest()[:10]
+        page = re.sub(re.escape(asset) + r'(\?v=\w+)?"', asset + '?v=' + v + '"', page)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page)
 
 
 if __name__ == "__main__":
