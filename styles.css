@@ -63,8 +63,10 @@ a.quiz-cta.ghost { background: #fff; color: var(--red); border: 2px solid var(--
 .site-banner { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 8px; }
 .no-print .play + .play { margin-left: 8px; }
 ol { margin: 8px 0 0; padding-left: 18px; }
-.section { padding: 28px 0; }
-h2 { font-family: "Fraunces", serif; font-size: 2rem; margin: 0 0 8px; }
+.section { padding: 0; }
+h2 { font-family: "Fraunces", serif; font-size: 2rem; margin: 20px 0 8px; }
+/* One gap above every heading, site-wide: 20px. A heading that opens a block takes the block's 20px margin. */
+h2:first-child { margin-top: 0; }
 table { width: 100%; border-collapse: collapse; background: var(--card); }
 th, td { border: 1px solid var(--line); padding: 8px; text-align: center; }
 th { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -88,7 +90,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 22px 0
 .cell { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px; cursor: pointer; text-align: center; }
 .cell .kana { display: block; font-size: 1.6rem; }
 .cell .romaji { display: block; color: var(--muted); font-size: 0.85rem; }
-section { margin: 28px 0; }
+section { margin: 20px 0; }
 
 .glyph { display: flex; gap: 8px; align-items: center; }
 .glyph svg { width: 140px; height: 140px; }
@@ -242,7 +244,7 @@ table.kb-rules td:first-child { white-space: nowrap; }
 .wb-figure figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
 .wb-narrow { max-width: 720px; }
 .wb-steps li { margin: 6px 0; }
-.wb-cta { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 16px; margin: 28px 0; }
+.wb-cta { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 16px; margin: 20px 0; }
 .wb-cta .actions { justify-content: center; }
 @media (max-width: 700px) {
   .wb-hero { grid-template-columns: 1fr; gap: 16px; }
@@ -306,7 +308,7 @@ table.kb-rules td:first-child { white-space: nowrap; }
 .gift-card.ny::after { content: "🎍"; }
 .gift-card.ny .gift-what { background: rgba(90,6,18,.6); }
 /* 2027 study goals page: bingo card previews (colours match bingocardgo.com colours 0 and 1) */
-.goals-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 32px; align-items: start; border-top: 1px solid var(--line); }
+.goals-card { padding-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 32px; align-items: start; border-top: 1px solid var(--line); }
 .goals-text h3 { font-size: 1rem; margin: 22px 0 4px; }
 .goals-note { color: var(--muted); font-size: .92rem; margin-top: 6px; }
 .goals-links { padding-left: 20px; margin: 0; columns: 2; column-gap: 24px; font-size: .95rem; }
@@ -378,3 +380,6 @@ table.words-table td .jp { font-size: 1.2rem; white-space: nowrap; }
 .origin { font-size: 2.6rem; line-height: 1.2; margin: 6px 0 10px; display: flex; align-items: center; gap: 18px; }
 .origin .origin-kanji { color: var(--muted); }
 .origin span[aria-hidden] { font-size: 1.6rem; color: var(--muted); }
+/* The last thing in a block adds no space of its own, so the 20px between blocks stays 20px. */
+section > :last-child, .section > :last-child { margin-bottom: 0; }
+section > :last-child > li:last-child { margin-bottom: 0; }
