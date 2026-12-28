@@ -383,3 +383,9 @@ table.words-table td .jp { font-size: 1.2rem; white-space: nowrap; }
 /* The last thing in a block adds no space of its own, so the 20px between blocks stays 20px. */
 section > :last-child, .section > :last-child { margin-bottom: 0; }
 section > :last-child > li:last-child { margin-bottom: 0; }
+
+/* N5 page: free sample sheet */
+.wb-sample { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.wb-sample-img img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.08); background: #fff; }
+.wb-sample ul { padding-left: 1.2em; }
+@media (max-width: 700px) { .wb-sample { grid-template-columns: minmax(0, 1fr); } .wb-sample-img { max-width: 320px; } }

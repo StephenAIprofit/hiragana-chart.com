@@ -32,3 +32,7 @@ node site_images.js && python3 site_images.py      # website images in /n5-kanji
 - Fonts: SIL OFL 1.1.
 - Do not use the animCJK kanji files for this book: they are under the Arphic Public License.
 - JLPT has no official kanji list; the book says it is not affiliated with JLPT.
+
+## Free sample sheet
+
+Page 17 is a free one-page PDF on /kanji-practice-sheets and on this workbook's page (data in `SHEETS` in scripts/build_site.py). To remake it after a change: build and render both editions, copy page 17 of each PDF with pypdf into `kanji-practice-sheets/n5-kanji-practice-sheet-a4.pdf` and `-letter.pdf`, and refresh `n5-kanji-practice-sheet.webp` (760 px wide). Only this one page is public; the full PDFs stay out of the repository.

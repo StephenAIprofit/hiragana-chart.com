@@ -57,6 +57,7 @@ n: ン(2)
 - Kanji translator (draw or type English, romaji, or kana): https://hiragana-chart.com/kanji-translator
 - Kanji to hiragana converter (paste Japanese text, get the hiragana reading of every kanji word with furigana, romaji and meanings): https://hiragana-chart.com/kanji-to-hiragana
 - Kana workbook (printable PDF): https://hiragana-chart.com/kana-workbook
+- Free kanji practice sheets (one printable PDF sheet each for N5, N4, N3): https://hiragana-chart.com/kanji-practice-sheets
 - N5 kanji workbook (printable PDF): https://hiragana-chart.com/n5-kanji-workbook
 - N4 kanji workbook (printable PDF): https://hiragana-chart.com/n4-kanji-workbook
 - N3 kanji workbook (printable PDF): https://hiragana-chart.com/n3-kanji-workbook
@@ -75,6 +76,9 @@ https://hiragana-chart.com/kana-workbook
 Complete Japanese Kana Practice Workbook by Stephen Zhao: 122-page printable A4 PDF covering all 214 hiragana and katakana (basic 46, dakuten and handakuten, yoon). Each character has a colour-coded stroke diagram, a numbered step strip, tracing boxes, writing boxes, romaji, and an English sound guide. $9.90 on Gumroad.
 
 ## N5 Kanji Workbook
+https://hiragana-chart.com/kanji-practice-sheets
+Free kanji practice sheets: one real page from each workbook (N5: 日, N4: 親, N3: 想) as a one-page PDF in A4 and US Letter, with colour-coded stroke order, readings in kana and romaji, 3 example words, 7 tracing boxes and 14 writing boxes. Free to print for personal study or a class.
+
 https://hiragana-chart.com/n5-kanji-workbook
 N5 Kanji Practice Workbook by Stephen Zhao: 83-page printable PDF (A4 and US Letter editions) covering 80 beginner kanji commonly taught for JLPT N5, in 8 themed parts. Each kanji has a colour-coded stroke diagram (based on KanjiVG), a stroke-by-stroke strip, ON and KUN readings in kana with romaji, 3 example words, 7 tracing boxes and 14 writing boxes. $9.90 on Gumroad. Not affiliated with the JLPT.
 
