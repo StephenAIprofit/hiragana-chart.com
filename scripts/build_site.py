@@ -26,6 +26,7 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kana_extra import ORIGIN as K_ORIGIN, SHAPE as K_SHAPE, WORDS as K_EXTRA_WORDS, EXAMPLE_KANJI as K_EX_KANJI
 from kana_data import (BASIC, DAKUTEN, YOON, SMALL_K, ROWS, NOTES, H_WORDS,
                        K_WORDS, CONFUSABLE)
 
@@ -702,6 +703,9 @@ def char_page(e, script, prev_e, next_e):
     if word:
         desc += ", the example word %s (%s, %s)" % (word[0], word[1], word[2])
     desc += ", and the %s %s." % (s["Other"].lower(), ok)
+    if script == "hiragana" and e["group"] == "basic" and e["slug"] in K_ORIGIN:
+        desc = ("How to write hiragana %s (%s): %d-stroke order diagram, audio, a handwriting tip, 4 example words "
+                "with kanji, and the kanji %s came from (%s)." % (k, r, n, k, K_ORIGIN[e["slug"]]))
 
     # Stroke diagram
     if e["group"] == "yoon":
@@ -710,11 +714,13 @@ def char_page(e, script, prev_e, next_e):
         steps = ('<p class="step-label">%s (%d strokes)</p><div class="steps">%s</div>'
                  '<p class="step-label">small %s (%d strokes)</p><div class="steps">%s</div>'
                  % (b, len(strokes_of(b)), step_svgs(b), sm, len(strokes_of(sm)), step_svgs(sm, "small ")))
+        shape_tip = None
         write_tip = ("Write %s at full size, then the small %s in the lower right of the same square, at about half "
                      "the size. Total: %d strokes." % (b, sm, n))
     else:
         glyph = animated_svg(k)
         steps = '<div class="steps">%s</div>' % step_svgs(k)
+        shape_tip = K_SHAPE.get(e["slug"]) if script == "hiragana" and e["group"] == "basic" else None
         write_tip = ("%s has %d stroke%s. Write them in the numbered order: generally top to bottom and left to "
                      "right, and finish each stroke before starting the next." % (k, n, "" if n == 1 else "s"))
         if e["group"] in ("dakuten", "handakuten"):
@@ -735,8 +741,25 @@ def char_page(e, script, prev_e, next_e):
         facts.append(("Typed as", e["slug"]))
     facts_html = "".join("<tr><th scope=\"row\">%s</th><td>%s</td></tr>" % (a, b) for a, b in facts)
 
+    extra = script == "hiragana" and e["group"] == "basic" and e["slug"] in K_EXTRA_WORDS
     word_html = ""
-    if word:
+    if extra:
+        # Basic hiragana: four words with kanji, a shape tip and the kanji the kana came from.
+        ws = ([(word[0], K_EX_KANJI.get(e["slug"], ""), word[1], word[2])] if word else []) + K_EXTRA_WORDS[e["slug"]]
+        trs = "".join('<tr><td><span class="jp">%s</span></td><td><span class="jp">%s</span></td><td>%s</td><td>%s</td></tr>'
+                      % (w, kj or "–", wr, E(wm)) for w, kj, wr, wm in ws)
+        word_html = """
+    <section class="section">
+      <h2>Words with {k}</h2>
+      <div class="table-scroll"><table class="facts words-table"><thead><tr><th scope="col">Hiragana</th><th scope="col">Kanji</th><th scope="col">Romaji</th><th scope="col">Meaning</th></tr></thead><tbody>{trs}</tbody></table></div>
+      <p>Look a word up, or turn hiragana into kanji, with the <a href="/kanji-translator">kanji translator</a>.</p>
+    </section>
+    <section class="section">
+      <h2>Where {k} comes from</h2>
+      <p class="origin"><span class="jp origin-kanji">{o}</span> <span aria-hidden="true">→</span> <span class="jp origin-kana">{k}</span></p>
+      <p>{k} grew out of a quickly brushed, cursive form of the kanji <span class="jp">{o}</span>, which was used for its sound. Hiragana took shape this way around the 9th century, in the Heian period.</p>
+    </section>""".format(k=k, trs=trs, o=K_ORIGIN[e["slug"]])
+    elif word:
         word_html = """
     <section class="section">
       <h2>Example word with {k}</h2>
@@ -817,7 +840,7 @@ def char_page(e, script, prev_e, next_e):
     <section class="section">
       <h2>How to write {k}: stroke order</h2>
       {steps}
-      <p>{write_tip}</p>
+      <p>{write_tip}</p>{shape}
       <aside class="workbook-cta no-print">
         <p>Practise writing {k} by hand, then keep going with the rest of the kana in the workbook.</p>
         <a class="workbook-btn" href="{wb}">{icon}See the Kana Workbook · $9.90</a>
@@ -848,7 +871,8 @@ def char_page(e, script, prev_e, next_e):
            note=note(e, script), word=word_html, facts=facts_html, conf=conf_html, rel_title=rel_title,
            rel=rel_html, chart=chart, anchor=anchor, quiz=s["quiz"], quiz_hash=quiz_hash,
            pager=" ".join(pager), footer=FOOTER, wb=WORKBOOK_PAGE, icon=BOOK_ICON,
-           fam=fam_html, Other=s["Other"], other_url=char_url(e, other), ok=ok)
+           fam=fam_html, Other=s["Other"], other_url=char_url(e, other), ok=ok,
+           shape=('\n      <p class="shape-tip"><strong>Tip:</strong> %s</p>' % E(shape_tip)) if shape_tip else "")
     robots = "noindex, follow" if is_thin(e, script) else None
     write(path.lstrip("/") + "/index.html", head(title, desc, path, jsonld, robots=robots) + body)
 
