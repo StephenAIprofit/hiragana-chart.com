@@ -27,6 +27,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kana_extra import ORIGIN as K_ORIGIN, SHAPE as K_SHAPE, WORDS as K_EXTRA_WORDS, EXAMPLE_KANJI as K_EX_KANJI
+from kana_extra import K_ORIGIN as KK_ORIGIN, K_SHAPE as KK_SHAPE, K_WORDS_X as KK_WORDS
 from kana_data import (BASIC, DAKUTEN, YOON, SMALL_K, ROWS, NOTES, H_WORDS,
                        K_WORDS, CONFUSABLE)
 
@@ -703,6 +704,9 @@ def char_page(e, script, prev_e, next_e):
     if word:
         desc += ", the example word %s (%s, %s)" % (word[0], word[1], word[2])
     desc += ", and the %s %s." % (s["Other"].lower(), ok)
+    if script == "katakana" and e["group"] == "basic" and e["slug"] in KK_WORDS:
+        desc = ("How to write katakana %s (%s): %d-stroke order diagram, audio, a handwriting tip, 4 loanwords "
+                "such as %s (%s), and where %s comes from." % (k, r, n, word[0], word[2], k))
     if script == "hiragana" and e["group"] == "basic" and e["slug"] in K_ORIGIN:
         desc = ("How to write hiragana %s (%s): %d-stroke order diagram, audio, a handwriting tip, 4 example words "
                 "with kanji, and the kanji %s came from (%s)." % (k, r, n, k, K_ORIGIN[e["slug"]]))
@@ -720,7 +724,7 @@ def char_page(e, script, prev_e, next_e):
     else:
         glyph = animated_svg(k)
         steps = '<div class="steps">%s</div>' % step_svgs(k)
-        shape_tip = K_SHAPE.get(e["slug"]) if script == "hiragana" and e["group"] == "basic" else None
+        shape_tip = ((K_SHAPE if script == "hiragana" else KK_SHAPE).get(e["slug"])) if e["group"] == "basic" else None
         write_tip = ("%s has %d stroke%s. Write them in the numbered order: generally top to bottom and left to "
                      "right, and finish each stroke before starting the next." % (k, n, "" if n == 1 else "s"))
         if e["group"] in ("dakuten", "handakuten"):
@@ -759,6 +763,33 @@ def char_page(e, script, prev_e, next_e):
       <p class="origin"><span class="jp origin-kanji">{o}</span> <span aria-hidden="true">→</span> <span class="jp origin-kana">{k}</span></p>
       <p>{k} grew out of a quickly brushed, cursive form of the kanji <span class="jp">{o}</span>, which was used for its sound. Hiragana took shape this way around the 9th century, in the Heian period.</p>
     </section>""".format(k=k, trs=trs, o=K_ORIGIN[e["slug"]])
+    elif script == "katakana" and e["group"] == "basic" and e["slug"] in KK_ORIGIN:
+        # Basic katakana: four loanwords and the kanji the kana was taken from.
+        o = KK_ORIGIN[e["slug"]]
+        words_part = ""
+        if e["slug"] in KK_WORDS:
+            ws = ([word] if word else []) + KK_WORDS[e["slug"]]
+            trs = "".join('<tr><td><span class="jp">%s</span></td><td>%s</td><td>%s</td></tr>' % (w, wr, E(wm)) for w, wr, wm in ws)
+            words_part = """
+    <section class="section">
+      <h2>Loanwords with {k}</h2>
+      <div class="table-scroll"><table class="facts words-table"><thead><tr><th scope="col">Katakana</th><th scope="col">Romaji</th><th scope="col">Meaning</th></tr></thead><tbody>{trs}</tbody></table></div>
+      <p>Katakana is used mainly for words from other languages, foreign names and emphasis. Type these words yourself on the <a href="/japanese-keyboard">Japanese keyboard</a>.</p>
+    </section>""".format(k=k, trs=trs)
+        if o:
+            origin_part = """
+    <section class="section">
+      <h2>Where {k} comes from</h2>
+      <p class="origin"><span class="jp origin-kanji">{o}</span> <span aria-hidden="true">→</span> <span class="jp origin-kana">{k}</span></p>
+      <p>{k} was taken from the kanji <span class="jp">{o}</span>: writers kept just a part of it, or a simplified form, and used it for its sound. Katakana began in the 9th century as a shorthand that Buddhist monks used to note how to read Chinese texts. The hiragana <a href="{hu}"><span class="jp">{ok}</span></a> grew from a different path: cursive brush writing.</p>
+    </section>""".format(k=k, o=o, ok=ok, hu=char_url(e, other))
+        else:
+            origin_part = """
+    <section class="section">
+      <h2>Where {k} comes from</h2>
+      <p>Unlike most katakana, {k} has no agreed source kanji. It began as a mark for the n sound and became a full katakana later than the others.</p>
+    </section>""".format(k=k)
+        word_html = words_part + origin_part
     elif word:
         word_html = """
     <section class="section">
@@ -914,7 +945,7 @@ def index_page(script):
     {sections}
     <section class="section">
       <h2>General stroke order rules</h2>
-      <p>Kana follow the same basic rules as kanji: write top to bottom, then left to right, and finish horizontal strokes before the vertical strokes that cross them. For dakuten, write the base character first and add the two dots last. For yoon, write the full-size character first and then the small {small} in the lower right.</p>
+      <p>Kana follow the same basic rules as kanji: write top to bottom, then left to right, and finish horizontal strokes before the vertical strokes that cross them. For dakuten, write the base character first and add the two dots last. For yoon, write the full-size character first and then the small {small} in the lower right. If two characters look alike, compare them on the <a href="/confusable-kana">confusable kana</a> page.</p>
     </section>
     {promo}
   </main>
@@ -999,7 +1030,7 @@ def yoon_page():
       <p>Take a kana from the i column (き, し, ち, に, ひ, み, り, and the voiced ぎ, じ, ぢ, び, ぴ) and add a small ゃ, ゅ, or ょ. The i sound disappears and the two kana become one beat: き + ゃ = きゃ (kya). The small kana has no sound of its own.</p>
       <p>Size matters. きゃ (kya) is one beat; きや (ki-ya), with a full-size や, is two. The same rule applies in katakana: キャ is one beat, キヤ is two.</p>
       <p>Three spellings break the romaji pattern: し row gives sha, shu, sho; ち row gives cha, chu, cho; じ row gives ja, ju, jo. The ぢ row (ぢゃ, ぢゅ, ぢょ) sounds the same as じゃ, じゅ, じょ and is rare.</p>
-      <p>For the full rules, including dakuten and handakuten, read <a href="/dakuten-yoon-guide">Dakuten, Handakuten and Yoon: The Complete Guide</a>.</p>
+      <p>For the full rules, including dakuten and handakuten, read <a href="/dakuten-yoon-guide">Dakuten, Handakuten and Yoon: The Complete Guide</a>. Then test all 36 at L3 in the <a href="/quiz#yoon">hiragana quiz</a>, and type them on the <a href="/japanese-keyboard">Japanese keyboard</a>: kya, sha, cha.</p>
     </section>
     <section class="section">
       <h2>Common words with yoon</h2>
