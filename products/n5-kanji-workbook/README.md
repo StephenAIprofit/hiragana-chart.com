@@ -35,4 +35,4 @@ node site_images.js && python3 site_images.py      # website images in /n5-kanji
 
 ## Free sample sheet
 
-The site offers page 17 (日) as a free one-page PDF in /n5-kanji-workbook/. To remake it after a change: build and render both editions, then copy page 17 of each PDF with pypdf into `n5-kanji-workbook/kanji-practice-sheet-sample-a4.pdf` and `-letter.pdf`, and refresh `kanji-practice-sheet-sample.webp` (760 px wide). Only this one page is public; the full PDFs stay out of the repository.
+Page 17 is a free one-page PDF on /kanji-practice-sheets and on this workbook's page (data in `SHEETS` in scripts/build_site.py). To remake it after a change: build and render both editions, copy page 17 of each PDF with pypdf into `kanji-practice-sheets/n5-kanji-practice-sheet-a4.pdf` and `-letter.pdf`, and refresh `n5-kanji-practice-sheet.webp` (760 px wide). Only this one page is public; the full PDFs stay out of the repository.

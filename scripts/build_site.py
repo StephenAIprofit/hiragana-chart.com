@@ -276,6 +276,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/n5-kanji-workbook">N5 kanji workbook<small>80 beginner kanji</small></a>
           <a href="/n4-kanji-workbook">N4 kanji workbook<small>165 kanji, after N5</small></a>
           <a href="/n3-kanji-workbook">N3 kanji workbook<small>367 kanji, after N4</small></a>
+          <a href="/kanji-practice-sheets">Free kanji practice sheets<small>One free sheet for N5, N4 and N3</small></a>
         </div>
       </div>
     </nav>"""
@@ -291,7 +292,7 @@ FOOTER = """<footer class="site-foot">
       <div class="foot-grid">
         <div class="foot-col"><p class="foot-h">Learn kana</p><ul><li><a href="/">Hiragana chart</a></li><li><a href="/katakana-chart">Katakana chart</a></li><li><a href="/yoon-chart">Yoon chart</a></li><li><a href="/hiragana">Hiragana stroke order</a></li><li><a href="/katakana">Katakana stroke order</a></li><li><a href="/dakuten-yoon-guide">Dakuten and Yoon</a></li><li><a href="/confusable-kana">Confusable kana</a></li><li><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a></li></ul></div>
         <div class="foot-col"><p class="foot-h">Practice</p><ul><li><a href="/quiz">Hiragana quiz</a></li><li><a href="/katakana-quiz">Katakana quiz</a></li><li><a href="/games">Kana games</a></li><li><a href="/japanese-keyboard">Japanese keyboard</a></li><li><a href="/kanji-translator">Hiragana to kanji</a></li><li><a href="/kanji-to-hiragana">Kanji to hiragana</a></li><li><a href="/japanese-study-goals-2027">2027 study goals</a></li></ul></div>
-        <div class="foot-col"><p class="foot-h">PDF workbooks</p><ul><li><a href="/kana-workbook">Kana workbook</a></li><li><a href="/n5-kanji-workbook">N5 kanji workbook</a></li><li><a href="/n4-kanji-workbook">N4 kanji workbook</a></li><li><a href="/n3-kanji-workbook">N3 kanji workbook</a></li></ul></div>
+        <div class="foot-col"><p class="foot-h">PDF workbooks</p><ul><li><a href="/kana-workbook">Kana workbook</a></li><li><a href="/n5-kanji-workbook">N5 kanji workbook</a></li><li><a href="/n4-kanji-workbook">N4 kanji workbook</a></li><li><a href="/n3-kanji-workbook">N3 kanji workbook</a></li><li><a href="/kanji-practice-sheets">Free kanji practice sheets</a></li></ul></div>
         <div class="foot-col foot-hol"><p class="foot-h">Holidays and phrases in Japanese</p><ul><li><a href="/japanese-holidays">All Japanese holidays</a></li><li><a href="/happy-new-year-in-japanese">Happy New Year</a></li><li><a href="/coming-of-age-day">Coming of Age Day</a></li><li><a href="/setsubun">Setsubun</a></li><li><a href="/valentines-day-in-japan">Valentine's Day</a></li><li><a href="/hinamatsuri">Hinamatsuri</a></li><li><a href="/white-day">White Day</a></li><li><a href="/cherry-blossom-in-japanese">Cherry blossom</a></li><li><a href="/golden-week">Golden Week</a></li><li><a href="/childrens-day-japan">Children's Day</a></li><li><a href="/tanabata">Tanabata</a></li><li><a href="/obon">Obon</a></li><li><a href="/tsukimi">Tsukimi</a></li><li><a href="/halloween-in-japan">Halloween</a></li><li><a href="/shichi-go-san">Shichi-Go-San</a></li><li><a href="/christmas-in-japanese">Merry Christmas</a></li><li><a href="/i-love-you-in-japanese">I love you</a></li><li><a href="/happy-birthday-in-japanese">Happy birthday</a></li></ul></div>
       </div>
       <p class="foot-legal"><span>Hiragana Chart · free kana charts, quizzes and games</span><span><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund policy</a> · <a href="mailto:support@hiragana-chart.com">support@hiragana-chart.com</a></span></p>
@@ -1330,6 +1331,167 @@ def workbook_page():
                                            og_alt="Complete Japanese Kana Practice Workbook cover") + body)
 
 # --------------------------------------------------------------------------
+# Free kanji practice sheets: one real page from each workbook, as a one-page
+# PDF in /kanji-practice-sheets/. Shown on each workbook page and on the hub
+# page /kanji-practice-sheets. See the product READMEs to remake the PDFs.
+# --------------------------------------------------------------------------
+SHEETS = [
+    {"lv": "n5", "k": "日", "en": "sun, day", "page": 17, "strokes": 4, "count": 80, "pages": 83,
+     "on": ("ニチ", "nichi"), "kun": ("ひ", "hi"),
+     "words": [("日本", "nihon", "Japan"), ("毎日", "mainichi", "every day"), ("日曜日", "nichiyoubi", "Sunday")]},
+    {"lv": "n4", "k": "親", "en": "parent, close", "page": 7, "strokes": 16, "count": 165, "pages": 168,
+     "on": ("シン", "shin"), "kun": ("おや", "oya"),
+     "words": [("親", "oya", "parent"), ("両親", "ryoushin", "parents"), ("親切", "shinsetsu", "kind")]},
+    {"lv": "n3", "k": "想", "en": "idea, think", "page": 41, "strokes": 13, "count": 367, "pages": 371,
+     "on": ("ソウ", "sou"), "kun": ("おも(う)", "omo(u)"),
+     "words": [("感想", "kansou", "impressions"), ("予想", "yosou", "forecast"), ("愛想", "aiso", "friendliness")]},
+]
+SHEET = {x["lv"]: x for x in SHEETS}
+SHEETS_PAGE = "/kanji-practice-sheets"
+SHEET_JS = """<script>
+  document.querySelectorAll(".sample-dl").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { if (window.gtag) gtag("event", "kanji_sheet_download", { level: a.dataset.level, size: a.dataset.size }); } catch (e) {}
+      try { if (window.clarity) clarity("event", "kanji_sheet_download"); } catch (e) {}
+    });
+  });
+</script>"""
+
+
+def sheet_block(lv, on_product_page):
+    x = SHEET[lv]; L = lv.upper()
+    base = "%s/%s-kanji-practice-sheet" % (SHEETS_PAGE, lv)
+    words = ", ".join('<span class="jp">%s</span> (%s, %s)' % w for w in x["words"])
+    if on_product_page:
+        intro = ("Try a page before you buy. This free kanji practice sheet is page %d of the workbook: the kanji "
+                 '<span class="jp">%s</span> (%s), exactly as it appears in the book.' % (x["page"], x["k"], x["en"]))
+        outro = ("Liked it? The other %d kanji practice sheets are in the workbook, in the same layout. "
+                 'Free sheets for the other levels: <a href="%s">kanji practice sheets for N5, N4 and N3</a>.'
+                 % (x["count"] - 1, SHEETS_PAGE))
+    else:
+        intro = ('Page %d of the <a href="/%s-kanji-workbook">%s Kanji Workbook</a>: the kanji <span class="jp">%s</span> (%s), '
+                 "%d strokes." % (x["page"], lv, L, x["k"], x["en"], x["strokes"]))
+        outro = ('All %d %s kanji practice sheets, one per kanji, are in the <a href="/%s-kanji-workbook">%s Kanji Workbook</a>.'
+                 % (x["count"], L, lv, L))
+    return """      <div class="wb-sample">
+        <a href="{b}-a4.pdf" class="wb-sample-img sample-dl" data-level="{lv}" data-size="a4"><img src="{b}.webp" width="760" height="1075" loading="lazy" alt="Free {L} kanji practice sheet for {k} ({en}): colour-coded stroke order, ON and KUN readings, three example words, a stroke-by-stroke strip, 7 tracing boxes and 14 writing boxes"></a>
+        <div>
+          <p>{intro}</p>
+          <ul>
+            <li>Colour-coded stroke order, with a dot where each stroke starts</li>
+            <li>ON reading <span class="jp">{on0}</span> ({on1}) and KUN reading <span class="jp">{kun0}</span> ({kun1}), in kana with romaji</li>
+            <li>3 example words: {words}</li>
+            <li>A stroke-by-stroke strip, 7 tracing boxes and 14 writing boxes</li>
+          </ul>
+          <p class="actions"><a class="quiz-cta sample-dl" data-level="{lv}" data-size="a4" href="{b}-a4.pdf" download>Download A4 (PDF)</a> <a class="quiz-cta ghost sample-dl" data-level="{lv}" data-size="letter" href="{b}-letter.pdf" download>Download US Letter (PDF)</a></p>
+          <p>{outro}</p>
+        </div>
+      </div>""".format(b=base, lv=lv, L=L, k=x["k"], en=x["en"], intro=intro, outro=outro, words=words,
+                       on0=x["on"][0], on1=x["on"][1], kun0=x["kun"][0], kun1=x["kun"][1])
+
+
+PRINT_TIP = 'Print at 100% (actual size), not "fit to page", so the boxes stay square. Free to print for your own study or your class.'
+
+
+def sample_section(lv):
+    return """    <section class="section" id="free-sample">
+      <h2>Free kanji practice sheet (PDF)</h2>
+%s
+      <p class="wb-small">%s</p>
+      %s
+    </section>""" % (sheet_block(lv, True), PRINT_TIP, SHEET_JS)
+
+
+def sample_faq(lv):
+    x = SHEET[lv]
+    return ("Is there a free kanji practice sheet?",
+            'Yes. <a href="#free-sample">Download the free sample</a>: the practice sheet for %s (%s), in A4 and US Letter. '
+            "It is a real page from the workbook, so you can see the layout and print quality before you buy. "
+            'There is one free sheet for each level on the <a href="%s">kanji practice sheets</a> page.' % (x["k"], x["en"], SHEETS_PAGE))
+
+
+SHEETS_FAQ = [
+    ("Are these kanji practice sheets free?", "Yes. The three sheets on this page are free to download and print: one each for N5, N4 and N3. "
+     "They are real pages from the workbooks. The full sets, one sheet for every kanji in a level, are the paid PDF workbooks."),
+    ("Can I print them for my class?", "Yes. Print as many copies of the free sheets as you need for your own study or your class."),
+    ("A4 or US Letter?", "Pick the size of the paper in your printer: A4 in most of the world, US Letter in the US and Canada. "
+     "The practice boxes are the same size in both. Print at 100% (actual size), not \"fit to page\"."),
+    ("Can I use them as kanji tracing sheets?", "Yes. The first row of every sheet is pale kanji to trace over, in stroke order, "
+     "before you fill the empty boxes on your own."),
+    ("Where does the stroke order come from?", "From KanjiVG, an open stroke order database for Japanese kanji (CC BY-SA 3.0). "
+     "Each stroke is drawn in its own colour, with a dot where it starts."),
+    ("Which kanji are in each level?", "JLPT publishes no official kanji list, so the workbooks follow the kanji courses usually teach: "
+     "80 for N5, 165 more for N4 and 367 more for N3. The full lists are on the <a href=\"/n5-kanji-workbook#kanji-list\">N5</a>, "
+     "<a href=\"/n4-kanji-workbook#kanji-list\">N4</a> and <a href=\"/n3-kanji-workbook#kanji-list\">N3</a> workbook pages. "
+     "Not affiliated with the JLPT."),
+]
+
+
+def kanji_practice_sheets_page():
+    path = SHEETS_PAGE
+    title = "Kanji Practice Sheets: Free Printable PDF for N5, N4 and N3"
+    desc = ("Free printable kanji practice sheets for JLPT N5, N4 and N3, in A4 and US Letter: colour-coded stroke order, "
+            "readings in kana and romaji, example words, tracing and writing boxes.")
+    faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in SHEETS_FAQ)
+    prices = {"n5": N5_PRICE, "n4": N4_PRICE, "n3": N3_PRICE}
+    levels = "\n".join(
+        '    <section class="section" id="%s">\n      <h2>%s kanji practice sheet: <span class="jp">%s</span></h2>\n%s\n    </section>'
+        % (x["lv"], x["lv"].upper(), x["k"], sheet_block(x["lv"], False)) for x in SHEETS)
+    rows = "\n".join(
+        '          <tr><th scope="row">%s</th><td>%d</td><td>%d pages</td><td><a href="/%s-kanji-workbook">%s Kanji Workbook</a> · $%s</td></tr>'
+        % (x["lv"].upper(), x["count"], x["pages"], x["lv"], x["lv"].upper(), prices[x["lv"]]) for x in SHEETS)
+    jsonld = [faq_ld(SHEETS_FAQ), breadcrumb([("Hiragana Chart", "/"), ("Kanji practice sheets", path)])]
+    body = """
+<body data-script="hiragana">
+  {header}
+  <main class="wrap wb-page">
+    <p class="crumb"><a href="/">Hiragana chart</a> / Kanji practice sheets</p>
+    <p class="kicker">Free · printable PDF · A4 and US Letter</p>
+    <h1>Kanji Practice Sheets: Free Printable PDFs</h1>
+    <p class="lede">One free kanji practice sheet for each JLPT level: N5, N4 and N3. Every sheet shows the stroke order in colour, the readings and three example words, then gives you boxes to trace the kanji and write it yourself.</p>
+    <p class="actions"><a class="quiz-cta" href="#n5">N5 sheet</a> <a class="quiz-cta ghost" href="#n4">N4 sheet</a> <a class="quiz-cta ghost" href="#n3">N3 sheet</a></p>
+    <p class="wb-small">{tip}</p>
+
+{levels}
+
+    <section class="section">
+      <h2>How to use a kanji practice sheet</h2>
+      <ol class="wb-steps">
+        <li><strong>Read the kana first.</strong> Readings are written in hiragana and katakana, with romaji. If you cannot read them yet, start with the <a href="/">hiragana chart</a> and the <a href="/katakana-chart">katakana chart</a>.</li>
+        <li><strong>Watch the stroke order.</strong> Follow the coloured strokes in number order, then the stroke-by-stroke strip.</li>
+        <li><strong>Trace.</strong> Go over the 7 pale kanji slowly, in the same order, saying the reading out loud.</li>
+        <li><strong>Write it yourself.</strong> Fill the 14 empty boxes. Use the cross lines to keep the kanji centred.</li>
+        <li><strong>Check the next day.</strong> Write the kanji once from memory. To check the reading of a word, paste it into the <a href="/kanji-to-hiragana">kanji to hiragana converter</a>.</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Which level should I start with?</h2>
+      <p>Start with N5 if you are new to kanji. Each level builds on the one before, and the example words use kanji from earlier levels.</p>
+      <div class="table-scroll"><table class="facts wb-table"><thead><tr><th>Level</th><th>Kanji</th><th>Workbook</th><th>Full set</th></tr></thead>
+        <tbody>
+{rows}
+        </tbody></table></div>
+      <p>Every workbook uses the same layout as the free sheets, one kanji per page. Digital downloads: <a href="/refund-policy">no refunds</a>, so try the free sheet first.</p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Kanji practice sheet questions</h2>
+{faq}
+    </section>
+  </main>
+  {footer}
+  <script src="/nav.js"></script>
+  {js}
+</body>
+</html>
+""".format(header=HEADER, footer=FOOTER, levels=levels, rows=rows, faq=faq, tip=PRINT_TIP, js=SHEET_JS)
+    write("kanji-practice-sheets/index.html", head(title, desc, path, jsonld,
+                                                    og_title="Free Kanji Practice Sheets (PDF): N5, N4 and N3",
+                                                    og_alt="Kanji practice sheet with colour-coded stroke order") + body)
+
+
+# --------------------------------------------------------------------------
 # N5 kanji workbook ( /n5-kanji-workbook ): product page for the PDF
 # Facts come from the book (products/n5-kanji-workbook). No reviews or sales
 # claims. Change N5_PRICE here if the checkout price changes.
@@ -1353,7 +1515,7 @@ N5_PARTS = [
     ("School, language and everyday", "学語本電車何"),
 ]
 N5_FAQ = [
-    ("Is there a free kanji practice sheet?", "Yes. <a href=\"#free-sample\">Download the free sample</a>: the practice sheet for 日 (sun, day), in A4 and US Letter. It is a real page from the workbook, so you can see the layout and print quality before you buy."),
+    sample_faq("n5"),
     ("What do I get?", "An 83-page PDF in two editions, A4 and US Letter, that you download right after paying. It has a how-to-use page, one full page for each of the 80 kanji, and a last page with free ways to keep practising."),
     ("Which kanji are in it?", "The 80 kanji most often taught for the JLPT N5 level, in 8 themed parts. The full list is on this page. JLPT has no official kanji list, so lists from different books vary a little."),
     ("Do I need to know hiragana and katakana first?", "Yes. Every reading is written in kana, with romaji next to it. If you are still learning kana, start with the <a href=\"/\">hiragana chart</a> and the <a href=\"/kana-workbook\">Kana Workbook</a>."),
@@ -1382,9 +1544,9 @@ def kanji_promo(lead, placement):
 
 def n5_workbook_page():
     path = N5_PAGE
-    title = "N5 Kanji Practice Sheets: Printable Workbook PDF + Free Sample"
-    desc = ("Printable N5 kanji practice sheets: download a free sample sheet, or get all 80 beginner kanji in an 83-page workbook "
-            "(A4 and US Letter) with colour-coded stroke order, readings, example words, and tracing and writing boxes. PDF, $%s." % N5_PRICE)
+    title = "N5 Kanji Workbook PDF: 80 Kanji Stroke Order Practice Sheets"
+    desc = ("Printable N5 kanji workbook: 83 pages (A4 and US Letter) for the 80 beginner kanji, with colour-coded stroke order, "
+            "readings, example words, and tracing and writing boxes. Free sample sheet. PDF, $%s." % N5_PRICE)
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in N5_FAQ)
     product = {"@context": "https://schema.org", "@type": "Product",
                "name": "N5 Kanji Practice Workbook",
@@ -1413,8 +1575,8 @@ def n5_workbook_page():
       <img class="wb-cover" src="/n5-kanji-workbook/cover.webp" width="400" height="566" alt="Cover of the N5 Kanji Practice Workbook: the kanji 日 with each stroke in its own colour">
       <div>
         <p class="kicker">Printable PDF · 83 pages · A4 and US Letter · 80 kanji</p>
-        <h1>N5 Kanji Practice Sheets: Printable Stroke Order Workbook for 80 Kanji</h1>
-        <p class="lede">Kanji practice sheets for the 80 beginner kanji, in one workbook. Each kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
+        <h1>N5 Kanji Workbook: Printable Stroke Order Practice for 80 Beginner Kanji</h1>
+        <p class="lede">Stop guessing stroke order. Each of the 80 beginner kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
         <p class="actions">{buy_top} <a href="#free-sample">Free sample sheet</a></p>
         <p class="wb-small">Instant PDF download, in A4 and US Letter editions. Digital product: <a href="/refund-policy">no refunds</a>.</p>
         <ul class="wb-points">
@@ -1426,24 +1588,7 @@ def n5_workbook_page():
       </div>
     </section>
 
-    <section class="section" id="free-sample">
-      <h2>Free kanji practice sheet (PDF)</h2>
-      <div class="wb-sample">
-        <a href="/n5-kanji-workbook/kanji-practice-sheet-sample-a4.pdf" class="wb-sample-img sample-dl" data-size="a4"><img src="/n5-kanji-workbook/kanji-practice-sheet-sample.webp" width="760" height="1075" loading="lazy" alt="Free kanji practice sheet for 日 (sun, day): colour-coded stroke order, ON and KUN readings, three example words, a stroke-by-stroke strip, 7 tracing boxes and 14 writing boxes"></a>
-        <div>
-          <p>Try a page before you buy. This free kanji practice sheet is page 17 of the workbook: the kanji <span class="jp">日</span> (sun, day), exactly as it appears in the book.</p>
-          <ul>
-            <li>Colour-coded stroke order, with a dot where each stroke starts</li>
-            <li>ON reading <span class="jp">ニチ</span> (nichi) and KUN reading <span class="jp">ひ</span> (hi), in kana with romaji</li>
-            <li>3 example words: <span class="jp">日本</span> (nihon, Japan), <span class="jp">毎日</span> (mainichi, every day), <span class="jp">日曜日</span> (nichiyoubi, Sunday)</li>
-            <li>A stroke-by-stroke strip, 7 tracing boxes and 14 writing boxes</li>
-          </ul>
-          <p class="actions"><a class="quiz-cta sample-dl" data-size="a4" href="/n5-kanji-workbook/kanji-practice-sheet-sample-a4.pdf" download>Download A4 (PDF)</a> <a class="quiz-cta ghost sample-dl" data-size="letter" href="/n5-kanji-workbook/kanji-practice-sheet-sample-letter.pdf" download>Download US Letter (PDF)</a></p>
-          <p class="wb-small">Print at 100% (actual size), not "fit to page", so the boxes stay square. Free to print for your own study or your class.</p>
-          <p>Liked it? The other 79 kanji practice sheets are in the workbook, in the same layout.</p>
-        </div>
-      </div>
-    </section>
+{sample}
 
     <section class="section" id="inside">
       <h2>What's inside</h2>
@@ -1497,12 +1642,6 @@ def n5_workbook_page():
   <script src="/nav.js"></script>
   <script>
     // Count clicks on the buy buttons in GA4 and Clarity, by placement.
-    document.querySelectorAll(".sample-dl").forEach(function (a) {{
-      a.addEventListener("click", function () {{
-        try {{ if (window.gtag) gtag("event", "n5_sample_download", {{ size: a.dataset.size }}); }} catch (e) {{}}
-        try {{ if (window.clarity) clarity("event", "n5_sample_download"); }} catch (e) {{}}
-      }});
-    }});
     document.querySelectorAll(".wb-buy").forEach(function (a) {{
       a.addEventListener("click", function () {{
         try {{ if (window.gtag) gtag("event", "n5_workbook_buy_click", {{ placement: a.dataset.placement }}); }} catch (e) {{}}
@@ -1513,10 +1652,10 @@ def n5_workbook_page():
 </body>
 </html>
 """.format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", rows="\n          ".join(rows),
-           price=N5_PRICE, faq=faq, footer=FOOTER, n4_next=n4_promo("After N5: the N4 Kanji Workbook", "n5-workbook"),
+           price=N5_PRICE, faq=faq, footer=FOOTER, sample=sample_section("n5"), n4_next=n4_promo("After N5: the N4 Kanji Workbook", "n5-workbook"),
            bingo_n5=E(bingo_url(BINGO_N5, "n5-workbook")))
     write("n5-kanji-workbook/index.html", head(title, desc, path, jsonld,
-                                                og_title="N5 Kanji Practice Sheets: 80 Kanji Stroke Order Workbook (PDF) + Free Sample",
+                                                og_title="N5 Kanji Workbook: 80 Kanji Stroke Order Practice Sheets (PDF)",
                                                 og_alt="N5 Kanji Practice Workbook cover") + body)
 
 # --------------------------------------------------------------------------
@@ -1545,6 +1684,7 @@ N4_PARTS = [
 ]
 assert sum(len(k) for _, k in N4_PARTS) == 165
 N4_FAQ = [
+    sample_faq("n4"),
     ("What do I get?", "A 168-page PDF in two editions, A4 and US Letter, that you download right after paying. It has a how-to-use page with the contents, one full page for each of the 165 kanji, and a last page with free ways to keep practising."),
     ("Which kanji are in it?", "The 165 kanji most often taught for the JLPT N4 level, in 13 themed parts. The full list is on this page. JLPT has no official kanji list, so lists from different books vary a little."),
     ("Do I need the N5 book first?", "You need to know the 80 N5 kanji, because they appear in the example words. They are not repeated here. If you are not there yet, start with the <a href=\"/n5-kanji-workbook\">N5 Kanji Workbook</a>."),
@@ -1591,7 +1731,7 @@ def n4_workbook_page():
     path = N4_PAGE
     title = "N4 Kanji Workbook PDF: 165 Kanji Stroke Order Practice Sheets"
     desc = ("Printable N4 kanji workbook: 168 pages (A4 and US Letter) for 165 JLPT N4 kanji, with colour-coded stroke order, "
-            "readings in kana and romaji, example words, and tracing and writing boxes. PDF, $%s." % N4_PRICE)
+            "readings in kana and romaji, example words, and tracing and writing boxes. Free sample sheet. PDF, $%s." % N4_PRICE)
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in N4_FAQ)
     product = {"@context": "https://schema.org", "@type": "Product",
                "name": "N4 Kanji Practice Workbook",
@@ -1620,7 +1760,7 @@ def n4_workbook_page():
         <p class="kicker">Printable PDF · 168 pages · A4 and US Letter · 165 kanji</p>
         <h1>N4 Kanji Workbook: Printable Stroke Order Practice for 165 Kanji</h1>
         <p class="lede">The next step after N5. Each of the 165 N4 kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
-        <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
+        <p class="actions">{buy_top} <a href="#free-sample">Free sample sheet</a></p>
         <p class="wb-small">Instant PDF download, in A4 and US Letter editions. Digital product: <a href="/refund-policy">no refunds</a>.</p>
         <ul class="wb-points">
           <li><strong>165 kanji</strong> for the JLPT N4 level, in 13 themed parts</li>
@@ -1630,6 +1770,8 @@ def n4_workbook_page():
         </ul>
       </div>
     </section>
+
+{sample}
 
     <section class="section" id="inside">
       <h2>What's inside</h2>
@@ -1690,7 +1832,7 @@ def n4_workbook_page():
 </body>
 </html>
 """.format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", rows=rows,
-           price=N4_PRICE, faq=faq, footer=FOOTER)
+           price=N4_PRICE, faq=faq, footer=FOOTER, sample=sample_section("n4"))
     write("n4-kanji-workbook/index.html", head(title, desc, path, jsonld,
                                                 og_title="N4 Kanji Workbook: 165 Kanji Stroke Order Practice Sheets (PDF)",
                                                 og_alt="N4 Kanji Practice Workbook cover") + body)
@@ -1738,6 +1880,7 @@ N3_PARTS = [
 ]
 assert sum(len(k) for _, k in N3_PARTS) == 367
 N3_FAQ = [
+    sample_faq("n3"),
     ("What do I get?", "A 371-page PDF in two editions, A4 and US Letter, that you download right after paying. It has a how-to-use page, a contents page, one full page for each of the 367 kanji, and a last page with free ways to keep practising."),
     ("Which kanji are in it?", "The 367 kanji most often taught for the JLPT N3 level, in 29 themed parts. The full list is on this page. JLPT has no official kanji list, so lists from different books vary a little."),
     ("Do I need the N5 and N4 books first?", "You need to know the 245 N5 and N4 kanji, because they appear in the example words. They are not repeated here. If you are not there yet, start with the <a href=\"/n5-kanji-workbook\">N5</a> and <a href=\"/n4-kanji-workbook\">N4</a> workbooks."),
@@ -1755,7 +1898,7 @@ def n3_workbook_page():
     path = N3_PAGE
     title = "N3 Kanji Workbook PDF: 367 Kanji Stroke Order Practice Sheets"
     desc = ("Printable N3 kanji workbook: 371 pages (A4 and US Letter) for 367 JLPT N3 kanji, with colour-coded stroke order, "
-            "readings in kana and romaji, example words, and tracing and writing boxes. PDF, $%s." % N3_PRICE)
+            "readings in kana and romaji, example words, and tracing and writing boxes. Free sample sheet. PDF, $%s." % N3_PRICE)
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in N3_FAQ)
     product = {"@context": "https://schema.org", "@type": "Product",
                "name": "N3 Kanji Practice Workbook",
@@ -1784,7 +1927,7 @@ def n3_workbook_page():
         <p class="kicker">Printable PDF · 371 pages · A4 and US Letter · 367 kanji</p>
         <h1>N3 Kanji Workbook: Printable Stroke Order Practice for 367 Kanji</h1>
         <p class="lede">The next step after N4. Each of the 367 N3 kanji gets a full page: every stroke in colour, step by step, with readings, example words, and boxes to trace and write it yourself.</p>
-        <p class="actions">{buy_top} <a href="#inside">See inside</a></p>
+        <p class="actions">{buy_top} <a href="#free-sample">Free sample sheet</a></p>
         <p class="wb-small">Instant PDF download, in A4 and US Letter editions. Digital product: <a href="/refund-policy">no refunds</a>.</p>
         <ul class="wb-points">
           <li><strong>367 kanji</strong> for the JLPT N3 level, in 29 themed parts</li>
@@ -1794,6 +1937,8 @@ def n3_workbook_page():
         </ul>
       </div>
     </section>
+
+{sample}
 
     <section class="section" id="inside">
       <h2>What's inside</h2>
@@ -1854,7 +1999,7 @@ def n3_workbook_page():
 </body>
 </html>
 """.format(header=HEADER, buy_top=buy % "top", buy_bottom=buy % "bottom", rows=rows,
-           price=N3_PRICE, faq=faq, footer=FOOTER)
+           price=N3_PRICE, faq=faq, footer=FOOTER, sample=sample_section("n3"))
     write("n3-kanji-workbook/index.html", head(title, desc, path, jsonld,
                                                 og_title="N3 Kanji Workbook: 367 Kanji Stroke Order Practice Sheets (PDF)",
                                                 og_alt="N3 Kanji Practice Workbook cover") + body)
@@ -2235,7 +2380,7 @@ def sitemap():
     urls = [("/", "weekly", "1.0"), ("/katakana-chart", "weekly", "0.9"), ("/quiz", "weekly", "0.9"),
             ("/katakana-quiz", "weekly", "0.9"), ("/kanji-translator", "weekly", "0.9"), ("/kanji-to-hiragana", "monthly", "0.8"),
             ("/hiragana", "monthly", "0.8"), ("/katakana", "monthly", "0.8"),
-            ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/n4-kanji-workbook", "monthly", "0.8"), ("/n3-kanji-workbook", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
+            ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/n4-kanji-workbook", "monthly", "0.8"), ("/n3-kanji-workbook", "monthly", "0.8"), ("/kanji-practice-sheets", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
             ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-holidays", "weekly", "0.8"), ("/setsubun", "weekly", "0.8"), ("/valentines-day-in-japan", "weekly", "0.8"), ("/i-love-you-in-japanese", "monthly", "0.8"), ("/happy-birthday-in-japanese", "monthly", "0.8"), ("/hinamatsuri", "weekly", "0.8"), ("/cherry-blossom-in-japanese", "weekly", "0.8"), ("/childrens-day-japan", "monthly", "0.8"), ("/tanabata", "monthly", "0.8"), ("/happy-new-year-in-japanese", "weekly", "0.8"), ("/coming-of-age-day", "weekly", "0.8"), ("/white-day", "weekly", "0.8"), ("/golden-week", "monthly", "0.8"), ("/obon", "monthly", "0.8"), ("/tsukimi", "monthly", "0.8"), ("/halloween-in-japan", "monthly", "0.8"), ("/shichi-go-san", "monthly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
@@ -4180,6 +4325,7 @@ def main():
     n5_workbook_page()
     n4_workbook_page()
     n3_workbook_page()
+    kanji_practice_sheets_page()
     christmas_page()
     holiday_pages()
     goals_page()
