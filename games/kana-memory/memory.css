@@ -1,0 +1,22 @@
+/* Kana Memory: flip cards on the shared hand-drawn game sheet (see /games/hiragana-game/game.css). */
+.mboard { position: relative; margin: 4px 10px 0; padding: 14px 8px 8px; min-height: 460px; }
+.mgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 14px); max-width: 520px; margin: 0 auto; }
+.mcard { position: relative; aspect-ratio: 1 / 1; padding: 0; border: 0; background: none; cursor: pointer; perspective: 600px; transform: rotate(var(--r)); -webkit-tap-highlight-color: transparent; }
+.mcard:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 10px; }
+.mback, .mface { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--pen);
+  border-radius: 14px 6px 12px 8px / 8px 12px 6px 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .35s ease; }
+.mback { background: repeating-linear-gradient(45deg, var(--sky) 0 8px, #d6ebfa 8px 16px); }
+.mback::after { content: "?"; font-size: 1.6rem; color: #2b2b2b99; }
+.mface { background: var(--sheet); transform: rotateY(180deg); color: #141414; }
+.mface.kana { font-family: "Yomogi", "Noto Sans JP", sans-serif; font-size: clamp(1.8rem, 6vw, 2.8rem); -webkit-text-stroke: .03em #141414; }
+.mface.kana.two { font-size: clamp(1.4rem, 4.6vw, 2.1rem); letter-spacing: -.04em; }
+.mface.rom { font-family: "Indie Flower", cursive; font-size: clamp(1.5rem, 5vw, 2.2rem); }
+.mcard.up .mback { transform: rotateY(180deg); }
+.mcard.up .mface { transform: rotateY(0); }
+.mcard.done { cursor: default; }
+.mcard.done .mface { background: var(--done); animation: matched .4s ease; }
+@keyframes matched { 50% { transform: scale(1.08); } }
+.hbtn.alt { background: var(--sheet); }
+.big .dim { opacity: .2; }
+@media (max-width: 520px) { .mboard { margin: 4px 4px 0; padding: 10px 4px 6px; min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .mback, .mface { transition: none; } .mcard.done .mface { animation: none; } }

@@ -43,7 +43,7 @@ E = html.escape
 
 HAND_WRITTEN = ["quiz", "kanji-translator", "hiragana-quiz-guide",
                 "confusable-kana", "dakuten-yoon-guide", "about", "privacy",
-                "games", "games/hiragana-game", "games/kana-vacuum"]
+                "games", "games/hiragana-game", "games/kana-vacuum", "games/kana-memory", "games/word-builder"]
 
 # --------------------------------------------------------------------------
 # Data model
@@ -226,6 +226,8 @@ NAV = """<nav class="nav-links" aria-label="Site">
           <a href="/games">All games</a>
           <a href="/games/hiragana-game">Hiragana game: listen &amp; pop</a>
           <a href="/games/kana-vacuum">Kana Vacuum: clean up the kana</a>
+          <a href="/games/kana-memory">Kana Memory: flip &amp; match</a>
+          <a href="/games/word-builder">Word Builder: spell words in kana</a>
         </div>
       </div>
       <div class="dropdown">
@@ -2578,7 +2580,7 @@ def sitemap():
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
             ("/dakuten-yoon-guide", "monthly", "0.8"),
             ("/christmas-in-japanese", "weekly", "0.8"), ("/japanese-holidays", "weekly", "0.8"), ("/setsubun", "weekly", "0.8"), ("/valentines-day-in-japan", "weekly", "0.8"), ("/i-love-you-in-japanese", "monthly", "0.8"), ("/happy-birthday-in-japanese", "monthly", "0.8"), ("/hinamatsuri", "weekly", "0.8"), ("/cherry-blossom-in-japanese", "weekly", "0.8"), ("/childrens-day-japan", "monthly", "0.8"), ("/tanabata", "monthly", "0.8"), ("/happy-new-year-in-japanese", "weekly", "0.8"), ("/coming-of-age-day", "weekly", "0.8"), ("/white-day", "weekly", "0.8"), ("/golden-week", "monthly", "0.8"), ("/obon", "monthly", "0.8"), ("/tsukimi", "monthly", "0.8"), ("/halloween-in-japan", "monthly", "0.8"), ("/shichi-go-san", "monthly", "0.8"), ("/japanese-study-goals-2027", "monthly", "0.7"),
-            ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/about", "monthly", "0.5"),
+            ("/games", "monthly", "0.7"), ("/games/hiragana-game", "weekly", "0.9"), ("/games/kana-vacuum", "weekly", "0.9"), ("/games/kana-memory", "weekly", "0.8"), ("/games/word-builder", "weekly", "0.8"), ("/about", "monthly", "0.5"),
             ("/privacy", "yearly", "0.3"),
             ("/terms", "yearly", "0.3"), ("/refund-policy", "yearly", "0.3")]
     for script in ("hiragana", "katakana"):

@@ -52,6 +52,8 @@ n: ン(2)
 - Katakana quiz: https://hiragana-chart.com/katakana-quiz
 - Hiragana Game (listen and pop kana bubbles; hiragana, katakana, dakuten and yoon in 3 short levels): https://hiragana-chart.com/games/hiragana-game
 - Kana Vacuum (drag a vacuum to catch the matching hiragana, katakana or N5 kanji; kids and grown-up modes): https://hiragana-chart.com/games/kana-vacuum
+- Kana Memory (flip cards to match hiragana with romaji, then hiragana with katakana; 3 levels, no timer): https://hiragana-chart.com/games/kana-memory
+- Word Builder (see a picture and spell its Japanese word from kana tiles; 63 hiragana and katakana words): https://hiragana-chart.com/games/word-builder
 - Games: https://hiragana-chart.com/games
 - Japanese keyboard (romaji to kana as you type): https://hiragana-chart.com/japanese-keyboard
 - Kanji translator (draw or type English, romaji, or kana): https://hiragana-chart.com/kanji-translator
