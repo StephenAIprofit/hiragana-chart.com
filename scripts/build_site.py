@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kana_extra import ORIGIN as K_ORIGIN, SHAPE as K_SHAPE, WORDS as K_EXTRA_WORDS, EXAMPLE_KANJI as K_EX_KANJI
 from kana_extra import K_ORIGIN as KK_ORIGIN, K_SHAPE as KK_SHAPE, K_WORDS_X as KK_WORDS
 from kana_extra import D_WORDS, DK_WORDS, D_EXAMPLE_KANJI
+from kana_extra import Y_WORDS, YK_WORDS, Y_EXAMPLE_KANJI
 from kana_data import (BASIC, DAKUTEN, YOON, SMALL_K, ROWS, NOTES, H_WORDS,
                        K_WORDS, CONFUSABLE)
 
@@ -779,6 +780,42 @@ def voiced_faq(e, script):
     return qa
 
 
+def yoon_faq(e, script):
+    """Short Q&A for a yoon page: typing, the other script, small vs full-size kana, and how to write it."""
+    other = "katakana" if script == "hiragana" else "hiragana"
+    k, ok, r, sl = kana(e, script), kana(e, other), e["romaji"], e["slug"]
+    b, sm = to_script(e["base"], script), to_script(e["small"], script)
+    big = to_script({"ゃ": "や", "ゅ": "ゆ", "ょ": "よ"}[e["small"]], script)
+    alt = {"sha": "sya", "shu": "syu", "sho": "syo", "cha": "tya", "chu": "tyu", "cho": "tyo",
+           "ja": "jya or zya", "ju": "jyu or zyu", "jo": "jyo or zyo"}.get(sl)
+    if script == "hiragana":
+        how = "Type <strong>%s</strong> with romaji input and it turns into %s." % (sl, k)
+    else:
+        how = ("Type <strong>%s</strong> with katakana input. On the <a href=\"/japanese-keyboard\">Japanese keyboard</a>, "
+               "type %s in capital letters to get %s." % (sl, sl.upper(), k))
+    if alt:
+        how += " Most keyboards also accept %s." % alt
+    qa = [("How do you type %s?" % k, how)]
+    ow = (H_WORDS if other == "hiragana" else K_WORDS).get(sl)
+    use = "native Japanese words" if other == "hiragana" else "words from other languages"
+    ans = '<a href="%s">%s</a>. It has the same sound, %s, and is used mainly for %s' % (char_url(e, other), ok, r, use)
+    ans += (", such as %s (%s, %s)." % (ow[0], ow[1], ow[2])) if ow else "."
+    qa.append(("What is %s in %s?" % (k, other), ans))
+    qa.append(("What is the difference between %s%s and %s?" % (b, big, k),
+               "%s is one beat: %s plus a small %s, read %s. %s%s, with a full-size %s, is two beats: %s-%s. "
+               "The size of the second kana changes the sound and the meaning, so write the small one lower and about half the size."
+               % (k, b, sm, r, b, big, big, kana_romaji(b), kana_romaji(big))))
+    qa.append(("How do you write %s?" % k,
+               "Write %s at full size, then a small %s in the lower right of the same square, at about half the size. "
+               "That is %d strokes in total." % (b, sm, stroke_count(e, script))))
+    return qa
+
+
+def kana_romaji(ch):
+    x = BY_H.get(ch) or BY_K.get(ch)
+    return x["romaji"] if x else ch
+
+
 def char_page(e, script, prev_e, next_e):
     s = SCRIPTS[script]
     name, other = s["name"], s["other"]
@@ -804,6 +841,12 @@ def char_page(e, script, prev_e, next_e):
     if e["group"] in ("dakuten", "handakuten") and script == "katakana" and e["slug"] in DK_WORDS:
         desc = ("How to write katakana %s (%s): %s plus %s, %d-stroke order diagram, audio, 4 loanwords such as %s (%s), "
                 "and how to type it." % (k, r, to_script(e["base"], script), "dakuten" if e["group"] == "dakuten" else "handakuten", n, word[0], word[2]))
+    if e["group"] == "yoon" and word:
+        nw = 1 + len((Y_WORDS if script == "hiragana" else YK_WORDS).get(e["slug"], []))
+        desc = ("How to write %s %s (%s): %s plus a small %s, %d-stroke order diagram, audio, %s, and how to type it."
+                % (name.lower(), k, r, to_script(e["base"], script), to_script(e["small"], script), n,
+                   ("%d example words" % nw if script == "hiragana" else "%d loanwords" % nw) if nw > 1 else
+                   "the example word %s (%s)" % (word[0], word[2])))
     if script == "hiragana" and e["group"] == "basic" and e["slug"] in K_ORIGIN:
         desc = ("How to write hiragana %s (%s): %d-stroke order diagram, audio, a handwriting tip, 4 example words "
                 "with kanji, and the kanji %s came from (%s)." % (k, r, n, k, K_ORIGIN[e["slug"]]))
@@ -887,6 +930,25 @@ def char_page(e, script, prev_e, next_e):
       <p>Unlike most katakana, {k} has no agreed source kanji. It began as a mark for the n sound and became a full katakana later than the others.</p>
     </section>""".format(k=k)
         word_html = words_part + origin_part
+    elif e["group"] == "yoon" and script == "hiragana" and word and e["slug"] in Y_WORDS:
+        ws = [(word[0], Y_EXAMPLE_KANJI.get(e["slug"], ""), word[1], word[2])] + Y_WORDS[e["slug"]]
+        trs = "".join('<tr><td><span class="jp">%s</span></td><td><span class="jp">%s</span></td><td>%s</td><td>%s</td></tr>'
+                      % (w, kj or "–", wr, E(wm)) for w, kj, wr, wm in ws)
+        word_html = """
+    <section class="section">
+      <h2>Words with {k}</h2>
+      <div class="table-scroll"><table class="facts words-table"><thead><tr><th scope="col">Hiragana</th><th scope="col">Kanji</th><th scope="col">Romaji</th><th scope="col">Meaning</th></tr></thead><tbody>{trs}</tbody></table></div>
+      <p>Each {k} is one beat, even though it is written with two kana. Look a word up, or turn hiragana into kanji, with the <a href="/kanji-translator">kanji translator</a>.</p>
+    </section>""".format(k=k, trs=trs)
+    elif e["group"] == "yoon" and script == "katakana" and word and e["slug"] in YK_WORDS:
+        ws = [word] + YK_WORDS[e["slug"]]
+        trs = "".join('<tr><td><span class="jp">%s</span></td><td>%s</td><td>%s</td></tr>' % (w, wr, E(wm)) for w, wr, wm in ws)
+        word_html = """
+    <section class="section">
+      <h2>Loanwords with {k}</h2>
+      <div class="table-scroll"><table class="facts words-table"><thead><tr><th scope="col">Katakana</th><th scope="col">Romaji</th><th scope="col">Meaning</th></tr></thead><tbody>{trs}</tbody></table></div>
+      <p>Type these words yourself on the <a href="/japanese-keyboard">Japanese keyboard</a>: capital letters give katakana.</p>
+    </section>""".format(k=k, trs=trs)
     elif e["group"] in ("dakuten", "handakuten") and script == "hiragana" and e["slug"] in D_WORDS:
         ws = ([(word[0], D_EXAMPLE_KANJI.get(e["slug"], ""), word[1], word[2])] if word else []) + D_WORDS[e["slug"]]
         trs = "".join('<tr><td><span class="jp">%s</span></td><td><span class="jp">%s</span></td><td>%s</td><td>%s</td></tr>'
@@ -937,7 +999,8 @@ def char_page(e, script, prev_e, next_e):
       <p>See <a href="/confusable-kana">Confusable kana</a> for the difference and a drill.</p>{vid}
     </section>""".format(k=k, lst="".join(lst), vid=("\n      " + yt_embed("ぬ or め? One tiny loop makes the difference. A 1-minute video.")) if script == "hiragana" and e["slug"] in ("nu", "me") else "")
 
-    vqa = voiced_faq(e, script) if e["group"] in ("dakuten", "handakuten") else []
+    vqa = (voiced_faq(e, script) if e["group"] in ("dakuten", "handakuten") else
+           yoon_faq(e, script) if e["group"] == "yoon" and word else [])
     faq_sec = ""
     if vqa:
         faq_sec = """
