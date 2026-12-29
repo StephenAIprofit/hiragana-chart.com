@@ -1,0 +1,20 @@
+/* Hiragana <-> katakana quiz: extras on top of /quiz/quiz.css */
+.prompt.word { font-size: clamp(2.4rem, 8vw, 3.6rem); }
+.opt.word { font-size: 1.6rem; }
+.misses { display: flex; flex-wrap: wrap; gap: 8px; }
+.miss { font-family: "Noto Sans JP", sans-serif; font-size: 1.2rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; }
+.miss small { color: var(--muted); }
+a.miss:hover { border-color: var(--ink); }
+.after { color: var(--muted); }
+.kchart { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.kchart th, .kchart td { border: 1px solid var(--line); padding: 6px 4px; text-align: center; }
+.kchart th { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.kchart td .p { font-family: "Noto Sans JP", sans-serif; font-size: 1.35rem; white-space: nowrap; }
+.kchart td small { display: block; color: var(--muted); font-size: .8rem; }
+.kchart td a { color: inherit; text-decoration: none; }
+.kchart td a:hover .p { text-decoration: underline; }
+.table-scroll { overflow-x: auto; }
+.pairs { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+.pairs li { font-family: "Noto Sans JP", sans-serif; font-size: 1.4rem; padding: 4px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.pairs small { font-family: "IBM Plex Sans", sans-serif; font-size: .85rem; color: var(--muted); margin-left: 4px; }
+@media (max-width: 520px) { .kchart td .p { font-size: 1.1rem; } .kchart td, .kchart th { padding: 5px 2px; } }
