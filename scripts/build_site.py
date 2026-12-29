@@ -456,7 +456,7 @@ YT_ID = "vp0NVUXmPvo"
 YT_TITLE = "Hiragana Quiz: Can You Tell ぬ and め Apart?"
 YT_DESC = ("One tiny loop makes all the difference. In 60 seconds, see how to tell ぬ and め apart, follow the stroke order, "
            "match hiragana to katakana, test yourself with two quick games, and type ありがとう (thank you).")
-YT_UPLOAD = None
+YT_UPLOAD = "2026-12-29"
 YT_DURATION = "PT1M"
 
 
@@ -883,6 +883,8 @@ def char_page(e, script, prev_e, next_e):
         pager.append('<a href="%s">%s %s →</a>' % (char_url(next_e, script), kana(next_e, script), next_e["romaji"]))
 
     jsonld = [breadcrumb([("Hiragana Chart", "/"), ("%s stroke order" % name, "/" + script), ("%s (%s)" % (k, r), path)])]
+    if script == "hiragana" and e["slug"] in ("nu", "me"):
+        jsonld += yt_ld()
     chart = s["chart"]
     anchor = {"basic": "#grid", "dakuten": "#dakuten", "handakuten": "#dakuten", "yoon": "#yoon"}[e["group"]]
     quiz_hash = {"basic": "#basic", "dakuten": "#dakuten", "handakuten": "#dakuten", "yoon": "#yoon"}[e["group"]]
