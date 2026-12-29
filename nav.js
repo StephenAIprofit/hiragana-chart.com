@@ -31,3 +31,19 @@ document.querySelectorAll(".nav-links a").forEach((a) => {
     if (href === path) a.classList.add("active");
   }
 });
+
+// YouTube facades: load the player only when the visitor clicks play.
+document.querySelectorAll(".yt-facade[data-yt]").forEach((a) => {
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1&rel=0";
+    f.title = a.getAttribute("aria-label").replace(/^Play video: /, "");
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    f.className = "yt-frame";
+    a.replaceWith(f);
+    try { if (window.gtag) gtag("event", "video_play", { video_id: a.dataset.yt, page: location.pathname }); } catch (err) {}
+    try { if (window.clarity) clarity("event", "video_play"); } catch (err) {}
+  });
+});

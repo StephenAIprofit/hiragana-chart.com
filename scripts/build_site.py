@@ -446,7 +446,42 @@ K2H_CHART_NOTE = ('\n    <p class="chart-note no-print">Found a kanji you can\'t
                   '<a href="/kanji-to-hiragana">kanji to hiragana converter</a> to see its reading.</p>')
 
 
+# --------------------------------------------------------------------------
+# YouTube video: a 1-minute tour of the site built around ぬ and め. Shown as a
+# lightweight facade (thumbnail + play button); nav.js swaps in the
+# youtube-nocookie player only after a click. Without JavaScript the facade is a
+# plain link to YouTube. Set YT_UPLOAD (YYYY-MM-DD) to add VideoObject data.
+# --------------------------------------------------------------------------
+YT_ID = "vp0NVUXmPvo"
+YT_TITLE = "Hiragana Quiz: Can You Tell ぬ and め Apart?"
+YT_DESC = ("One tiny loop makes all the difference. In 60 seconds, see how to tell ぬ and め apart, follow the stroke order, "
+           "match hiragana to katakana, test yourself with two quick games, and type ありがとう (thank you).")
+YT_UPLOAD = None
+YT_DURATION = "PT1M"
+
+
+def yt_embed(caption):
+    return """<figure class="yt-video">
+        <a class="yt-facade" href="https://www.youtube.com/watch?v={id}" data-yt="{id}" target="_blank" rel="noopener" aria-label="Play video: {title_e} (1 minute, YouTube)">
+          <img src="https://i.ytimg.com/vi/{id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+          <span class="yt-play" aria-hidden="true"></span>
+        </a>
+        <figcaption>{caption}</figcaption>
+      </figure>""".format(id=YT_ID, title_e=E(YT_TITLE), caption=caption)
+
+
+def yt_ld():
+    if not YT_UPLOAD:
+        return []
+    return [{"@context": "https://schema.org", "@type": "VideoObject", "name": YT_TITLE, "description": YT_DESC,
+             "thumbnailUrl": ["https://i.ytimg.com/vi/%s/hqdefault.jpg" % YT_ID], "uploadDate": YT_UPLOAD,
+             "duration": YT_DURATION, "contentUrl": "https://www.youtube.com/watch?v=" + YT_ID,
+             "embedUrl": "https://www.youtube-nocookie.com/embed/" + YT_ID}]
+
+
 def chart_page(script):
+    home_video = ("\n      <h3>Watch: how to use this site in 60 seconds</h3>\n      " + yt_embed(
+        "Tell ぬ and め apart, follow the stroke order, match hiragana to katakana, try two quick games, and type ありがとう.")) if script == "hiragana" else ""
     s = SCRIPTS[script]
     name = s["name"]
     basic = [e for e in ENTRIES if e["group"] == "basic"]
@@ -468,7 +503,7 @@ def chart_page(script):
         faq_body = faq_html(faq, "What are Sokuon and long vowels?", SOKUON)
         jsonld = [faq_ld(faq),
                   {"@context": "https://schema.org", "@type": "WebSite", "name": "Hiragana Chart",
-                   "url": SITE + "/"}]
+                   "url": SITE + "/"}] + yt_ld()
     else:
         path = "/katakana-chart"
         title = "Katakana Chart: 46 Characters plus Dakuten and Yoon"
@@ -558,7 +593,7 @@ def chart_page(script):
         <li><strong>Need to type Japanese?</strong> The <a href="/japanese-keyboard">online Japanese keyboard</a> turns romaji into {name_l} as you type, with nothing to install.</li>
         <li><strong>Kanji next?</strong> Use the <a href="/kanji-translator">hiragana to kanji converter</a> to turn a word or sentence you can spell in kana into kanji, or draw a kanji you cannot type to see its reading and meaning.</li>
         <li><strong>Mixing up look-alikes?</strong> <a href="/confusable-kana">Confusable kana</a> compares pairs such as {pair}.</li>
-      </ul>
+      </ul>{video}
     </section>
     <section class="section" id="faq">
       <h2>Common questions</h2>
@@ -570,7 +605,7 @@ def chart_page(script):
   <script src="/app.js"></script>
 </body>
 </html>
-""".format(script=script, header=HEADER, h1=h1, lede=lede, name=name, Other=s["Other"],
+""".format(script=script, header=HEADER, h1=h1, lede=lede, name=name, video=home_video, Other=s["Other"],
            quiz=s["quiz"], oquiz=SCRIPTS[s["other"]]["quiz"],
            cur_h="page" if script == "hiragana" else "false",
            cur_k="page" if script == "katakana" else "false",
@@ -816,8 +851,8 @@ def char_page(e, script, prev_e, next_e):
     <section class="section">
       <h2>Do not confuse {k} with</h2>
       <div class="link-grid">{lst}</div>
-      <p>See <a href="/confusable-kana">Confusable kana</a> for the difference and a drill.</p>
-    </section>""".format(k=k, lst="".join(lst))
+      <p>See <a href="/confusable-kana">Confusable kana</a> for the difference and a drill.</p>{vid}
+    </section>""".format(k=k, lst="".join(lst), vid=("\n      " + yt_embed("ぬ or め? One tiny loop makes the difference. A 1-minute video.")) if script == "hiragana" and e["slug"] in ("nu", "me") else "")
 
     rel = related(e)
     rel_html = "".join('<a href="%s"%s><span class="kana">%s</span><span class="romaji">%s</span></a>' % (
