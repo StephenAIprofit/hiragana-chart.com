@@ -43,7 +43,7 @@ E = html.escape
 
 HAND_WRITTEN = ["quiz", "kanji-translator", "hiragana-quiz-guide",
                 "confusable-kana", "dakuten-yoon-guide", "about", "privacy",
-                "games", "games/hiragana-game", "games/kana-vacuum", "games/kana-memory", "games/word-builder"]
+                "games", "games/hiragana-game", "games/kana-vacuum", "games/kana-memory", "games/word-builder", "kana-converter-quiz"]
 
 # --------------------------------------------------------------------------
 # Data model
@@ -218,6 +218,7 @@ NAV = """<nav class="nav-links" aria-label="Site">
         <div class="dropdown-menu">
           <a href="/quiz">Hiragana quiz</a>
           <a href="/katakana-quiz">Katakana quiz</a>
+          <a href="/kana-converter-quiz">Hiragana ↔ katakana quiz</a>
         </div>
       </div>
       <div class="dropdown">
@@ -295,7 +296,7 @@ FOOTER = """<footer class="site-foot">
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-col"><p class="foot-h">Learn kana</p><ul><li><a href="/">Hiragana chart</a></li><li><a href="/katakana-chart">Katakana chart</a></li><li><a href="/yoon-chart">Yoon chart</a></li><li><a href="/hiragana">Hiragana stroke order</a></li><li><a href="/katakana">Katakana stroke order</a></li><li><a href="/dakuten-yoon-guide">Dakuten and Yoon</a></li><li><a href="/confusable-kana">Confusable kana</a></li><li><a href="/hiragana-quiz-guide">Hiragana Quiz guide</a></li></ul></div>
-        <div class="foot-col"><p class="foot-h">Practice</p><ul><li><a href="/quiz">Hiragana quiz</a></li><li><a href="/katakana-quiz">Katakana quiz</a></li><li><a href="/games">Kana games</a></li><li><a href="/japanese-keyboard">Japanese keyboard</a></li><li><a href="/kanji-translator">Hiragana to kanji</a></li><li><a href="/kanji-to-hiragana">Kanji to hiragana</a></li><li><a href="/japanese-study-goals-2027">2027 study goals</a></li></ul></div>
+        <div class="foot-col"><p class="foot-h">Practice</p><ul><li><a href="/quiz">Hiragana quiz</a></li><li><a href="/katakana-quiz">Katakana quiz</a></li><li><a href="/kana-converter-quiz">Hiragana ↔ katakana quiz</a></li><li><a href="/games">Kana games</a></li><li><a href="/japanese-keyboard">Japanese keyboard</a></li><li><a href="/kanji-translator">Hiragana to kanji</a></li><li><a href="/kanji-to-hiragana">Kanji to hiragana</a></li><li><a href="/japanese-study-goals-2027">2027 study goals</a></li></ul></div>
         <div class="foot-col"><p class="foot-h">PDF workbooks</p><ul><li><a href="/kana-workbook">Kana workbook</a></li><li><a href="/n5-kanji-workbook">N5 kanji workbook</a></li><li><a href="/n4-kanji-workbook">N4 kanji workbook</a></li><li><a href="/n3-kanji-workbook">N3 kanji workbook</a></li><li><a href="/kanji-practice-sheets">Free kanji practice sheets</a></li></ul></div>
         <div class="foot-col foot-hol"><p class="foot-h">Holidays and phrases in Japanese</p><ul><li><a href="/japanese-holidays">All Japanese holidays</a></li><li><a href="/happy-new-year-in-japanese">Happy New Year</a></li><li><a href="/coming-of-age-day">Coming of Age Day</a></li><li><a href="/setsubun">Setsubun</a></li><li><a href="/valentines-day-in-japan">Valentine's Day</a></li><li><a href="/hinamatsuri">Hinamatsuri</a></li><li><a href="/white-day">White Day</a></li><li><a href="/cherry-blossom-in-japanese">Cherry blossom</a></li><li><a href="/golden-week">Golden Week</a></li><li><a href="/childrens-day-japan">Children's Day</a></li><li><a href="/tanabata">Tanabata</a></li><li><a href="/obon">Obon</a></li><li><a href="/tsukimi">Tsukimi</a></li><li><a href="/halloween-in-japan">Halloween</a></li><li><a href="/shichi-go-san">Shichi-Go-San</a></li><li><a href="/christmas-in-japanese">Merry Christmas</a></li><li><a href="/i-love-you-in-japanese">I love you</a></li><li><a href="/happy-birthday-in-japanese">Happy birthday</a></li></ul></div>
       </div>
@@ -535,6 +536,7 @@ def chart_page(script):
     <p class="no-print actions">
       <a class="quiz-cta" href="{quiz}">Take the {name} Quiz</a>
       <a class="quiz-cta ghost" href="{oquiz}">Take the {Other} Quiz</a>
+      <a class="quiz-cta ghost" href="/kana-converter-quiz">Hiragana ↔ katakana quiz</a>
     </p>
     <nav class="script-switch" aria-label="Script">
       <a class="script-btn" href="/" aria-current="{cur_h}" aria-pressed="{pressed_h}">Hiragana</a>
@@ -2574,7 +2576,7 @@ def update_hand_written():
 
 def sitemap():
     urls = [("/", "weekly", "1.0"), ("/katakana-chart", "weekly", "0.9"), ("/quiz", "weekly", "0.9"),
-            ("/katakana-quiz", "weekly", "0.9"), ("/kanji-translator", "weekly", "0.9"), ("/kanji-to-hiragana", "monthly", "0.8"),
+            ("/katakana-quiz", "weekly", "0.9"), ("/kana-converter-quiz", "weekly", "0.8"), ("/kanji-translator", "weekly", "0.9"), ("/kanji-to-hiragana", "monthly", "0.8"),
             ("/hiragana", "monthly", "0.8"), ("/katakana", "monthly", "0.8"),
             ("/yoon-chart", "monthly", "0.8"), ("/kana-workbook", "monthly", "0.8"), ("/n5-kanji-workbook", "monthly", "0.8"), ("/n4-kanji-workbook", "monthly", "0.8"), ("/n3-kanji-workbook", "monthly", "0.8"), ("/kanji-practice-sheets", "monthly", "0.8"), ("/japanese-keyboard", "weekly", "0.9"),
             ("/hiragana-quiz-guide", "monthly", "0.8"), ("/confusable-kana", "monthly", "0.8"),
