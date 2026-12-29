@@ -1,0 +1,36 @@
+/* Word Builder: picture, empty slots and kana tiles on the shared hand-drawn game sheet. */
+.wboard { position: relative; margin: 4px 10px 0; padding: 18px 10px 10px; min-height: 460px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.wpic { width: 132px; height: 132px; display: grid; place-items: center; font-size: 4.6rem; line-height: 1; background: var(--butter); border: 2px solid var(--pen);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.wpic.win { animation: hop .5s ease; background: var(--mint); }
+@keyframes hop { 40% { transform: translateY(-12px) rotate(-4deg); } }
+.wmean { margin: 0; font-size: 1.7rem; line-height: 1.2; min-height: 2.1rem; }
+.wmean .rom { color: var(--soft); margin-left: 6px; }
+.wslots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 66px; }
+.wslot { width: 62px; height: 62px; display: grid; place-items: center; border: 2px dashed #2b2b2b88; border-radius: 10px;
+  font-family: "Yomogi", "Noto Sans JP", sans-serif; font-size: 2.2rem; color: #141414; }
+.wslot.full { border-style: solid; border-color: var(--pen); background: var(--sheet); animation: drop .25s ease; }
+@keyframes drop { from { transform: translateY(-14px); opacity: .3; } }
+.wtiles { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 470px; margin-top: 6px; }
+.wtile { width: 64px; height: 64px; padding: 0; border: 2px solid var(--pen); border-radius: 14px 6px 12px 8px / 8px 12px 6px 14px; background: var(--c);
+  font-family: "Yomogi", "Noto Sans JP", sans-serif; font-size: 2.2rem; color: #141414; cursor: pointer; transform: rotate(var(--r)); -webkit-tap-highlight-color: transparent; }
+.wtile:hover:not(:disabled) { transform: rotate(var(--r)) translateY(-3px); }
+.wtile:focus-visible, .whint:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+.wtile.used { opacity: .18; cursor: default; }
+.wtile:disabled:not(.used) { opacity: .5; cursor: default; }
+.wtile.bad { animation: shake .4s; }
+.wtile.hint { animation: glow 1s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 6px #fbe98a; } }
+.whint { font: inherit; font-size: 1.3rem; color: var(--pen); background: none; border: 0; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; min-height: 44px; padding: 4px 8px; }
+.whint:disabled { opacity: .4; cursor: default; }
+.wlist { margin: 12px 0 0; padding-left: 1.3em; }
+.wlist li { margin: 4px 0; }
+.wlist small { color: var(--soft); }
+.hbtn.alt { background: var(--sheet); }
+@media (max-width: 520px) {
+  .wboard { margin: 4px 4px 0; min-height: 0; gap: 10px; }
+  .wpic { width: 108px; height: 108px; font-size: 3.8rem; }
+  .wtile, .wslot { width: 54px; height: 54px; font-size: 1.9rem; }
+  .wtiles { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .wpic.win, .wslot.full, .wtile.bad, .wtile.hint { animation: none; } .wtile.hint { box-shadow: 0 0 0 5px #fbe98a; } }
