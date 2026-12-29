@@ -28,6 +28,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kana_extra import ORIGIN as K_ORIGIN, SHAPE as K_SHAPE, WORDS as K_EXTRA_WORDS, EXAMPLE_KANJI as K_EX_KANJI
 from kana_extra import K_ORIGIN as KK_ORIGIN, K_SHAPE as KK_SHAPE, K_WORDS_X as KK_WORDS
+from kana_extra import D_WORDS, DK_WORDS, D_EXAMPLE_KANJI
 from kana_data import (BASIC, DAKUTEN, YOON, SMALL_K, ROWS, NOTES, H_WORDS,
                        K_WORDS, CONFUSABLE)
 
@@ -724,6 +725,60 @@ def confusables(e, script):
     return []
 
 
+def voiced_faq(e, script):
+    """Short Q&A for a dakuten or handakuten page: typing, the other script, the base kana,
+    and for じ/ぢ and ず/づ which spelling to use. Returns (question, html answer) pairs."""
+    other = "katakana" if script == "hiragana" else "hiragana"
+    k, ok, r, sl = kana(e, script), kana(e, other), e["romaji"], e["slug"]
+    be = BY_H[e["base"]]; bk = kana(be, script)
+    hira = script == "hiragana"
+    qa = []
+    if hira:
+        how = "Type <strong>%s</strong> with romaji input and it turns into %s." % (sl, k)
+    else:
+        how = ("Type <strong>%s</strong> with katakana input. On the <a href=\"/japanese-keyboard\">Japanese keyboard</a>, "
+               "type %s in capital letters to get %s." % (sl, sl.upper(), k))
+    if sl in ("di", "du"):
+        same = {"di": ("ji", kana(BY_H["じ"], script)), "du": ("zu", kana(BY_H["ず"], script))}[sl]
+        how += " Typing %s gives %s instead, which has the same sound." % same
+    qa.append(("How do you type %s?" % k, how))
+    ow = (H_WORDS if other == "hiragana" else K_WORDS).get(sl)
+    use = "native Japanese words" if other == "hiragana" else "words from other languages"
+    ans = '<a href="%s">%s</a>. It has the same sound, %s, and is used mainly for %s' % (char_url(e, other), ok, r, use)
+    ans += (", such as %s (%s, %s)." % (ow[0], ow[1], ow[2])) if ow else "."
+    if hira and sl in ("di", "du"):
+        ans = ('<a href="%s">%s</a>. It has the same sound, %s, but katakana almost never uses it: loanwords and names '
+               "use %s instead." % (char_url(e, other), ok, r, kana(BY_H["じ" if sl == "di" else "ず"], other)))
+    qa.append(("What is %s in %s?" % (k, other), ans))
+    if e["group"] == "dakuten":
+        diff = ("%s is %s with dakuten, the two small dots in the top right. The dots make the sound voiced: %s becomes %s. "
+                "The shape and stroke order of %s stay the same, and the dots are written last."
+                % (k, bk, be["romaji"], r, bk))
+    else:
+        bb = kana(BY_H[{"ぱ": "ば", "ぴ": "び", "ぷ": "ぶ", "ぺ": "べ", "ぽ": "ぼ"}[e["h"]]], script)
+        diff = ("%s is %s with handakuten, the small circle in the top right. The circle changes %s to %s. "
+                "With two dots instead (dakuten), %s becomes %s (b sound). Only the h row takes the circle."
+                % (k, bk, be["romaji"], r, bk, bb))
+    qa.append(("What is the difference between %s and %s?" % (bk, k), diff))
+    if sl in ("ji", "di", "zu", "du"):
+        pair = {"ji": ("じ", "ぢ"), "di": ("じ", "ぢ"), "zu": ("ず", "づ"), "du": ("ず", "づ")}[sl]
+        a, b = (to_script(x, script) for x in pair)
+        if hira and pair[0] == "じ":
+            ans = ("They sound the same, ji, in modern Japanese. じ is the usual spelling. ぢ appears in a few words: when ち "
+                   "repeats, as in ちぢむ (chijimu, to shrink), or when a word that starts with ち joins another word, as in "
+                   "はなぢ (hanaji, nosebleed: はな + ち).")
+        elif hira:
+            ans = ("They sound the same, zu, in modern Japanese. ず is the usual spelling. づ appears in a few words: when つ "
+                   "repeats, as in つづく (tsuzuku, to continue), or when a word that starts with つ joins another word, as in "
+                   "みかづき (mikazuki, crescent moon: みか + つき).")
+        else:
+            ans = ("They sound the same in modern Japanese. Loanwords and names use %s; %s is almost never used in katakana. "
+                   "The <a href=\"/dakuten-yoon-guide\">dakuten guide</a> explains when hiragana uses %s."
+                   % (a, b, to_script(pair[1], "hiragana")))
+        qa.append(("What is the difference between %s and %s?" % (a, b), ans))
+    return qa
+
+
 def char_page(e, script, prev_e, next_e):
     s = SCRIPTS[script]
     name, other = s["name"], s["other"]
@@ -743,6 +798,12 @@ def char_page(e, script, prev_e, next_e):
     if script == "katakana" and e["group"] == "basic" and e["slug"] in KK_WORDS:
         desc = ("How to write katakana %s (%s): %d-stroke order diagram, audio, a handwriting tip, 4 loanwords "
                 "such as %s (%s), and where %s comes from." % (k, r, n, word[0], word[2], k))
+    if e["group"] in ("dakuten", "handakuten") and script == "hiragana" and e["slug"] in D_WORDS:
+        desc = ("How to write hiragana %s (%s): %s plus %s, %d-stroke order diagram, audio, 4 example words with kanji, "
+                "and how to type it." % (k, r, to_script(e["base"], script), "dakuten" if e["group"] == "dakuten" else "handakuten", n))
+    if e["group"] in ("dakuten", "handakuten") and script == "katakana" and e["slug"] in DK_WORDS:
+        desc = ("How to write katakana %s (%s): %s plus %s, %d-stroke order diagram, audio, 4 loanwords such as %s (%s), "
+                "and how to type it." % (k, r, to_script(e["base"], script), "dakuten" if e["group"] == "dakuten" else "handakuten", n, word[0], word[2]))
     if script == "hiragana" and e["group"] == "basic" and e["slug"] in K_ORIGIN:
         desc = ("How to write hiragana %s (%s): %d-stroke order diagram, audio, a handwriting tip, 4 example words "
                 "with kanji, and the kanji %s came from (%s)." % (k, r, n, k, K_ORIGIN[e["slug"]]))
@@ -826,6 +887,28 @@ def char_page(e, script, prev_e, next_e):
       <p>Unlike most katakana, {k} has no agreed source kanji. It began as a mark for the n sound and became a full katakana later than the others.</p>
     </section>""".format(k=k)
         word_html = words_part + origin_part
+    elif e["group"] in ("dakuten", "handakuten") and script == "hiragana" and e["slug"] in D_WORDS:
+        ws = ([(word[0], D_EXAMPLE_KANJI.get(e["slug"], ""), word[1], word[2])] if word else []) + D_WORDS[e["slug"]]
+        trs = "".join('<tr><td><span class="jp">%s</span></td><td><span class="jp">%s</span></td><td>%s</td><td>%s</td></tr>'
+                      % (w, kj or "–", wr, E(wm)) for w, kj, wr, wm in ws)
+        note_w = ("Most words with ji use じ; these are the few that use ぢ." if e["slug"] == "di" else
+                  "Most words with zu use ず; these are the few that use づ." if e["slug"] == "du" else
+                  "Look a word up, or turn hiragana into kanji, with the <a href=\"/kanji-translator\">kanji translator</a>.")
+        word_html = """
+    <section class="section">
+      <h2>Words with {k}</h2>
+      <div class="table-scroll"><table class="facts words-table"><thead><tr><th scope="col">Hiragana</th><th scope="col">Kanji</th><th scope="col">Romaji</th><th scope="col">Meaning</th></tr></thead><tbody>{trs}</tbody></table></div>
+      <p>{note_w}</p>
+    </section>""".format(k=k, trs=trs, note_w=note_w)
+    elif e["group"] in ("dakuten", "handakuten") and script == "katakana" and e["slug"] in DK_WORDS:
+        ws = ([word] if word else []) + DK_WORDS[e["slug"]]
+        trs = "".join('<tr><td><span class="jp">%s</span></td><td>%s</td><td>%s</td></tr>' % (w, wr, E(wm)) for w, wr, wm in ws)
+        word_html = """
+    <section class="section">
+      <h2>Loanwords with {k}</h2>
+      <div class="table-scroll"><table class="facts words-table"><thead><tr><th scope="col">Katakana</th><th scope="col">Romaji</th><th scope="col">Meaning</th></tr></thead><tbody>{trs}</tbody></table></div>
+      <p>Type these words yourself on the <a href="/japanese-keyboard">Japanese keyboard</a>: capital letters give katakana.</p>
+    </section>""".format(k=k, trs=trs)
     elif word:
         word_html = """
     <section class="section">
@@ -853,6 +936,15 @@ def char_page(e, script, prev_e, next_e):
       <div class="link-grid">{lst}</div>
       <p>See <a href="/confusable-kana">Confusable kana</a> for the difference and a drill.</p>{vid}
     </section>""".format(k=k, lst="".join(lst), vid=("\n      " + yt_embed("ぬ or め? One tiny loop makes the difference. A 1-minute video.")) if script == "hiragana" and e["slug"] in ("nu", "me") else "")
+
+    vqa = voiced_faq(e, script) if e["group"] in ("dakuten", "handakuten") else []
+    faq_sec = ""
+    if vqa:
+        faq_sec = """
+    <section class="section">
+      <h2>Questions about {k}</h2>
+{items}
+    </section>""".format(k=k, items="\n".join('      <details><summary>%s</summary><p>%s</p></details>' % qa for qa in vqa))
 
     rel = related(e)
     rel_html = "".join('<a href="%s"%s><span class="kana">%s</span><span class="romaji">%s</span></a>' % (
@@ -885,6 +977,8 @@ def char_page(e, script, prev_e, next_e):
     jsonld = [breadcrumb([("Hiragana Chart", "/"), ("%s stroke order" % name, "/" + script), ("%s (%s)" % (k, r), path)])]
     if script == "hiragana" and e["slug"] in ("nu", "me"):
         jsonld += yt_ld()
+    if vqa:
+        jsonld.insert(0, faq_ld(vqa))
     chart = s["chart"]
     anchor = {"basic": "#grid", "dakuten": "#dakuten", "handakuten": "#dakuten", "yoon": "#yoon"}[e["group"]]
     quiz_hash = {"basic": "#basic", "dakuten": "#dakuten", "handakuten": "#dakuten", "yoon": "#yoon"}[e["group"]]
@@ -922,7 +1016,7 @@ def char_page(e, script, prev_e, next_e):
     <section class="section">
       <h2>{k} at a glance</h2>
       <table class="facts"><tbody>{facts}</tbody></table>
-    </section>{conf}{fam}
+    </section>{conf}{fam}{faq_sec}
     <section class="section">
       <h2>{rel_title}</h2>
       <div class="link-grid">{rel}</div>
@@ -940,7 +1034,7 @@ def char_page(e, script, prev_e, next_e):
            note=note(e, script), word=word_html, facts=facts_html, conf=conf_html, rel_title=rel_title,
            rel=rel_html, chart=chart, anchor=anchor, quiz=s["quiz"], quiz_hash=quiz_hash,
            pager=" ".join(pager), footer=FOOTER, wb=WORKBOOK_PAGE, icon=BOOK_ICON,
-           fam=fam_html, Other=s["Other"], other_url=char_url(e, other), ok=ok,
+           fam=fam_html, faq_sec=faq_sec, Other=s["Other"], other_url=char_url(e, other), ok=ok,
            shape=('\n      <p class="shape-tip"><strong>Tip:</strong> %s</p>' % E(shape_tip)) if shape_tip else "")
     robots = "noindex, follow" if is_thin(e, script) else None
     write(path.lstrip("/") + "/index.html", head(title, desc, path, jsonld, robots=robots) + body)
