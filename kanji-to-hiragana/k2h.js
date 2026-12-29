@@ -143,6 +143,7 @@
     if (!text) return;
     if (!full) {
       pending = text;
+      if (demo) return;
       out.hidden = false;
       status.textContent = "Loading the dictionary… your reading will appear in a moment.";
       return;
@@ -183,7 +184,8 @@
       rowHtml += '<tr><td class="jp">' + esc(s.text) + '</td><td class="jp">' + esc(s.reading) + "</td><td>" + esc(romaji(s.reading)) + "</td><td>" + meaning + "</td></tr>";
     });
     out.hidden = false;
-    status.textContent = segs.some((s) => s.type !== "kana") ? "" : "There is no kanji in this text, so it is already readable in kana. The hiragana chart can help you read it.";
+    if (demo) { status.textContent = "Example. Paste your own Japanese text above and the reading appears here."; }
+    else status.textContent = segs.some((s) => s.type !== "kana") ? "" : "There is no kanji in this text, so it is already readable in kana. The hiragana chart can help you read it.";
     furi.innerHTML = furiHtml;
     hira.textContent = hiraText;
     roma.textContent = romaParts.filter(Boolean).join(" ").replace(/\s+([.,!?])/g, "$1");
@@ -230,6 +232,24 @@
       else fallback();
     });
   }
+  // Convert as the visitor types or pastes, so the reading appears without a click.
+  let typeTimer = null;
+  input.addEventListener("input", () => {
+    demo = false;
+    clearTimeout(typeTimer);
+    typeTimer = setTimeout(() => { if (input.value.trim()) convert(input.value); }, 350);
+  });
+
+  // With no ?q=, show a worked example right away. The first click or tap in the
+  // box selects the example, so pasting replaces it.
+  let demo = false;
   const q = new URLSearchParams(location.search).get("q");
   if (q) { input.value = q.slice(0, MAX_INPUT); convert(q); }
+  else {
+    const ex = input.getAttribute("placeholder") || "日本語を勉強しています";
+    input.value = ex;
+    demo = true;
+    convert(ex);
+    input.addEventListener("focus", () => { if (demo) input.select(); });
+  }
 })();

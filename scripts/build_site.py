@@ -4121,9 +4121,9 @@ K2H_FAQ = [
 
 def kanji_to_hiragana_page():
     path = K2H_PAGE
-    title = "Kanji to Hiragana Converter: Readings with Furigana and Romaji"
-    desc = ("Paste Japanese text and get the hiragana reading instantly. Free converter with furigana, romaji and "
-            "English meanings. Your text stays in your browser.")
+    title = "Kanji to Hiragana Converter: Free, Instant Furigana and Romaji"
+    desc = ("Paste Japanese text and see each kanji word's hiragana reading as furigana, plus romaji and English meanings. "
+            "Free and instant, no sign-up; your text stays in your browser.")
     jsonld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kanji to Hiragana Converter",
                "url": SITE + path, "applicationCategory": "EducationalApplication", "operatingSystem": "Web",
                "isAccessibleForFree": True, "inLanguage": "en",
@@ -4139,7 +4139,7 @@ def kanji_to_hiragana_page():
     <p class="crumb"><a href="/">Hiragana chart</a> / Kanji to hiragana</p>
     <p class="kicker">Kanji → hiragana · furigana · romaji</p>
     <h1>Kanji to Hiragana Converter</h1>
-    <p class="lede">Paste Japanese text with kanji and read it in hiragana. Each kanji word gets its reading above it as furigana, and the word list below gives the romaji, the English meaning, and any other readings.</p>
+    <p class="lede">Paste Japanese text and read every kanji word in hiragana: furigana above each word, plus romaji and English meanings.</p>
 
     <section class="k2h-tool" aria-label="Converter">
       <form id="k2h-form" data-clarity-mask="True">
@@ -4341,18 +4341,20 @@ def main():
 
 
 def version_assets():
-    """Add ?v=<content hash> to the translator's script and stylesheet, so browsers load
+    """Add ?v=<content hash> to the tools' scripts and stylesheets, so browsers load
     the new file as soon as it changes instead of a cached old copy."""
     import hashlib
-    path = os.path.join(ROOT, "kanji-translator/index.html")
-    with open(path, encoding="utf-8") as f:
-        page = f.read()
-    for asset in ("/kanji-translator/translator.js", "/kanji-translator/translator.css"):
-        with open(os.path.join(ROOT, asset.lstrip("/")), "rb") as f:
-            v = hashlib.sha1(f.read()).hexdigest()[:10]
-        page = re.sub(re.escape(asset) + r'(\?v=\w+)?"', asset + '?v=' + v + '"', page)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(page)
+    for page_rel, assets in (("kanji-translator/index.html", ("/kanji-translator/translator.js", "/kanji-translator/translator.css")),
+                             ("kanji-to-hiragana/index.html", ("/kanji-to-hiragana/k2h.js",))):
+        path = os.path.join(ROOT, page_rel)
+        with open(path, encoding="utf-8") as f:
+            page = f.read()
+        for asset in assets:
+            with open(os.path.join(ROOT, asset.lstrip("/")), "rb") as f:
+                v = hashlib.sha1(f.read()).hexdigest()[:10]
+            page = re.sub(re.escape(asset) + r'(\?v=\w+)?"', asset + '?v=' + v + '"', page)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page)
 
 
 if __name__ == "__main__":
