@@ -2612,7 +2612,7 @@ from datetime import date as _date, timedelta as _td
 
 HOLIDAY_YEAR = 2027
 SETSUBUN_DAY = {2027: 3, 2028: 3, 2029: 2}   # February day (the day before risshun)
-TIDBAT = "https://tidbat.com/ja"
+TIDBAT = "https://tidbat.com/ja/kokuhaku/?utm_source=hiragana-chart&amp;utm_medium=referral&amp;utm_campaign=sister-site&amp;utm_content=valentines-day"
 HOL_PAGE = "/japanese-holidays"
 SETSUBUN_PAGE = "/setsubun"
 VALENTINE_PAGE = "/valentines-day-in-japan"
@@ -3213,7 +3213,7 @@ def love_page():
       </tbody></table>"""),
                   ("family", "Saying it to family and friends", """      <p>Japanese has no everyday phrase like the English "love you" at the end of a call. To show love to family or friends, people say 大好き (daisuki): お母さん、大好き (okāsan, daisuki), I love you, Mom. Saying 愛してる to a friend would sound strange.</p>
       <p>Love itself is 愛 (あい, ai), and romantic love is 恋 (こい, koi). A boyfriend or girlfriend is 恋人 (こいびと, koibito), or 彼氏 (かれし, kareshi) and 彼女 (かのじょ, kanojo).</p>"""),
-                  ("letter", "Write it in a love letter", """      <p>A love letter is ラブレター (rabu retā). Japanese letters often end a confession with 好きです (suki desu) rather than 愛してる, and sign off with your name only. For real examples written for Japanese readers, see the <a href="https://tidbat.com/ja/love-letter/">Japanese love letter ideas (ラブレター) on our sister site Tidbat</a>: reading them is good practice once you know the phrases above.</p>""")],
+                  ("letter", "Write it in a love letter", """      <p>A love letter is ラブレター (rabu retā). Japanese letters often end a confession with 好きです (suki desu) rather than 愛してる, and sign off with your name only. For real examples written for Japanese readers, see the <a href="https://tidbat.com/ja/love-letter/?utm_source=hiragana-chart&amp;utm_medium=referral&amp;utm_campaign=sister-site&amp;utm_content=i-love-you">Japanese love letter ideas (ラブレター) on our sister site Tidbat</a>: reading them is good practice once you know the phrases above.</p>""")],
         words=("Love words in Japanese", [("愛", "あい", "ai", "love"), ("恋", "こい", "koi", "romantic love"), ("好き", "すき", "suki", "like, love"),
                                          ("大好き", "だいすき", "daisuki", "really like, love"), ("恋人", "こいびと", "koibito", "partner"),
                                          ("彼氏", "かれし", "kareshi", "boyfriend"), ("彼女", "かのじょ", "kanojo", "girlfriend"),
@@ -3503,7 +3503,7 @@ def tanabata_page():
       <p>Studying for the JLPT? Write the first one, then practice the kanji in it with the <a href="/n5-kanji-workbook">N5</a>, <a href="/n4-kanji-workbook">N4</a> and <a href="/n3-kanji-workbook">N3</a> workbooks.</p>"""),
                   ("story", "The story of Orihime and Hikoboshi", """      <p>Orihime, the daughter of the King of Heaven, wove beautiful cloth by the Milky Way. Her father let her marry Hikoboshi, a cowherd from the other bank. The two were so happy that she stopped weaving and he let his cows wander, so the angry king separated them on opposite sides of the river of stars. He allows them to meet once a year, on the seventh day of the seventh month. If it rains, the river is too high to cross, and a flock of magpies may make a bridge with their wings.</p>
       <p>In the sky, Orihime is the star Vega and Hikoboshi is Altair. Look for them high in the east on a clear July night.</p>
-      <p>Apart from someone you love, like Orihime and Hikoboshi? Our sister site Tidbat has <a href="https://tidbat.com/ja/open-when-letters/">open-when letters in Japanese (開けてね手紙)</a>: short letters for the other person to open on a hard day, a birthday or when they miss you. A good way to practice 手紙 (てがみ, tegami), letter, in real Japanese.</p>
+      <p>Apart from someone you love, like Orihime and Hikoboshi? Our sister site Tidbat has <a href="https://tidbat.com/ja/open-when-letters/?utm_source=hiragana-chart&amp;utm_medium=referral&amp;utm_campaign=sister-site&amp;utm_content=tanabata">open-when letters in Japanese (開けてね手紙)</a>: short letters for the other person to open on a hard day, a birthday or when they miss you. A good way to practice 手紙 (てがみ, tegami), letter, in real Japanese.</p>
       <p>Some places hold Tanabata a month later, in August. The biggest festival, in Sendai, fills the city with huge paper streamers from August 6 to 8.</p>""")],
         words=("Tanabata words", [("七夕", "たなばた", "tanabata", "the Star Festival"), ("短冊", "たんざく", "tanzaku", "wish paper"),
                                   ("願い事", "ねがいごと", "negaigoto", "a wish"), ("笹", "ささ", "sasa", "bamboo grass"),
