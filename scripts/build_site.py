@@ -494,11 +494,11 @@ def chart_page(script):
     yoon = [e for e in ENTRIES if e["group"] == "yoon"]
     if script == "hiragana":
         path = "/"
-        # Title kept short for Naver (PR #10). The description's first sentence (78 chars) is what Naver
-        # shows; the rest fills Bing/Google's 150-160 character snippet. Edit here, not in index.html.
-        title = "Free Hiragana Chart: Stroke Order, Audio & Printable"
-        desc = ("Free Japanese hiragana chart: all 107 kana, stroke order and audio. No login. "
-                "Tap any kana to hear it, watch its strokes, then test yourself with the free quiz.")
+        # Written for Bing's snippet, which cut the old 160-character description at about 130: title
+        # 60 characters, description 125, "Printable" next to the keyword. Edit here, not in index.html.
+        title = "Hiragana Chart (Printable) with Romaji, Audio & Stroke Order"
+        desc = ("Print the full hiragana chart free, or tap any kana to hear it and see its stroke order. "
+                "All 46 basic + 107 kana with romaji.")
         og_title = "Hiragana Chart: Stroke Order & Audio"
         og_desc = "46 Japanese hiragana plus dakuten and yoon, with stroke order and audio. Free."
         h1 = "Hiragana Chart: 46 basic, 107 with Dakuten and Yoon"
